@@ -113,19 +113,14 @@ private TMP_Text emptyCellsCountText;
         }
 
 
-        if (
-            !PlayerResources.TrySpendHint(
-                HintType.RevealPiece
-            )
-        )
-        {
-            RefreshUI();
+        if (!PlayerSaveService.TryUseHint(
+    HintType.RevealPiece
+))
+{
+    RefreshUI();
+    return;
+}
 
-            return;
-        }
-
-
-        PlayerStats.RecordHintUsed();
 
         if (AudioManager.Instance != null)
 {
@@ -336,19 +331,14 @@ private TMP_Text emptyCellsCountText;
         }
 
 
-        if (
-            !PlayerResources.TrySpendHint(
-                HintType.RevealEmptyCells
-            )
-        )
-        {
-            RefreshUI();
+        if (!PlayerSaveService.TryUseHint(
+    HintType.RevealEmptyCells
+))
+{
+    RefreshUI();
+    return;
+}
 
-            return;
-        }
-
-
-        PlayerStats.RecordHintUsed();
 
         if (AudioManager.Instance != null)
 {

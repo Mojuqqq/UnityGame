@@ -146,6 +146,10 @@ private AdaptiveGameplayLayout
         baseRewardGrantedThisRun =
             false;
 
+        PlayerSaveService.ImportLegacyLevels(
+    levelDatabase
+);
+
 
         currentLevel =
             LevelSelectionState
@@ -342,83 +346,26 @@ hintManager.Initialize(
     // =====================================================
 
     public int CompleteCurrentLevel()
-    {
-        if (currentLevel == null)
-        {
-            return 0;
-        }
+{
+    if (currentLevel == null)
+        return 0;
 
+    LevelData nextLevel = GetNextLevel();
 
-        bool alreadyCompleted =
-            ProgressManager
-                .IsLevelCompleted(
-                    currentLevel.LevelNumber
-                );
-
-
-        ProgressManager.CompleteLevel(
-            currentLevel.LevelNumber
+    int rewardGranted =
+        PlayerSaveService.CompleteLevelAndReward(
+            currentLevel.LevelNumber,
+            nextLevel != null
+                ? nextLevel.LevelNumber
+                : 0,
+            CompletionRewardCoins
         );
 
+    baseRewardGrantedThisRun =
+        rewardGranted > 0;
 
-        // Дневное задание:
-        // успешное прохождение уровня.
-        PlayerStats
-            .RecordLevelCompletedToday();
-
-
-        int rewardGranted =
-            0;
-
-
-        // Базовая награда выдаётся
-        // только за первое прохождение.
-        if (!alreadyCompleted)
-        {
-            rewardGranted =
-                CompletionRewardCoins;
-
-
-            if (rewardGranted > 0)
-            {
-                PlayerResources.AddCoins(
-                    rewardGranted
-                );
-
-
-                baseRewardGrantedThisRun =
-                    true;
-            }
-
-
-            Debug.Log(
-                $"Level reward: " +
-                $"+{rewardGranted} coins."
-            );
-        }
-
-
-        LevelData nextLevel =
-            GetNextLevel();
-
-
-        if (nextLevel != null)
-        {
-            ProgressManager.UnlockLevel(
-                nextLevel.LevelNumber
-            );
-        }
-
-
-        Debug.Log(
-            $"Completed level " +
-            $"{currentLevel.LevelNumber}"
-        );
-
-
-        return rewardGranted;
-    }
-
+    return rewardGranted;
+}
 
     // =====================================================
     // TRIPLE REWARD
@@ -444,42 +391,15 @@ hintManager.Initialize(
 
 
     public bool TryGrantTripleRewardBonus()
-    {
-        if (!CanClaimTripleReward())
-        {
-            return false;
-        }
+{
+    if (!CanClaimTripleReward())
+        return false;
 
-
-        int bonus =
-            TripleRewardBonusCoins;
-
-
-        if (bonus > 0)
-        {
-            PlayerResources.AddCoins(
-                bonus
-            );
-        }
-
-
-        ProgressManager
-            .MarkTripleRewardClaimed(
-                currentLevel.LevelNumber
-            );
-
-
-        Debug.Log(
-            $"Triple reward bonus: " +
-            $"+{bonus} coins. " +
-            $"Total level reward: " +
-            $"{TripleRewardTotalCoins}."
-        );
-
-
-        return true;
-    }
-
+    return PlayerSaveService.TryGrantTripleReward(
+        currentLevel.LevelNumber,
+        TripleRewardBonusCoins
+    );
+}
 
     // =====================================================
     // CONTINUE

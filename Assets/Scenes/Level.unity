@@ -4471,6 +4471,11 @@ MonoBehaviour:
   topHintsContainer: {fileID: 535532123}
   rowHintsContainer: {fileID: 511991382}
   hintGroupPrefab: {fileID: 7096337251945377733, guid: 3293886ddaa5e2d41ada035a1a668f37, type: 3}
+  animateGridLines: 1
+  successFlashColor: {r: 0.55, g: 1, b: 0.4, a: 0.24}
+  overflowFlashColor: {r: 1, g: 0.25, b: 0.25, a: 0.22}
+  lineFlashDuration: 0.28
+  cellFlashInterval: 0.025
 --- !u!1 &1844359166
 GameObject:
   m_ObjectHideFlags: 0

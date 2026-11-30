@@ -589,35 +589,25 @@ public class LevelSelectManager :
     if (task == null)
         return;
 
-    int currentProgress = GetTaskProgress(task);
+    int currentProgress =
+        GetTaskProgress(task);
 
     if (currentProgress < task.Target)
         return;
 
-    if (PlayerStats.IsTaskRewardClaimed(
-        task.Id,
-        task.Category
-    ))
-    {
-        return;
-    }
-
     int previousBalance =
         PlayerResources.GetCoins();
 
-    // Отмечаем награду полученной.
-    PlayerStats.MarkTaskRewardClaimed(
-        task.Id,
-        task.Category
-    );
+    bool claimed =
+        PlayerSaveService.TryClaimTaskReward(
+            task.Id,
+            task.Category,
+            task.RewardCoins
+        );
 
-    // Начисляем и сохраняем валюту.
-    PlayerResources.AddCoins(
-        task.RewardCoins
-    );
+    if (!claimed)
+        return;
 
-    // Запускаем визуальный эффект до
-    // уничтожения старых карточек заданий.
     CoinRewardAnimator.Play(
         coinsText,
         rewardOrigin,

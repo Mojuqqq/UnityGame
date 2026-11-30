@@ -1,5 +1,4 @@
-using UnityEngine;
-
+using System;
 
 public enum TutorialStep
 {
@@ -10,201 +9,30 @@ public enum TutorialStep
     HintButtons
 }
 
-
 public static class TutorialProgress
 {
-    // =====================================================
-    // KEYS
-    // =====================================================
+    public static bool IsTutorialCompleted() => PlayerSaveService.Data.tutorialCompleted;
+    public static bool IsStepCompleted(TutorialStep step) => PlayerSaveService.Data.tutorialSteps.Contains((int)step);
 
-    private const string CompletedKey =
-        "Puzzle_Tutorial_Completed";
-
-
-    private const string DragPieceKey =
-        "Puzzle_Tutorial_DragPiece";
-
-
-    private const string ReadHintsKey =
-        "Puzzle_Tutorial_ReadHints";
-
-
-    private const string RotatePieceKey =
-        "Puzzle_Tutorial_RotatePiece";
-
-
-    private const string BlockedCellKey =
-        "Puzzle_Tutorial_BlockedCell";
-
-
-    private const string HintButtonsKey =
-        "Puzzle_Tutorial_HintButtons";
-
-
-    // =====================================================
-    // COMPLETE
-    // =====================================================
-
-    public static bool IsTutorialCompleted()
+    public static void MarkStepCompleted(TutorialStep step)
     {
-        return
-            PlayerPrefs.GetInt(
-                CompletedKey,
-                0
-            ) == 1;
-    }
-
-
-    // =====================================================
-    // STEP STATE
-    // =====================================================
-
-    public static bool IsStepCompleted(
-        TutorialStep step
-    )
-    {
-        return
-            PlayerPrefs.GetInt(
-                GetStepKey(step),
-                0
-            ) == 1;
-    }
-
-
-    public static void MarkStepCompleted(
-        TutorialStep step
-    )
-    {
-        PlayerPrefs.SetInt(
-            GetStepKey(step),
-            1
-        );
-
-
-        if (AreAllStepsCompleted())
+        if (!Enum.IsDefined(typeof(TutorialStep), step) || IsStepCompleted(step)) return;
+        PlayerSaveService.Commit(d =>
         {
-            PlayerPrefs.SetInt(
-                CompletedKey,
-                1
-            );
-        }
-
-
-        PlayerPrefs.Save();
+            d.tutorialSteps.Add((int)step);
+            bool all = true;
+            foreach (TutorialStep value in Enum.GetValues(typeof(TutorialStep)))
+                if (!d.tutorialSteps.Contains((int)value)) { all = false; break; }
+            if (all) d.tutorialCompleted = true;
+        });
     }
-
-
-    // =====================================================
-    // ALL STEPS
-    // =====================================================
-
-    private static bool AreAllStepsCompleted()
-    {
-        return
-            IsStepCompleted(
-                TutorialStep.DragPiece
-            )
-            &&
-            IsStepCompleted(
-                TutorialStep.ReadHints
-            )
-            &&
-            IsStepCompleted(
-                TutorialStep.RotatePiece
-            )
-            &&
-            IsStepCompleted(
-                TutorialStep.BlockedCell
-            )
-            &&
-            IsStepCompleted(
-                TutorialStep.HintButtons
-            );
-    }
-
-
-    // =====================================================
-    // KEY
-    // =====================================================
-
-    private static string GetStepKey(
-        TutorialStep step
-    )
-    {
-        switch (step)
-        {
-            case TutorialStep.DragPiece:
-
-                return
-                    DragPieceKey;
-
-
-            case TutorialStep.ReadHints:
-
-                return
-                    ReadHintsKey;
-
-
-            case TutorialStep.RotatePiece:
-
-                return
-                    RotatePieceKey;
-
-
-            case TutorialStep.BlockedCell:
-
-                return
-                    BlockedCellKey;
-
-
-            case TutorialStep.HintButtons:
-
-                return
-                    HintButtonsKey;
-        }
-
-
-        return
-            "Puzzle_Tutorial_Unknown";
-    }
-
-
-    // =====================================================
-    // RESET
-    // =====================================================
 
     public static void ResetForTesting()
     {
-        PlayerPrefs.DeleteKey(
-            CompletedKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            DragPieceKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            ReadHintsKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            RotatePieceKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            BlockedCellKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            HintButtonsKey
-        );
-
-
-        PlayerPrefs.Save();
+        PlayerSaveService.Commit(d =>
+        {
+            d.tutorialCompleted = false;
+            d.tutorialSteps.Clear();
+        });
     }
 }

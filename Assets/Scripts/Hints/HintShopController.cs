@@ -339,41 +339,27 @@ private void HideShopImmediate()
     // =====================================================
 
     public void BuySelectedHints()
-    {
-        int quantity =
-            GetSelectedQuantity();
+{
+    int quantity = GetSelectedQuantity();
 
+    int totalPrice =
+        GetUnitPrice(selectedType) * quantity;
 
-        int totalPrice =
-            GetUnitPrice(
-                selectedType
-            )
-            *
-            quantity;
-
-
-        if (
-            !PlayerResources
-                .TrySpendCoins(
-                    totalPrice
-                )
-        )
-        {
-            RefreshPopup();
-
-            return;
-        }
-
-
-        PlayerResources.AddHints(
+    bool purchased =
+        PlayerSaveService.TryBuyHints(
             selectedType,
-            quantity
+            quantity,
+            totalPrice
         );
 
-
-        RefreshAllUI();
+    if (!purchased)
+    {
+        RefreshPopup();
+        return;
     }
 
+    RefreshAllUI();
+}
 
     // =====================================================
     // REWARDED AD

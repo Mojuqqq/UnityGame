@@ -1,55 +1,21 @@
 using System;
 
-
 public static class MoneyShopRewardService
 {
     public static event Action RewardsChanged;
 
-
-    public static void Grant(
-        MoneyShopProductDefinition product
-    )
+    // This is the existing local grant path, not purchase verification.
+    // Real IAP must call a verified, idempotent transaction service later.
+    public static void Grant(MoneyShopProductDefinition product)
     {
-        if (product == null)
+        if (product == null) return;
+        PlayerSaveService.Commit(d =>
         {
-            return;
-        }
-
-
-        if (product.Coins > 0)
-        {
-            PlayerResources.AddCoins(
-                product.Coins
-            );
-        }
-
-
-        if (product.RevealPieceHints > 0)
-        {
-            PlayerResources.AddHints(
-                HintType.RevealPiece,
-                product.RevealPieceHints
-            );
-        }
-
-
-        if (product.EmptyCellsHints > 0)
-        {
-            PlayerResources.AddHints(
-                HintType.RevealEmptyCells,
-                product.EmptyCellsHints
-            );
-        }
-
-
-        if (product.RemoveAds)
-        {
-            PlayerEntitlements.SetAdsRemoved(
-                true
-            );
-        }
-
-
+            d.coins = PlayerSaveService.AddNonNegative(d.coins, product.Coins);
+            d.revealPieceHints = PlayerSaveService.AddNonNegative(d.revealPieceHints, product.RevealPieceHints);
+            d.emptyCellsHints = PlayerSaveService.AddNonNegative(d.emptyCellsHints, product.EmptyCellsHints);
+            if (product.RemoveAds) d.adsRemoved = true;
+        });
         RewardsChanged?.Invoke();
     }
 }

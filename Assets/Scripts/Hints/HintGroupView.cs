@@ -1,480 +1,129 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum HintGroupVisualType
-{
-    Column,
-    Row
-}
+public enum HintGroupVisualType { Column, Row }
 
 public class HintGroupView : MonoBehaviour
 {
     [Header("Prefab")]
-
-    [SerializeField]
-    private HintIndicatorView indicatorPrefab;
-
-
+    [SerializeField] private HintIndicatorView indicatorPrefab;
     [Header("Sizes")]
-
-    [SerializeField]
-    private Vector2 columnIndicatorSize =
-        new Vector2(
-            32f,
-            12f
-        );
-
-    [SerializeField]
-    private Vector2 rowIndicatorSize =
-        new Vector2(
-            12f,
-            32f
-        );
-
-
+    [SerializeField] private Vector2 columnIndicatorSize = new Vector2(32f, 12f);
+    [SerializeField] private Vector2 rowIndicatorSize = new Vector2(12f, 32f);
     [Header("Spacing")]
-
-    [SerializeField]
-    private float indicatorSpacing = 7f;
-
-    [SerializeField]
-    private float laneSpacing = 8f;
-
-
+    [SerializeField] private float indicatorSpacing = 7f;
+    [SerializeField] private float laneSpacing = 8f;
     [Header("Edge Alignment")]
+    [SerializeField] private float edgePadding = 0f;
 
-    [Tooltip(
-        "Отступ индикаторов от нижней границы TopHints " +
-        "или левой границы RowHints."
-    )]
-    [SerializeField]
-    private float edgePadding = 0f;
-
-
-    private readonly List<HintIndicatorView>
-        indicators =
-            new List<HintIndicatorView>();
-
-
+    private readonly List<HintIndicatorView> indicators = new List<HintIndicatorView>();
     private int targetCount;
-
+    private int committedCount;
     private HintGroupVisualType visualType;
 
-
-    // =====================================================
-    // INITIALIZE
-    // =====================================================
-
-    public void Initialize(
-        int newTargetCount,
-        HintGroupVisualType newVisualType
-    )
+    public void Initialize(int newTargetCount, HintGroupVisualType newVisualType)
     {
-        targetCount =
-            Mathf.Max(
-                0,
-                newTargetCount
-            );
-
-
-        visualType =
-            newVisualType;
-
-
+        targetCount = Mathf.Max(0, newTargetCount);
+        committedCount = 0;
+        visualType = newVisualType;
         BuildIndicators();
-
-
-        UpdateProgress(
-            0
-        );
+        RenderProgress(0, false);
     }
 
+    public void UpdateProgress(int currentCount) => UpdateCommittedProgress(currentCount);
 
-    // =====================================================
-    // PROGRESS
-    // =====================================================
-
-    public void UpdateProgress(
-        int currentCount
-    )
+    // 1 = newly satisfied, -1 = newly exceeded, 0 = no new line feedback.
+    public int UpdateCommittedProgress(int currentCount)
     {
-        if (indicators.Count == 0)
-        {
-            return;
-        }
-
-
-        // Перебор:
-        // все индикаторы группы красные.
-        if (currentCount > targetCount)
-        {
-            foreach (
-                HintIndicatorView indicator
-                in indicators
-            )
-            {
-                indicator.SetState(
-                    HintIndicatorState.Overflow
-                );
-            }
-
-
-            return;
-        }
-
-
-        for (
-            int i = 0;
-            i < indicators.Count;
-            i++
-        )
-        {
-            if (i < currentCount)
-            {
-                indicators[i]
-                    .SetState(
-                        HintIndicatorState.Filled
-                    );
-            }
-            else
-            {
-                indicators[i]
-                    .SetState(
-                        HintIndicatorState.Empty
-                    );
-            }
-        }
+        int previous = committedCount;
+        committedCount = currentCount;
+        RenderProgress(currentCount, true);
+        int feedback = currentCount > targetCount && previous <= targetCount ? -1
+            : currentCount == targetCount && previous != targetCount ? 1 : 0;
+        if (feedback != 0)
+            foreach (HintIndicatorView indicator in indicators)
+                if (indicator != null) indicator.PlayFeedback(feedback < 0);
+        return feedback;
     }
 
+    public void ShowPreviewProgress(int currentCount) => RenderProgress(currentCount, true);
 
-    // =====================================================
-    // BUILD
-    // =====================================================
+    private void RenderProgress(int count, bool animate)
+    {
+        for (int i = 0; i < indicators.Count; i++)
+        {
+            if (indicators[i] == null) continue;
+            HintIndicatorState state = count > targetCount ? HintIndicatorState.Overflow
+                : i < count ? HintIndicatorState.Filled : HintIndicatorState.Empty;
+            indicators[i].SetState(state, animate);
+        }
+    }
 
     private void BuildIndicators()
     {
         ClearIndicators();
-
-
-        if (
-            indicatorPrefab == null ||
-            targetCount <= 0
-        )
+        if (indicatorPrefab == null || targetCount <= 0) return;
+        if (visualType == HintGroupVisualType.Column)
         {
-            return;
-        }
-
-
-        if (
-            visualType ==
-            HintGroupVisualType.Column
-        )
-        {
-            BuildColumnIndicators();
+            if (targetCount <= 5) BuildVerticalLane(targetCount, 0f);
+            else
+            {
+                int left = targetCount / 2;
+                float offset = (columnIndicatorSize.x + laneSpacing) * 0.5f;
+                BuildVerticalLane(left, -offset);
+                BuildVerticalLane(targetCount - left, offset);
+            }
         }
         else
         {
-            BuildRowIndicators();
+            if (targetCount <= 5) BuildHorizontalLane(targetCount, 0f);
+            else
+            {
+                int top = targetCount / 2;
+                float offset = (rowIndicatorSize.y + laneSpacing) * 0.5f;
+                BuildHorizontalLane(top, offset);
+                BuildHorizontalLane(targetCount - top, -offset);
+            }
         }
     }
 
-
-    // =====================================================
-    // TOP / COLUMN HINTS
-    //
-    // Индикаторы прижаты к BOTTOM.
-    // =====================================================
-
-    private void BuildColumnIndicators()
+    private void BuildVerticalLane(int count, float x)
     {
-        if (targetCount <= 5)
-        {
-            BuildVerticalLane(
-                targetCount,
-                0f
-            );
-
-
-            return;
-        }
-
-
-        int leftCount =
-            targetCount / 2;
-
-
-        int rightCount =
-            targetCount -
-            leftCount;
-
-
-        float xOffset =
-            (
-                columnIndicatorSize.x +
-                laneSpacing
-            ) * 0.5f;
-
-
-        BuildVerticalLane(
-            leftCount,
-            -xOffset
-        );
-
-
-        BuildVerticalLane(
-            rightCount,
-            xOffset
-        );
+        float firstY = edgePadding + columnIndicatorSize.y * 0.5f;
+        for (int i = 0; i < count; i++)
+            CreateIndicator(columnIndicatorSize, new Vector2(0.5f, 0f),
+                new Vector2(x, firstY + i * (columnIndicatorSize.y + indicatorSpacing)));
     }
 
-
-    private void BuildVerticalLane(
-        int count,
-        float x
-    )
+    private void BuildHorizontalLane(int count, float y)
     {
-        if (count <= 0)
-        {
-            return;
-        }
-
-
-        // Anchor находится на BOTTOM CENTER группы.
-        //
-        // Первая полоска касается нижней границы,
-        // следующие строятся вверх.
-
-        float firstY =
-            edgePadding +
-            columnIndicatorSize.y *
-            0.5f;
-
-
-        for (
-            int i = 0;
-            i < count;
-            i++
-        )
-        {
-            float y =
-                firstY +
-                i *
-                (
-                    columnIndicatorSize.y +
-                    indicatorSpacing
-                );
-
-
-            CreateIndicator(
-                columnIndicatorSize,
-
-                new Vector2(
-                    0.5f,
-                    0f
-                ),
-
-                new Vector2(
-                    x,
-                    y
-                )
-            );
-        }
+        float firstX = edgePadding + rowIndicatorSize.x * 0.5f;
+        for (int i = 0; i < count; i++)
+            CreateIndicator(rowIndicatorSize, new Vector2(0f, 0.5f),
+                new Vector2(firstX + i * (rowIndicatorSize.x + indicatorSpacing), y));
     }
 
-
-    // =====================================================
-    // RIGHT / ROW HINTS
-    //
-    // Индикаторы прижаты к LEFT.
-    // =====================================================
-
-    private void BuildRowIndicators()
+    private void CreateIndicator(Vector2 size, Vector2 anchor, Vector2 position)
     {
-        if (targetCount <= 5)
-        {
-            BuildHorizontalLane(
-                targetCount,
-                0f
-            );
-
-
-            return;
-        }
-
-
-        int topCount =
-            targetCount / 2;
-
-
-        int bottomCount =
-            targetCount -
-            topCount;
-
-
-        float yOffset =
-            (
-                rowIndicatorSize.y +
-                laneSpacing
-            ) * 0.5f;
-
-
-        BuildHorizontalLane(
-            topCount,
-            yOffset
-        );
-
-
-        BuildHorizontalLane(
-            bottomCount,
-            -yOffset
-        );
+        HintIndicatorView indicator = Instantiate(indicatorPrefab, transform);
+        indicator.name = $"HintIndicator_{indicators.Count}";
+        RectTransform rect = indicator.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = anchor;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        indicator.SetSize(size);
+        rect.anchoredPosition = position;
+        indicator.SetState(HintIndicatorState.Empty, false);
+        indicators.Add(indicator);
     }
-
-
-    private void BuildHorizontalLane(
-        int count,
-        float y
-    )
-    {
-        if (count <= 0)
-        {
-            return;
-        }
-
-
-        // Anchor находится на LEFT CENTER группы.
-        //
-        // Первая полоска начинается прямо от левого края,
-        // остальные строятся вправо.
-
-        float firstX =
-            edgePadding +
-            rowIndicatorSize.x *
-            0.5f;
-
-
-        for (
-            int i = 0;
-            i < count;
-            i++
-        )
-        {
-            float x =
-                firstX +
-                i *
-                (
-                    rowIndicatorSize.x +
-                    indicatorSpacing
-                );
-
-
-            CreateIndicator(
-                rowIndicatorSize,
-
-                new Vector2(
-                    0f,
-                    0.5f
-                ),
-
-                new Vector2(
-                    x,
-                    y
-                )
-            );
-        }
-    }
-
-
-    // =====================================================
-    // CREATE
-    // =====================================================
-
-    private void CreateIndicator(
-        Vector2 size,
-        Vector2 anchor,
-        Vector2 position
-    )
-    {
-        HintIndicatorView indicator =
-            Instantiate(
-                indicatorPrefab,
-                transform
-            );
-
-
-        indicator.name =
-            $"HintIndicator_{indicators.Count}";
-
-
-        RectTransform indicatorRect =
-            indicator.GetComponent<
-                RectTransform
-            >();
-
-
-        indicatorRect.anchorMin =
-            anchor;
-
-        indicatorRect.anchorMax =
-            anchor;
-
-        indicatorRect.pivot =
-            new Vector2(
-                0.5f,
-                0.5f
-            );
-
-
-        indicator.SetSize(
-            size
-        );
-
-
-        indicatorRect.anchoredPosition =
-            position;
-
-
-        indicator.SetState(
-            HintIndicatorState.Empty
-        );
-
-
-        indicators.Add(
-            indicator
-        );
-    }
-
-
-    // =====================================================
-    // CLEAR
-    // =====================================================
 
     private void ClearIndicators()
     {
         indicators.Clear();
-
-
-        for (
-            int i =
-                transform.childCount - 1;
-            i >= 0;
-            i--
-        )
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            GameObject child =
-                transform
-                    .GetChild(i)
-                    .gameObject;
-
-
-            child.SetActive(
-                false
-            );
-
-
-            Destroy(
-                child
-            );
+            GameObject child = transform.GetChild(i).gameObject;
+            child.SetActive(false);
+            Destroy(child);
         }
     }
 }

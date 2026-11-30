@@ -1,43 +1,12 @@
-using UnityEngine;
-
-
 public static class PlayerEntitlements
 {
-    private const string AdsRemovedKey =
-        "Puzzle_Ads_Removed";
+    public static bool AreAdsRemoved() => PlayerSaveService.Data.adsRemoved;
 
-
-    public static bool AreAdsRemoved()
+    public static void SetAdsRemoved(bool value)
     {
-        return
-            PlayerPrefs.GetInt(
-                AdsRemovedKey,
-                0
-            ) == 1;
+        if (AreAdsRemoved() == value) return;
+        PlayerSaveService.Commit(d => d.adsRemoved = value);
     }
 
-
-    public static void SetAdsRemoved(
-        bool value
-    )
-    {
-        PlayerPrefs.SetInt(
-            AdsRemovedKey,
-            value ? 1 : 0
-        );
-
-
-        PlayerPrefs.Save();
-    }
-
-
-    public static void ResetForTesting()
-    {
-        PlayerPrefs.DeleteKey(
-            AdsRemovedKey
-        );
-
-
-        PlayerPrefs.Save();
-    }
+    public static void ResetForTesting() => SetAdsRemoved(false);
 }

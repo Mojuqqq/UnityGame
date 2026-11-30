@@ -1,241 +1,50 @@
-using UnityEngine;
-
-
 public enum HintType
 {
     RevealPiece,
     RevealEmptyCells
 }
 
-
 public static class PlayerResources
 {
-    private const string CoinsKey =
-        "Puzzle_Player_Coins";
+    public static int GetCoins() => PlayerSaveService.Data.coins;
 
-
-    private const string RevealPieceHintsKey =
-        "Puzzle_Hints_RevealPiece";
-
-
-    private const string EmptyCellsHintsKey =
-        "Puzzle_Hints_EmptyCells";
-
-
-    // Пока тестовые стартовые значения.
-    private const int DefaultCoins =
-        0;
-
-    private const int DefaultRevealPieceHints =
-        2;
-
-    private const int DefaultEmptyCellsHints =
-        2;
-
-
-    // =====================================================
-    // COINS
-    // =====================================================
-
-    public static int GetCoins()
+    public static void AddCoins(int amount)
     {
-        return PlayerPrefs.GetInt(
-            CoinsKey,
-            DefaultCoins
-        );
+        if (amount <= 0) return;
+        PlayerSaveService.Commit(d => d.coins = PlayerSaveService.AddNonNegative(d.coins, amount));
     }
 
-
-    public static void AddCoins(
-        int amount
-    )
+    public static bool TrySpendCoins(int amount)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
-
-
-        PlayerPrefs.SetInt(
-            CoinsKey,
-            GetCoins() + amount
-        );
-
-
-        PlayerPrefs.Save();
-    }
-
-
-    public static bool TrySpendCoins(
-        int amount
-    )
-    {
-        if (amount <= 0)
-        {
-            return true;
-        }
-
-
-        int current =
-            GetCoins();
-
-
-        if (current < amount)
-        {
-            return false;
-        }
-
-
-        PlayerPrefs.SetInt(
-            CoinsKey,
-            current - amount
-        );
-
-
-        PlayerPrefs.Save();
-
-
+        if (amount <= 0) return true;
+        if (GetCoins() < amount) return false;
+        PlayerSaveService.Commit(d => d.coins -= amount);
         return true;
     }
 
+    public static int GetHintCount(HintType type) => PlayerSaveService.GetHints(PlayerSaveService.Data, type);
 
-    // =====================================================
-    // HINTS
-    // =====================================================
-
-    public static int GetHintCount(
-        HintType type
-    )
+    public static void AddHints(HintType type, int amount)
     {
-        switch (type)
-        {
-            case HintType.RevealPiece:
-
-                return PlayerPrefs.GetInt(
-                    RevealPieceHintsKey,
-                    DefaultRevealPieceHints
-                );
-
-
-            case HintType.RevealEmptyCells:
-
-                return PlayerPrefs.GetInt(
-                    EmptyCellsHintsKey,
-                    DefaultEmptyCellsHints
-                );
-        }
-
-
-        return 0;
+        if (!PlayerSaveService.ValidHint(type) || amount <= 0) return;
+        PlayerSaveService.Commit(d => PlayerSaveService.SetHints(d, type,
+            PlayerSaveService.AddNonNegative(PlayerSaveService.GetHints(d, type), amount)));
     }
 
-
-    public static void AddHints(
-        HintType type,
-        int amount
-    )
+    public static bool TrySpendHint(HintType type)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
-
-
-        string key =
-            GetHintKey(
-                type
-            );
-
-
-        PlayerPrefs.SetInt(
-            key,
-            GetHintCount(type) + amount
-        );
-
-
-        PlayerPrefs.Save();
-    }
-
-
-    public static bool TrySpendHint(
-        HintType type
-    )
-    {
-        int current =
-            GetHintCount(
-                type
-            );
-
-
-        if (current <= 0)
-        {
-            return false;
-        }
-
-
-        PlayerPrefs.SetInt(
-            GetHintKey(type),
-            current - 1
-        );
-
-
-        PlayerPrefs.Save();
-
-
+        if (GetHintCount(type) <= 0) return false;
+        PlayerSaveService.Commit(d => PlayerSaveService.SetHints(d, type, PlayerSaveService.GetHints(d, type) - 1));
         return true;
     }
-
-
-    private static string GetHintKey(
-        HintType type
-    )
-    {
-        switch (type)
-        {
-            case HintType.RevealPiece:
-
-                return
-                    RevealPieceHintsKey;
-
-
-            case HintType.RevealEmptyCells:
-
-                return
-                    EmptyCellsHintsKey;
-        }
-
-
-        return "";
-    }
-
-
-    // =====================================================
-    // TEST RESET
-    // =====================================================
 
     public static void ResetForTesting()
     {
-        PlayerPrefs.DeleteKey(
-            CoinsKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            RevealPieceHintsKey
-        );
-
-
-        PlayerPrefs.DeleteKey(
-            EmptyCellsHintsKey
-        );
-
-
-        // Старый ресурс больше не используется.
-        PlayerPrefs.DeleteKey(
-            "Puzzle_Player_Hints"
-        );
-
-
-        PlayerPrefs.Save();
+        PlayerSaveService.Commit(d =>
+        {
+            d.coins = 0;
+            d.revealPieceHints = 2;
+            d.emptyCellsHints = 2;
+        });
     }
 }
