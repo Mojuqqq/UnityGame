@@ -351,18 +351,11 @@ public class LevelSelectManager :
     // =====================================================
 
     private void RefreshCoins()
-    {
-        if (coinsText == null)
-        {
-            return;
-        }
-
-
-        coinsText.text =
-            PlayerResources
-                .GetCoins()
-                .ToString();
-    }
+{
+    CoinRewardAnimator.RefreshCounter(
+        coinsText
+    );
+}
 
 
     // =====================================================
@@ -482,11 +475,14 @@ public class LevelSelectManager :
 
 
             item.Initialize(
-                task,
-                currentProgress,
-                rewardClaimed,
-                OnTaskClaimRequested
-            );
+    task,
+    currentProgress,
+    rewardClaimed,
+    claimedTask => OnTaskClaimRequested(
+        claimedTask,
+        item.RewardOrigin
+    )
+);
         }
     }
 
@@ -586,78 +582,65 @@ public class LevelSelectManager :
     // =====================================================
 
     private void OnTaskClaimRequested(
-        TaskDefinition task
-    )
+    TaskDefinition task,
+    RectTransform rewardOrigin
+)
+{
+    if (task == null)
+        return;
+
+    int currentProgress = GetTaskProgress(task);
+
+    if (currentProgress < task.Target)
+        return;
+
+    if (PlayerStats.IsTaskRewardClaimed(
+        task.Id,
+        task.Category
+    ))
     {
-        if (task == null)
-        {
-            return;
-        }
-
-
-        int currentProgress =
-            GetTaskProgress(
-                task
-            );
-
-
-        if (
-            currentProgress <
-            task.Target
-        )
-        {
-            return;
-        }
-
-
-        if (
-            PlayerStats
-                .IsTaskRewardClaimed(
-                    task.Id,
-                    task.Category
-                )
-        )
-        {
-            return;
-        }
-
-
-        PlayerStats
-            .MarkTaskRewardClaimed(
-                task.Id,
-                task.Category
-            );
-
-
-        PlayerResources.AddCoins(
-            task.RewardCoins
-        );
-
-
-        RefreshMenu();
-
-
-        // Обновляем открытый список,
-        // чтобы кнопка сразу стала "ПОЛУЧЕНО".
-        if (
-            task.Category ==
-            TaskCategory.Achievement
-        )
-        {
-            BuildTaskList(
-                TaskCategory.Achievement,
-                achievementsContent
-            );
-        }
-        else
-        {
-            BuildTaskList(
-                TaskCategory.Daily,
-                dailyTasksContent
-            );
-        }
+        return;
     }
 
+    int previousBalance =
+        PlayerResources.GetCoins();
+
+    // Отмечаем награду полученной.
+    PlayerStats.MarkTaskRewardClaimed(
+        task.Id,
+        task.Category
+    );
+
+    // Начисляем и сохраняем валюту.
+    PlayerResources.AddCoins(
+        task.RewardCoins
+    );
+
+    // Запускаем визуальный эффект до
+    // уничтожения старых карточек заданий.
+    CoinRewardAnimator.Play(
+        coinsText,
+        rewardOrigin,
+        previousBalance
+    );
+
+    RefreshMenu();
+
+    if (task.Category == TaskCategory.Achievement)
+    {
+        BuildTaskList(
+            TaskCategory.Achievement,
+            achievementsContent
+        );
+    }
+    else
+    {
+        BuildTaskList(
+            TaskCategory.Daily,
+            dailyTasksContent
+        );
+    }
+}
 
     // =====================================================
     // BADGES

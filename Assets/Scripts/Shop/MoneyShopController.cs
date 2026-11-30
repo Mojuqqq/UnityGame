@@ -499,13 +499,9 @@ private void HideShopImmediate()
 
     private void RefreshCounters()
     {
-        if (coinsText != null)
-        {
-            coinsText.text =
-                PlayerResources
-                    .GetCoins()
-                    .ToString();
-        }
+        CoinRewardAnimator.RefreshCounter(
+    coinsText
+);
 
 
         if (revealPieceCountText != null)

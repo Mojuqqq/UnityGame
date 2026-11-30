@@ -9237,6 +9237,7 @@ GameObject:
   - component: {fileID: 1527073457}
   - component: {fileID: 1527073459}
   - component: {fileID: 1527073458}
+  - component: {fileID: 1527073460}
   m_Layer: 5
   m_Name: CoinCountText
   m_TagString: Untagged
@@ -9363,6 +9364,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1527073456}
   m_CullTransparentMesh: 1
+--- !u!114 &1527073460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527073456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f52efce56f2294c91845021c3f89d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinRewardAnimator
+  targetIcon: {fileID: 1051296906}
+  effectsLayer: {fileID: 0}
+  starSprite: {fileID: 0}
+  starCount: 612
+  starSize: 56
+  flightDuration: 0.48
+  spawnInterval: 0.055
+  arcHeight: 240
+  spread: 120
+  arrivalScale: 0.55
+  pulseDuration: 0.18
+  pulseScale: 1.16
+  playRewardSound: 1
 --- !u!1 &1527111121
 GameObject:
   m_ObjectHideFlags: 0

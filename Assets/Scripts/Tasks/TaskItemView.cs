@@ -42,6 +42,12 @@ public class TaskItemView :
         claimCallback;
 
 
+    public RectTransform RewardOrigin =>
+    rewardText != null
+        ? rewardText.rectTransform
+        : transform as RectTransform;
+
+
     // =====================================================
     // INITIALIZE
     // =====================================================

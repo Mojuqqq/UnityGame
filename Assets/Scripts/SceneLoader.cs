@@ -1,75 +1,33 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
-public class SceneLoader :
-    MonoBehaviour
+public class SceneLoader : MonoBehaviour
 {
-    // =====================================================
-    // HOME
-    // =====================================================
-
     public void LoadHomeMenu()
     {
-        LevelSelectionState
-            .ClearSelection();
-
-
-        SceneManager.LoadScene(
-            "Menu"
-        );
+        if (SceneTransition.TryLoad("Menu"))
+            LevelSelectionState.ClearSelection();
     }
 
-
-    // Оставляем старое имя метода,
-    // чтобы существующие UnityEvents не сломались.
+    // Existing UnityEvents may still use this method name.
     public void LoadLevelSelect()
     {
         LoadHomeMenu();
     }
 
-
-    // =====================================================
-    // GAME
-    // =====================================================
-
     public void LoadGameScene()
     {
-        SceneManager.LoadScene(
-            "Level"
-        );
+        SceneTransition.TryLoad("Level");
     }
-
-
-    // =====================================================
-    // LOADING SCREEN
-    // =====================================================
 
     public void LoadMainMenu()
     {
-        LevelSelectionState
-            .ClearSelection();
-
-
-        SceneManager.LoadScene(
-            "Loading"
-        );
+        if (SceneTransition.TryLoad("Loading"))
+            LevelSelectionState.ClearSelection();
     }
-
-
-    // =====================================================
-    // RELOAD
-    // =====================================================
 
     public void ReloadCurrentScene()
     {
-        Scene currentScene =
-            SceneManager
-                .GetActiveScene();
-
-
-        SceneManager.LoadScene(
-            currentScene.name
-        );
+        SceneTransition.TryLoad(SceneManager.GetActiveScene().name);
     }
 }

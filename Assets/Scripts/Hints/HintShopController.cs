@@ -435,13 +435,9 @@ private void HideShopImmediate()
         }
 
 
-        if (coinsText != null)
-        {
-            coinsText.text =
-                PlayerResources
-                    .GetCoins()
-                    .ToString();
-        }
+        CoinRewardAnimator.RefreshCounter(
+    coinsText
+);
 
 
         RefreshPopup();
@@ -570,13 +566,9 @@ private void HideShopImmediate()
         // COINS
         // ---------------------------------------------
 
-        if (coinsText != null)
-        {
-            coinsText.text =
-                PlayerResources
-                    .GetCoins()
-                    .ToString();
-        }
+        CoinRewardAnimator.RefreshCounter(
+    coinsText
+);
     }
 
 
