@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: 025aa0c662e34114bb837303f771860d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_Material: {instanceID: 0}
+  - m_Sprite: {instanceID: 0}
+  - darkStyle: {fileID: 11400000, guid: a94d789a03e8c2643a6ff76c00d0d3ed, type: 2}
+  - lightStyle: {fileID: 11400000, guid: f268ee304fde4b04a8fc5dc8cf2d65f4, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

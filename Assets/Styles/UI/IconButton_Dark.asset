@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e77b698a2e72c4fa9fbb4371c26fb7, type: 3}
+  m_Name: IconButton_Dark
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImageStyle
+  appearance:
+    cornerRadius: 42
+    individualCorners: 0
+    cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+    fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
+    useGradient: 1
+    gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
+    gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
+    fillGradientAngle: 90
+    borderWidth: 2.5
+    borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
+    borderOpacity: 65
+    borderSoftness: 1.2
+    borderGradient: 1
+    borderGradientStart: {r: 0.19215687, g: 0.2509804, b: 0.29803923, a: 1}
+    borderGradientEnd: {r: 0.52156866, g: 0.5921569, b: 0.65882355, a: 1}
+    borderGradientAngle: 90
+    borderVisibility: 100
+    borderRevealAngle: 0
+    borderRevealFeather: 0
+    edgeFeather: 1.5
+    cornerSegments: 16
+    shadows:
+    - enabled: 1
+      kind: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      opacity: 80
+      distance: 9
+      angle: 270
+      blur: 12
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
+    - enabled: 1
+      kind: 1
+      color: {r: 0.8509804, g: 0.9137255, b: 0.9647059, a: 1}
+      opacity: 22
+      distance: 4
+      angle: 270
+      blur: 4
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
