@@ -1,0 +1,1549 @@
+fileFormatVersion: 2
+guid: b2c57b64f432538478a13037095f8169
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7909145848455340771
+    second: TwistIQ_Logo_Tiles_1080x1080_0
+  - first:
+      213: 3401486071664182101
+    second: TwistIQ_Logo_Tiles_1080x1080_1
+  - first:
+      213: -5722634731030650994
+    second: TwistIQ_Logo_Tiles_1080x1080_2
+  - first:
+      213: 2391884281366784029
+    second: TwistIQ_Logo_Tiles_1080x1080_3
+  - first:
+      213: 3966224761968160952
+    second: TwistIQ_Logo_Tiles_1080x1080_4
+  - first:
+      213: 1897541072812732726
+    second: TwistIQ_Logo_Tiles_1080x1080_5
+  - first:
+      213: 5782483230244667434
+    second: TwistIQ_Logo_Tiles_1080x1080_6
+  - first:
+      213: 284539134316298419
+    second: TwistIQ_Logo_Tiles_1080x1080_7
+  - first:
+      213: -3606561449905568790
+    second: TwistIQ_Logo_Tiles_1080x1080_8
+  - first:
+      213: 4061064720191706797
+    second: TwistIQ_Logo_Tiles_1080x1080_9
+  - first:
+      213: -6065569635866926703
+    second: TwistIQ_Logo_Tiles_1080x1080_10
+  - first:
+      213: 8822746580846928767
+    second: TwistIQ_Logo_Tiles_1080x1080_11
+  - first:
+      213: -2366703588672832120
+    second: TwistIQ_Logo_Tiles_1080x1080_12
+  - first:
+      213: 2823159666649869643
+    second: TwistIQ_Logo_Tiles_1080x1080_13
+  - first:
+      213: 5557301346657675444
+    second: TwistIQ_Logo_Tiles_1080x1080_14
+  - first:
+      213: -7648745348751243560
+    second: TwistIQ_Logo_Tiles_1080x1080_15
+  - first:
+      213: -4037601985673779340
+    second: TwistIQ_Logo_Tiles_1080x1080_16
+  - first:
+      213: -6359668258464394014
+    second: TwistIQ_Logo_Tiles_1080x1080_17
+  - first:
+      213: -3830719928106913595
+    second: TwistIQ_Logo_Tiles_1080x1080_18
+  - first:
+      213: -24255746634887231
+    second: TwistIQ_Logo_Tiles_1080x1080_19
+  - first:
+      213: 6587575689867553454
+    second: TwistIQ_Logo_Tiles_1080x1080_20
+  - first:
+      213: 7304985486941071538
+    second: TwistIQ_Logo_Tiles_1080x1080_21
+  - first:
+      213: 7271534088892997129
+    second: TwistIQ_Logo_Tiles_1080x1080_22
+  - first:
+      213: -4808533420881692216
+    second: TwistIQ_Logo_Tiles_1080x1080_23
+  - first:
+      213: -5910843738833342771
+    second: TwistIQ_Logo_Tiles_1080x1080_24
+  - first:
+      213: 4061138838380738701
+    second: TwistIQ_Logo_Tiles_1080x1080_25
+  - first:
+      213: 8609324833002654011
+    second: TwistIQ_Logo_Tiles_1080x1080_26
+  - first:
+      213: 7578086274635355841
+    second: TwistIQ_Logo_Tiles_1080x1080_27
+  - first:
+      213: -432931170742198020
+    second: TwistIQ_Logo_Tiles_1080x1080_28
+  - first:
+      213: 4911998000970192522
+    second: TwistIQ_Logo_Tiles_1080x1080_29
+  - first:
+      213: 2834675884258550542
+    second: TwistIQ_Logo_Tiles_1080x1080_30
+  - first:
+      213: -5696436966123551492
+    second: TwistIQ_Logo_Tiles_1080x1080_31
+  - first:
+      213: -8806984482746503088
+    second: TwistIQ_Logo_Tiles_1080x1080_32
+  - first:
+      213: 2952808317120678135
+    second: TwistIQ_Logo_Tiles_1080x1080_33
+  - first:
+      213: -7512817131863161369
+    second: TwistIQ_Logo_Tiles_1080x1080_34
+  - first:
+      213: -3790139081890930791
+    second: TwistIQ_Logo_Tiles_1080x1080_35
+  - first:
+      213: -3042384268146482228
+    second: TwistIQ_Logo_Tiles_1080x1080_36
+  - first:
+      213: -3336903782891235286
+    second: TwistIQ_Logo_Tiles_1080x1080_37
+  - first:
+      213: -1117578182866320121
+    second: TwistIQ_Logo_Tiles_1080x1080_38
+  - first:
+      213: -2794965604060661614
+    second: TwistIQ_Logo_Tiles_1080x1080_39
+  - first:
+      213: 836148711544836718
+    second: TwistIQ_Logo_Tiles_1080x1080_40
+  - first:
+      213: 7978708158811272729
+    second: TwistIQ_Logo_Tiles_1080x1080_41
+  - first:
+      213: 3766901248610297305
+    second: TwistIQ_Logo_Tiles_1080x1080_42
+  - first:
+      213: -1538490292212530615
+    second: TwistIQ_Logo_Tiles_1080x1080_43
+  - first:
+      213: 6981055152562557259
+    second: TwistIQ_Logo_Tiles_1080x1080_44
+  - first:
+      213: -8958663421391535530
+    second: TwistIQ_Logo_Tiles_1080x1080_45
+  - first:
+      213: -5264405379100968433
+    second: TwistIQ_Logo_Tiles_1080x1080_46
+  - first:
+      213: -3530961286170683049
+    second: TwistIQ_Logo_Tiles_1080x1080_47
+  - first:
+      213: 2760482901644797557
+    second: TwistIQ_Logo_Tiles_1080x1080_48
+  - first:
+      213: -5133278289394585775
+    second: TwistIQ_Logo_Tiles_1080x1080_49
+  - first:
+      213: 8247014606088207964
+    second: TwistIQ_Logo_Tiles_1080x1080_50
+  - first:
+      213: 5924038899027494784
+    second: TwistIQ_Logo_Tiles_1080x1080_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 912
+        width: 205
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d501a51c11d3290800000000000000
+      internalID: -7909145848455340771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_1
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 959
+        width: 106
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5538bf17f81843f20800000000000000
+      internalID: 3401486071664182101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_2
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 1053
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fda9d280e1590b0800000000000000
+      internalID: -5722634731030650994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_3
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1050
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1825b6c41ea13120800000000000000
+      internalID: 2391884281366784029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_4
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 1053
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b07874386cda0730800000000000000
+      internalID: 3966224761968160952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_5
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 1051
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63177b75d8b655a10800000000000000
+      internalID: 1897541072812732726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_6
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 961
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20036a6cd18f3050800000000000000
+      internalID: 5782483230244667434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_7
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 939
+        width: 103
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0ce99c5d2e2f300800000000000000
+      internalID: 284539134316298419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_8
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 968
+        width: 45
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3c2cd387be2fdc0800000000000000
+      internalID: -3606561449905568790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_9
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 977
+        width: 94
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6d5e8b8dccb5830800000000000000
+      internalID: 4061064720191706797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_10
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 1001
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191a1cd8d84c2dba0800000000000000
+      internalID: -6065569635866926703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_11
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 983
+        width: 18
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f736ca63541b07a70800000000000000
+      internalID: 8822746580846928767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_12
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 1026
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d738c10a7c72fd0800000000000000
+      internalID: -2366703588672832120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_13
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 959
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d20e252c0ed2720800000000000000
+      internalID: 2823159666649869643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_14
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 997
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8a45581208f1d40800000000000000
+      internalID: 5557301346657675444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_15
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1010
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6c24e41a23ad590800000000000000
+      internalID: -7648745348751243560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_16
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1005
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477a08bd26e87f7c0800000000000000
+      internalID: -4037601985673779340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_17
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 973
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e417e4f96bedb7a0800000000000000
+      internalID: -6359668258464394014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_18
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 946
+        width: 25
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c07d2b758c86dac0800000000000000
+      internalID: -3830719928106913595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_19
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 973
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfc016e683d9aff0800000000000000
+      internalID: -24255746634887231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_20
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 980
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaaed8dff25cb6b50800000000000000
+      internalID: 6587575689867553454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_21
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 975
+        width: 31
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8a18ec895806560800000000000000
+      internalID: 7304985486941071538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1071
+        height: 962
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e5c944abda9e460800000000000000
+      internalID: 7271534088892997129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_23
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 944
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9b0c59458a44db0800000000000000
+      internalID: -4808533420881692216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_24
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 958
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce2fffbfe678fda0800000000000000
+      internalID: -5910843738833342771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_25
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 954
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88f935b1401c5830800000000000000
+      internalID: 4061138838380738701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_26
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 947
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39821b42577a7770800000000000000
+      internalID: 8609324833002654011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_27
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 944
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c657ecf055ca2960800000000000000
+      internalID: 7578086274635355841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_28
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 947
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0a7bbd46bedf9f0800000000000000
+      internalID: -432931170742198020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_29
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 941
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86d141382cea2440800000000000000
+      internalID: 4911998000970192522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_30
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 927
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03e89ea2bac65720800000000000000
+      internalID: 2834675884258550542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_31
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 920
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf44dc4a2c032f0b0800000000000000
+      internalID: -5696436966123551492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_32
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 932
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050748b364e47c580800000000000000
+      internalID: -8806984482746503088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_33
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 926
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f80ccf058b7af820800000000000000
+      internalID: 2952808317120678135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_34
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 926
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5c3d88f9c1db790800000000000000
+      internalID: -7512817131863161369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_35
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 914
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fd0960698b66bc0800000000000000
+      internalID: -3790139081890930791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 767
+        width: 29
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc364ea90a747c5d0800000000000000
+      internalID: -3042384268146482228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_37
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 678
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a285c1b60bfe0b1d0800000000000000
+      internalID: -3336903782891235286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_38
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 659
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705c68950909d70f0800000000000000
+      internalID: -1117578182866320121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_39
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 615
+        width: 55
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298778a67994639d0800000000000000
+      internalID: -2794965604060661614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 110
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62d703b2d89a9b00800000000000000
+      internalID: 836148711544836718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_41
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 599
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916f4742cc01abe60800000000000000
+      internalID: 7978708158811272729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_42
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 559
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5646b4ab8b64430800000000000000
+      internalID: 3766901248610297305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_43
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 510
+        width: 18
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94209420b3f26aae0800000000000000
+      internalID: -1538490292212530615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_44
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 518
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41d6ed8ca0b1e060800000000000000
+      internalID: 6981055152562557259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_45
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 491
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6520ca1551f6ca380800000000000000
+      internalID: -8958663421391535530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_46
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 421
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0af701233311f6b0800000000000000
+      internalID: -5264405379100968433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_47
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 385
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759d3260b618ffec0800000000000000
+      internalID: -3530961286170683049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_48
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 359
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576e319c2943f4620800000000000000
+      internalID: 2760482901644797557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_49
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 373
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f2963d79ee2c8b0800000000000000
+      internalID: -5133278289394585775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_50
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 321
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e7855f618437270800000000000000
+      internalID: 8247014606088207964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TwistIQ_Logo_Tiles_1080x1080_51
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 355
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0874124edf9663250800000000000000
+      internalID: 5924038899027494784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TwistIQ_Logo_Tiles_1080x1080_0: -7909145848455340771
+      TwistIQ_Logo_Tiles_1080x1080_1: 3401486071664182101
+      TwistIQ_Logo_Tiles_1080x1080_10: -6065569635866926703
+      TwistIQ_Logo_Tiles_1080x1080_11: 8822746580846928767
+      TwistIQ_Logo_Tiles_1080x1080_12: -2366703588672832120
+      TwistIQ_Logo_Tiles_1080x1080_13: 2823159666649869643
+      TwistIQ_Logo_Tiles_1080x1080_14: 5557301346657675444
+      TwistIQ_Logo_Tiles_1080x1080_15: -7648745348751243560
+      TwistIQ_Logo_Tiles_1080x1080_16: -4037601985673779340
+      TwistIQ_Logo_Tiles_1080x1080_17: -6359668258464394014
+      TwistIQ_Logo_Tiles_1080x1080_18: -3830719928106913595
+      TwistIQ_Logo_Tiles_1080x1080_19: -24255746634887231
+      TwistIQ_Logo_Tiles_1080x1080_2: -5722634731030650994
+      TwistIQ_Logo_Tiles_1080x1080_20: 6587575689867553454
+      TwistIQ_Logo_Tiles_1080x1080_21: 7304985486941071538
+      TwistIQ_Logo_Tiles_1080x1080_22: 7271534088892997129
+      TwistIQ_Logo_Tiles_1080x1080_23: -4808533420881692216
+      TwistIQ_Logo_Tiles_1080x1080_24: -5910843738833342771
+      TwistIQ_Logo_Tiles_1080x1080_25: 4061138838380738701
+      TwistIQ_Logo_Tiles_1080x1080_26: 8609324833002654011
+      TwistIQ_Logo_Tiles_1080x1080_27: 7578086274635355841
+      TwistIQ_Logo_Tiles_1080x1080_28: -432931170742198020
+      TwistIQ_Logo_Tiles_1080x1080_29: 4911998000970192522
+      TwistIQ_Logo_Tiles_1080x1080_3: 2391884281366784029
+      TwistIQ_Logo_Tiles_1080x1080_30: 2834675884258550542
+      TwistIQ_Logo_Tiles_1080x1080_31: -5696436966123551492
+      TwistIQ_Logo_Tiles_1080x1080_32: -8806984482746503088
+      TwistIQ_Logo_Tiles_1080x1080_33: 2952808317120678135
+      TwistIQ_Logo_Tiles_1080x1080_34: -7512817131863161369
+      TwistIQ_Logo_Tiles_1080x1080_35: -3790139081890930791
+      TwistIQ_Logo_Tiles_1080x1080_36: -3042384268146482228
+      TwistIQ_Logo_Tiles_1080x1080_37: -3336903782891235286
+      TwistIQ_Logo_Tiles_1080x1080_38: -1117578182866320121
+      TwistIQ_Logo_Tiles_1080x1080_39: -2794965604060661614
+      TwistIQ_Logo_Tiles_1080x1080_4: 3966224761968160952
+      TwistIQ_Logo_Tiles_1080x1080_40: 836148711544836718
+      TwistIQ_Logo_Tiles_1080x1080_41: 7978708158811272729
+      TwistIQ_Logo_Tiles_1080x1080_42: 3766901248610297305
+      TwistIQ_Logo_Tiles_1080x1080_43: -1538490292212530615
+      TwistIQ_Logo_Tiles_1080x1080_44: 6981055152562557259
+      TwistIQ_Logo_Tiles_1080x1080_45: -8958663421391535530
+      TwistIQ_Logo_Tiles_1080x1080_46: -5264405379100968433
+      TwistIQ_Logo_Tiles_1080x1080_47: -3530961286170683049
+      TwistIQ_Logo_Tiles_1080x1080_48: 2760482901644797557
+      TwistIQ_Logo_Tiles_1080x1080_49: -5133278289394585775
+      TwistIQ_Logo_Tiles_1080x1080_5: 1897541072812732726
+      TwistIQ_Logo_Tiles_1080x1080_50: 8247014606088207964
+      TwistIQ_Logo_Tiles_1080x1080_51: 5924038899027494784
+      TwistIQ_Logo_Tiles_1080x1080_6: 5782483230244667434
+      TwistIQ_Logo_Tiles_1080x1080_7: 284539134316298419
+      TwistIQ_Logo_Tiles_1080x1080_8: -3606561449905568790
+      TwistIQ_Logo_Tiles_1080x1080_9: 4061064720191706797
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
