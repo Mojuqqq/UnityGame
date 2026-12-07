@@ -1,0 +1,1055 @@
+fileFormatVersion: 2
+guid: 737323d1aa45ae74da207f031c4739e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5003214284047465065
+    second: HintGrid_500x500_0
+  - first:
+      213: -7593601331175576500
+    second: HintGrid_500x500_1
+  - first:
+      213: -1365643083327023675
+    second: HintGrid_500x500_2
+  - first:
+      213: 2824066830094754158
+    second: HintGrid_500x500_3
+  - first:
+      213: 1974094444551899805
+    second: HintGrid_500x500_4
+  - first:
+      213: 330780865561942618
+    second: HintGrid_500x500_5
+  - first:
+      213: -5305698980696948157
+    second: HintGrid_500x500_6
+  - first:
+      213: 6440464568142942688
+    second: HintGrid_500x500_7
+  - first:
+      213: 2834340510479940846
+    second: HintGrid_500x500_8
+  - first:
+      213: -5445333700207056704
+    second: HintGrid_500x500_9
+  - first:
+      213: 6798469367371164619
+    second: HintGrid_500x500_10
+  - first:
+      213: -4430650399382627460
+    second: HintGrid_500x500_11
+  - first:
+      213: 1082083437025029872
+    second: HintGrid_500x500_12
+  - first:
+      213: -8955699080371872281
+    second: HintGrid_500x500_13
+  - first:
+      213: -1060646488961531010
+    second: HintGrid_500x500_14
+  - first:
+      213: 1796274423907584983
+    second: HintGrid_500x500_15
+  - first:
+      213: 4054108838795291768
+    second: HintGrid_500x500_16
+  - first:
+      213: -8349145918530467783
+    second: HintGrid_500x500_17
+  - first:
+      213: -6216095140309786470
+    second: HintGrid_500x500_18
+  - first:
+      213: -8757057037950364766
+    second: HintGrid_500x500_19
+  - first:
+      213: 1079722834659128551
+    second: HintGrid_500x500_20
+  - first:
+      213: -3908424679086065275
+    second: HintGrid_500x500_21
+  - first:
+      213: 3291654594666302585
+    second: HintGrid_500x500_22
+  - first:
+      213: 8471607454533717616
+    second: HintGrid_500x500_23
+  - first:
+      213: -8675969209703918634
+    second: HintGrid_500x500_24
+  - first:
+      213: 292860691697647983
+    second: HintGrid_500x500_25
+  - first:
+      213: 8937740482262877320
+    second: HintGrid_500x500_26
+  - first:
+      213: 1438944454787613925
+    second: HintGrid_500x500_27
+  - first:
+      213: -3536369124824554451
+    second: HintGrid_500x500_28
+  - first:
+      213: -8264221540722242205
+    second: HintGrid_500x500_29
+  - first:
+      213: -1739367838032255360
+    second: HintGrid_500x500_30
+  - first:
+      213: -3661109266920709197
+    second: HintGrid_500x500_31
+  - first:
+      213: 7082700616995070627
+    second: HintGrid_500x500_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HintGrid_500x500_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 490
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795c038ed13019ab0800000000000000
+      internalID: -5003214284047465065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_1
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 479
+        width: 60
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ca85962db1e9690800000000000000
+      internalID: -7593601331175576500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 491
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5d258e9d24c0de0800000000000000
+      internalID: -1365643083327023675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_3
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 475
+        width: 73
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61e2c5c1d9113720800000000000000
+      internalID: 2824066830094754158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_4
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 252
+        width: 255
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a86982074656b10800000000000000
+      internalID: 1974094444551899805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_5
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 486
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ad056d17b279400800000000000000
+      internalID: 330780865561942618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_6
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 489
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342086a43ee5e56b0800000000000000
+      internalID: -5305698980696948157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_7
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 484
+        width: 44
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e156a4d660216950800000000000000
+      internalID: 6440464568142942688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_8
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 472
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecf7a36da9955720800000000000000
+      internalID: 2834340510479940846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_9
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 252
+        width: 233
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8e1bba9d94e64b0800000000000000
+      internalID: -5445333700207056704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_10
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 477
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb688aaed3095e50800000000000000
+      internalID: 6798469367371164619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_11
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 455
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b1bd4bfea2382c0800000000000000
+      internalID: -4430650399382627460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_12
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 401
+        width: 16
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fee5312725540f00800000000000000
+      internalID: 1082083437025029872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_13
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 422
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed542fb227f6b380800000000000000
+      internalID: -8955699080371872281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_14
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 439
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73ce2943a3d741f0800000000000000
+      internalID: -1060646488961531010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 326
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db812c4216ade810800000000000000
+      internalID: 1796274423907584983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_16
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 283
+        width: 8
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c2a216286134830800000000000000
+      internalID: 4054108838795291768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 485
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 938c614d500e12c80800000000000000
+      internalID: -8349145918530467783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_18
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 246
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90adc7776efbb9a0800000000000000
+      internalID: -6216095140309786470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_19
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 244
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a35227550fa87680800000000000000
+      internalID: -8757057037950364766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_20
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 247
+        width: 21
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e43cbf8232fbfe00800000000000000
+      internalID: 1079722834659128551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_21
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 247
+        width: 76
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58974bb467c72c9c0800000000000000
+      internalID: -3908424679086065275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_22
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 191
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c0e56f96e4ead20800000000000000
+      internalID: 3291654594666302585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_23
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 150
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e880c6812319570800000000000000
+      internalID: 8471607454533717616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 73
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d31f5598f3c89780800000000000000
+      internalID: -8675969209703918634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_25
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 64
+        width: 7
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6140595f33701400800000000000000
+      internalID: 292860691697647983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_26
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 78
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88448eb4d9b390c70800000000000000
+      internalID: 8937740482262877320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 62
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e442279b5828f310800000000000000
+      internalID: 1438944454787613925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 43
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d246c28740b4ceec0800000000000000
+      internalID: -3536369124824554451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_29
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d8e106b469f4d80800000000000000
+      internalID: -8264221540722242205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_30
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 17
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0862958ba268cd7e0800000000000000
+      internalID: -1739367838032255360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_31
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 14
+        width: 144
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3ec45e480213dc0800000000000000
+      internalID: -3661109266920709197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HintGrid_500x500_32
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 14
+        width: 172
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a26e667faeca4260800000000000000
+      internalID: 7082700616995070627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HintGrid_500x500_0: -5003214284047465065
+      HintGrid_500x500_1: -7593601331175576500
+      HintGrid_500x500_10: 6798469367371164619
+      HintGrid_500x500_11: -4430650399382627460
+      HintGrid_500x500_12: 1082083437025029872
+      HintGrid_500x500_13: -8955699080371872281
+      HintGrid_500x500_14: -1060646488961531010
+      HintGrid_500x500_15: 1796274423907584983
+      HintGrid_500x500_16: 4054108838795291768
+      HintGrid_500x500_17: -8349145918530467783
+      HintGrid_500x500_18: -6216095140309786470
+      HintGrid_500x500_19: -8757057037950364766
+      HintGrid_500x500_2: -1365643083327023675
+      HintGrid_500x500_20: 1079722834659128551
+      HintGrid_500x500_21: -3908424679086065275
+      HintGrid_500x500_22: 3291654594666302585
+      HintGrid_500x500_23: 8471607454533717616
+      HintGrid_500x500_24: -8675969209703918634
+      HintGrid_500x500_25: 292860691697647983
+      HintGrid_500x500_26: 8937740482262877320
+      HintGrid_500x500_27: 1438944454787613925
+      HintGrid_500x500_28: -3536369124824554451
+      HintGrid_500x500_29: -8264221540722242205
+      HintGrid_500x500_3: 2824066830094754158
+      HintGrid_500x500_30: -1739367838032255360
+      HintGrid_500x500_31: -3661109266920709197
+      HintGrid_500x500_32: 7082700616995070627
+      HintGrid_500x500_4: 1974094444551899805
+      HintGrid_500x500_5: 330780865561942618
+      HintGrid_500x500_6: -5305698980696948157
+      HintGrid_500x500_7: 6440464568142942688
+      HintGrid_500x500_8: 2834340510479940846
+      HintGrid_500x500_9: -5445333700207056704
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
