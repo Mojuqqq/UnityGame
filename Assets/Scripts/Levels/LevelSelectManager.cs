@@ -27,6 +27,9 @@ public class LevelSelectManager :
     private TMP_Text levelText;
 
     [SerializeField]
+private TMP_Text levelLabel;
+
+    [SerializeField]
     private TMP_Text progressText;
 
 
@@ -268,82 +271,50 @@ public class LevelSelectManager :
     // CURRENT LEVEL
     // =====================================================
 
-    private void RefreshLevelInfo()
+    
+private void RefreshLevelInfo()
+{
+    int completed = ProgressManager
+        .GetCompletedLevelCount(levelDatabase);
+
+    if (progressText != null)
     {
-        int completed =
-            ProgressManager
-                .GetCompletedLevelCount(
-                    levelDatabase
-                );
+        progressText.text =
+            $"{completed} / {levelDatabase.Count}";
+    }
 
-
-        if (progressText != null)
-        {
-            progressText.text =
-                $"{completed} / {levelDatabase.Count}";
-        }
-
-
-        if (currentPlayableLevel == null)
-        {
-            if (levelText != null)
-            {
-                levelText.text =
-                    "ВСЕ УРОВНИ ПРОЙДЕНЫ";
-            }
-
-
-            if (playButton != null)
-            {
-                playButton.interactable =
-                    false;
-            }
-
-
-            if (playButtonText != null)
-            {
-                playButtonText.text =
-                    "ГОТОВО";
-            }
-
-
-            return;
-        }
-
+    if (currentPlayableLevel == null)
+    {
+        if (levelLabel != null)
+            levelLabel.text = "Все уровни пройдены";
 
         if (levelText != null)
-        {
-            if (
-                !string.IsNullOrWhiteSpace(
-                    currentPlayableLevel.DisplayName
-                )
-            )
-            {
-                levelText.text =
-                    currentPlayableLevel.DisplayName;
-            }
-            else
-            {
-                levelText.text =
-                    $"УРОВЕНЬ " +
-                    $"{currentPlayableLevel.LevelNumber}";
-            }
-        }
-
+            levelText.text = levelLabel != null
+                ? "✓"
+                : "ВСЕ УРОВНИ ПРОЙДЕНЫ";
 
         if (playButton != null)
-        {
-            playButton.interactable =
-                true;
-        }
-
+            playButton.interactable = false;
 
         if (playButtonText != null)
-        {
-            playButtonText.text =
-                "ИГРАТЬ";
-        }
+            playButtonText.text = "ГОТОВО";
+
+        return;
     }
+
+    if (levelLabel != null)
+        levelLabel.text = "Level";
+
+    if (levelText != null)
+        levelText.text =
+            currentPlayableLevel.LevelNumber.ToString();
+
+    if (playButton != null)
+        playButton.interactable = true;
+
+    if (playButtonText != null)
+        playButtonText.text = "ИГРАТЬ";
+}
 
 
     // =====================================================
