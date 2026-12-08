@@ -70,7 +70,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -208,11 +208,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1369
-        width: 401
-        height: 303
+        y: 836
+        width: 470
+        height: 836
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -229,12 +229,12 @@ TextureImporter:
       name: BgLoading_1
       rect:
         serializedVersion: 2
-        x: 333
-        y: 200
-        width: 608
-        height: 1472
+        x: 470
+        y: 836
+        width: 470
+        height: 836
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -251,12 +251,12 @@ TextureImporter:
       name: BgLoading_2
       rect:
         serializedVersion: 2
-        x: 607
-        y: 1317
-        width: 13
-        height: 11
+        x: 0
+        y: 0
+        width: 470
+        height: 836
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -273,12 +273,12 @@ TextureImporter:
       name: BgLoading_3
       rect:
         serializedVersion: 2
-        x: 65
-        y: 779
-        width: 172
-        height: 477
+        x: 470
+        y: 0
+        width: 470
+        height: 836
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -287,116 +287,6 @@ TextureImporter:
       bones: []
       spriteID: 829187ef091295440800000000000000
       internalID: 4925004574134638888
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BgLoading_4
-      rect:
-        serializedVersion: 2
-        x: 600
-        y: 1229
-        width: 14
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 10a67563458f3de60800000000000000
-      internalID: 7985999604830661121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BgLoading_5
-      rect:
-        serializedVersion: 2
-        x: 69
-        y: 407
-        width: 194
-        height: 116
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3b551b65bc85d6840800000000000000
-      internalID: 5218925173548340659
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BgLoading_6
-      rect:
-        serializedVersion: 2
-        x: 253
-        y: 420
-        width: 20
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c39b974ebf720850800000000000000
-      internalID: 6341771680512971720
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BgLoading_7
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 326
-        height: 318
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 69f9d26b3541c8190800000000000000
-      internalID: -7958964091699224682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BgLoading_8
-      rect:
-        serializedVersion: 2
-        x: 618
-        y: 0
-        width: 323
-        height: 305
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 602b0a59a4207db50800000000000000
-      internalID: 6617760696805405190
       vertices: []
       indices: 
       edges: []
@@ -413,17 +303,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":470.0,"y":836.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       BgLoading_0: 5895179077255368343
       BgLoading_1: -7169409545301966383
       BgLoading_2: 6413050904794358169
       BgLoading_3: 4925004574134638888
-      BgLoading_4: 7985999604830661121
-      BgLoading_5: 5218925173548340659
-      BgLoading_6: 6341771680512971720
-      BgLoading_7: -7958964091699224682
-      BgLoading_8: 6617760696805405190
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

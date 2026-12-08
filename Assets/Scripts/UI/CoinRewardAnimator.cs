@@ -86,7 +86,7 @@ public sealed class CoinRewardAnimator : MonoBehaviour
         if (animator != null && animator.isActiveAndEnabled)
             animator.SyncBalance();
         else
-            text.text = PlayerResources.GetCoins().ToString();
+            text.text = FormatCoins(PlayerResources.GetCoins());
     }
 
     // Call immediately AFTER granting and BEFORE rebuilding the source UI.
@@ -107,6 +107,14 @@ public sealed class CoinRewardAnimator : MonoBehaviour
             return null;
         return canvas.worldCamera;
     }
+
+    private static string FormatCoins(int value)
+{
+    return value.ToString(
+        "N0",
+        System.Globalization.CultureInfo.InvariantCulture
+    ).Replace(",", "\u00A0");
+}
 
     private bool EnsureLayer()
     {
@@ -207,7 +215,7 @@ public sealed class CoinRewardAnimator : MonoBehaviour
             return;
         }
         // Also protects the animated display from legacy direct HUD refreshes.
-        string wanted = displayedBalance.ToString();
+        string wanted = FormatCoins(displayedBalance);
         if (counter != null && counter.text != wanted)
             counter.text = wanted;
     }
@@ -361,6 +369,6 @@ public sealed class CoinRewardAnimator : MonoBehaviour
     private void WriteCounter(int value)
     {
         displayedBalance = value;
-        if (counter != null) counter.text = value.ToString();
+        if (counter != null) counter.text = FormatCoins(value);
     }
 }

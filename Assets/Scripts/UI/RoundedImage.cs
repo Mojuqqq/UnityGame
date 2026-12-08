@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -61,6 +62,10 @@ public sealed class RoundedImage : Image
     [SerializeField] private ShadowLayer[] shadows = new ShadowLayer[0];
     [SerializeField] private RoundedImageStyle darkStyle;
     [SerializeField] private RoundedImageStyle lightStyle;
+    [SerializeField, Tooltip("TextMeshPro elements recolored when an assigned style overrides text color.")]
+    private TMP_Text[] linkedTexts = new TMP_Text[0];
+
+    public TMP_Text[] LinkedTexts => linkedTexts;
 
     public const int MaxShadowLayers = 6;
     private const string ShaderResource = "RoundedImageAdvanced";
@@ -103,6 +108,16 @@ public sealed class RoundedImage : Image
         borderGradientAngle = a.borderGradientAngle; borderVisibility = a.borderVisibility;
         borderRevealAngle = a.borderRevealAngle; borderRevealFeather = a.borderRevealFeather;
         edgeFeather = a.edgeFeather; cornerSegments = a.cornerSegments; shadows = CloneShadows(a.shadows);
+
+        if (style.overrideTextColor && linkedTexts != null)
+        {
+            foreach (TMP_Text text in linkedTexts)
+            {
+                if (text != null)
+                    text.color = style.textColor;
+            }
+        }
+
         RefreshAppearance();
     }
 
@@ -633,6 +648,8 @@ public sealed class RoundedImageEditor : Editor
         if (themesOpen = EditorGUILayout.Foldout(themesOpen, "Theme Presets", true))
         {
             Field("darkStyle", "Dark Style"); Field("lightStyle", "Light Style");
+            var texts = serializedObject.FindProperty("linkedTexts");
+            EditorGUILayout.PropertyField(texts, new GUIContent("Linked Texts"), true);
         }
         if (serializedObject.ApplyModifiedProperties())
             foreach (Object obj in targets) if (obj is RoundedImage image) image.RefreshAppearance();
@@ -651,7 +668,7 @@ public sealed class RoundedImageEditor : Editor
                     if (GUILayout.Button("Save to Light Style")) SaveStyle("lightStyle");
                 }
             }
-            EditorGUILayout.HelpBox("Apply copies the preset into the component. Save writes to the shared style asset. Theme changes do not alter progress, tint, Raycast Target, or RectTransform.", MessageType.None);
+            EditorGUILayout.HelpBox("Apply copies the preset and recolors Linked Texts if Override Text Color is enabled in the style asset. Save writes only the shape appearance to the shared style asset. Theme changes do not alter progress, tint, Raycast Target, or RectTransform.", MessageType.None);
         }
     }
 
@@ -691,9 +708,26 @@ public sealed class RoundedImageEditor : Editor
         foreach (Object obj in targets)
         {
             var image = (RoundedImage)obj;
+            var texts = image.LinkedTexts;
+            if (texts != null)
+            {
+                foreach (TMP_Text text in texts)
+                    if (text != null) Undo.RecordObject(text, "Apply Text Theme");
+            }
+
             if (!image.ApplyTheme(light)) continue;
             EditorUtility.SetDirty(image);
             PrefabUtility.RecordPrefabInstancePropertyModifications(image);
+
+            if (texts != null)
+            {
+                foreach (TMP_Text text in texts)
+                {
+                    if (text == null) continue;
+                    EditorUtility.SetDirty(text);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(text);
+                }
+            }
         }
         serializedObject.Update();
     }

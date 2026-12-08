@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e77b698a2e72c4fa9fbb4371c26fb7, type: 3}
+  m_Name: CoinCounter_Dark
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImageStyle
+  appearance:
+    cornerRadius: 50
+    individualCorners: 0
+    cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+    fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
+    useGradient: 1
+    gradientTop: {r: 0.1764706, g: 0.23137255, b: 0.28235295, a: 1}
+    gradientBottom: {r: 0.11372549, g: 0.15686275, b: 0.2, a: 1}
+    fillGradientAngle: 90
+    borderWidth: 2
+    borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
+    borderOpacity: 70
+    borderSoftness: 1
+    borderGradient: 1
+    borderGradientStart: {r: 0.15686275, g: 0.21176471, b: 0.2627451, a: 1}
+    borderGradientEnd: {r: 0.4117647, g: 0.49803922, b: 0.5686275, a: 1}
+    borderGradientAngle: 90
+    borderVisibility: 100
+    borderRevealAngle: 0
+    borderRevealFeather: 0
+    edgeFeather: 1.5
+    cornerSegments: 16
+    shadows:
+    - enabled: 1
+      kind: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      opacity: 45
+      distance: 5
+      angle: 270
+      blur: 8
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
+    - enabled: 1
+      kind: 1
+      color: {r: 0.8509804, g: 0.9137255, b: 0.9647059, a: 1}
+      opacity: 18
+      distance: 3
+      angle: 270
+      blur: 3
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
+  overrideTextColor: 1
+  textColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
