@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e77b698a2e72c4fa9fbb4371c26fb7, type: 3}
+  m_Name: CountBadge_Dark
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImageStyle
+  appearance:
+    cornerRadius: 22
+    individualCorners: 0
+    cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+    fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
+    useGradient: 1
+    gradientTop: {r: 0.11764706, g: 0.49019608, b: 1, a: 1}
+    gradientBottom: {r: 0.24313726, g: 0.654902, b: 1, a: 1}
+    fillGradientAngle: 90
+    borderWidth: 1.5
+    borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
+    borderOpacity: 65
+    borderSoftness: 0
+    borderGradient: 1
+    borderGradientStart: {r: 0.56078434, g: 0.81960785, b: 1, a: 1}
+    borderGradientEnd: {r: 0.84313726, g: 0.9411765, b: 1, a: 1}
+    borderGradientAngle: 90
+    borderVisibility: 100
+    borderRevealAngle: 0
+    borderRevealFeather: 0
+    edgeFeather: 1.5
+    cornerSegments: 16
+    shadows:
+    - enabled: 1
+      kind: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      opacity: 35
+      distance: 3
+      angle: 270
+      blur: 5
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
+    - enabled: 1
+      kind: 1
+      color: {r: 1, g: 1, b: 1, a: 0}
+      opacity: 18
+      distance: 2
+      angle: 270
+      blur: 2
+      spread: 0
+      visibility: 100
+      revealAngle: 0
+      revealFeather: 0
+  overrideTextColor: 1
+  textColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
