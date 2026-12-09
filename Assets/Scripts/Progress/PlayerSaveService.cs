@@ -35,7 +35,6 @@ public static class PlayerSaveService
 
     public static string SaveDirectory => Path.Combine(Application.persistentDataPath, "PlayerSave");
     public static string ExportJson() => JsonUtility.ToJson(Data, true);
-
     private static string SlotPath(int slot) => Path.Combine(SaveDirectory, Names[slot]);
 
     private static string Checksum(string value)
@@ -56,7 +55,6 @@ public static class PlayerSaveService
             if (envelope == null || string.IsNullOrEmpty(envelope.payload) ||
                 envelope.checksum != Checksum(envelope.payload))
                 throw new InvalidDataException("Invalid save checksum.");
-
             PlayerSaveData data = JsonUtility.FromJson<PlayerSaveData>(envelope.payload);
             if (data == null) throw new InvalidDataException("Empty save.");
             if (data.schemaVersion > Version)
@@ -87,13 +85,16 @@ public static class PlayerSaveService
         {
             activeSlot = second != null && (first == null || second.revision > first.revision) ? 1 : 0;
             current = activeSlot == 0 ? first : second;
+            if (current.revealPieceHints > PlayerResources.MaxHintCount || current.emptyCellsHints > PlayerResources.MaxHintCount)
+            {
+                // Migrate pre-limit saves without mutating the last valid snapshot.
+                Commit(d => { });
+            }
             return;
         }
-
         // Never silently overwrite damaged files with a new profile.
         if (File.Exists(SlotPath(0)) || File.Exists(SlotPath(1)))
             throw new InvalidDataException("PlayerSave: both save slots are unreadable. Preserve the files for recovery.");
-
         WriteSnapshot(MigrateLegacy());
     }
 
@@ -102,6 +103,8 @@ public static class PlayerSaveService
     // not cheating or malicious edits.
     private static void WriteSnapshot(PlayerSaveData candidate)
     {
+        candidate.revealPieceHints = Mathf.Clamp(candidate.revealPieceHints, 0, PlayerResources.MaxHintCount);
+        candidate.emptyCellsHints = Mathf.Clamp(candidate.emptyCellsHints, 0, PlayerResources.MaxHintCount);
         candidate.schemaVersion = Version;
         candidate.revision = checked((current == null ? 0L : current.revision) + 1L);
         string payload = JsonUtility.ToJson(candidate);
@@ -128,15 +131,12 @@ public static class PlayerSaveService
         change(copy);
         WriteSnapshot(copy);
     }
-
     internal static int AddNonNegative(int value, int amount)
     {
         return (int)Math.Min(int.MaxValue, (long)Math.Max(0, value) + Math.Max(0, amount));
     }
-
     private static int LegacyInt(string key, int fallback = 0) => Math.Max(0, PlayerPrefs.GetInt(key, fallback));
     private static bool LegacyFlag(string key) => PlayerPrefs.GetInt(key, 0) == 1;
-
     private static List<string> LegacyClaims(string key)
     {
         var result = new List<string>();
@@ -147,7 +147,6 @@ public static class PlayerSaveService
         }
         return result;
     }
-
     private static PlayerSaveData MigrateLegacy()
     {
         var data = new PlayerSaveData
@@ -177,7 +176,6 @@ public static class PlayerSaveService
     {
         return data.levels.Find(e => e != null && e.levelNumber == number);
     }
-
     internal static LevelSaveEntry GetOrImportLevel(PlayerSaveData data, int number)
     {
         LevelSaveEntry entry = FindLevel(data, number);
@@ -193,7 +191,6 @@ public static class PlayerSaveService
         data.levels.Add(entry);
         return entry;
     }
-
     internal static LevelSaveEntry ReadLevel(int number)
     {
         if (number <= 0) return null;
@@ -201,7 +198,6 @@ public static class PlayerSaveService
             Commit(d => GetOrImportLevel(d, number));
         return FindLevel(Data, number);
     }
-
     public static void ImportLegacyLevels(LevelDatabase database)
     {
         if (database == null || database.Levels == null) return;
@@ -212,9 +208,7 @@ public static class PlayerSaveService
         if (missing.Count == 0) return;
         Commit(d => { foreach (int number in missing) GetOrImportLevel(d, number); });
     }
-
     private static string Today => DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
-
     internal static void ResetDailyIfNeeded(PlayerSaveData data)
     {
         string today = Today;
@@ -224,14 +218,12 @@ public static class PlayerSaveService
         data.dailyHints = 0;
         data.dailyClaims.Clear();
     }
-
     internal static void EnsureDailyReset()
     {
         if (Data.dailyDate != Today) Commit(ResetDailyIfNeeded);
     }
 
-    // Atomic gameplay operations; existing controllers call these instead of
-    // separately saving a claim and its currency or inventory change.
+    // Atomic gameplay operations.
     public static int CompleteLevelAndReward(int levelNumber, int nextLevelNumber, int reward)
     {
         if (levelNumber <= 0) return 0;
@@ -251,7 +243,6 @@ public static class PlayerSaveService
         });
         return granted;
     }
-
     public static bool TryGrantTripleReward(int levelNumber, int bonus)
     {
         LevelSaveEntry level = ReadLevel(levelNumber);
@@ -263,7 +254,6 @@ public static class PlayerSaveService
         });
         return true;
     }
-
     public static bool TryClaimTaskReward(string taskId, TaskCategory category, int reward)
     {
         if (string.IsNullOrWhiteSpace(taskId) || taskId.Contains("|")) return false;
@@ -277,28 +267,24 @@ public static class PlayerSaveService
         });
         return true;
     }
-
     internal static List<string> Claims(PlayerSaveData data, TaskCategory category) =>
         category == TaskCategory.Daily ? data.dailyClaims : data.achievementClaims;
-
     internal static bool ValidHint(HintType type) => type == HintType.RevealPiece || type == HintType.RevealEmptyCells;
     internal static int GetHints(PlayerSaveData data, HintType type) =>
         type == HintType.RevealPiece ? data.revealPieceHints : type == HintType.RevealEmptyCells ? data.emptyCellsHints : 0;
-
     internal static void SetHints(PlayerSaveData data, HintType type, int amount)
     {
+        amount = Mathf.Clamp(amount, 0, PlayerResources.MaxHintCount);
         if (type == HintType.RevealPiece) data.revealPieceHints = amount;
         else if (type == HintType.RevealEmptyCells) data.emptyCellsHints = amount;
     }
-
     public static bool TryBuyHints(HintType type, int quantity, int totalPrice)
     {
         if (!ValidHint(type) || quantity <= 0 || totalPrice < 0 || Data.coins < totalPrice ||
-            GetHints(Data, type) > int.MaxValue - quantity) return false;
+            quantity > PlayerResources.GetRemainingHintCapacity(type)) return false;
         Commit(d => { d.coins -= totalPrice; SetHints(d, type, GetHints(d, type) + quantity); });
         return true;
     }
-
     public static bool TryUseHint(HintType type)
     {
         if (!ValidHint(type) || GetHints(Data, type) <= 0) return false;
