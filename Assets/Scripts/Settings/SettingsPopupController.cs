@@ -4,209 +4,99 @@ using UnityEngine.UI;
 
 public class SettingsPopupController : MonoBehaviour
 {
-    // =====================================================
-    // POPUP
-    // =====================================================
-
     [Header("Popup")]
-
-    [SerializeField]
-    private GameObject popupRoot;
-
-
-    // =====================================================
-    // CONTROLS
-    // =====================================================
+    [SerializeField] private GameObject popupRoot;
 
     [Header("Controls")]
-
-    [SerializeField]
-    private Slider soundSlider;
-
-    [SerializeField]
-    private Slider musicSlider;
-
-    [SerializeField]
-    private Toggle hapticsToggle;
-
-
-    // =====================================================
-    // VOLUME LABELS
-    // =====================================================
+    [SerializeField] private Slider soundSlider;
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Toggle hapticsToggle; // Legacy scene compatibility.
+    [SerializeField] private Slider hapticsSlider;
 
     [Header("Volume Labels (Optional)")]
+    [SerializeField] private TMP_Text soundValueText;
+    [SerializeField] private TMP_Text musicValueText;
+    [SerializeField] private TMP_Text hapticsValueText;
 
-    [SerializeField]
-    private TMP_Text soundValueText;
-
-    [SerializeField]
-    private TMP_Text musicValueText;
-
-
-    // =====================================================
-    // STATE
-    // =====================================================
+    [Header("Haptics Preview")]
+    [SerializeField] private bool previewHaptics = true;
+    [SerializeField, Min(0.1f)] private float previewInterval = 0.2f;
 
     private PopupAnimator popupAnimator;
-
-
-    // =====================================================
-    // UNITY
-    // =====================================================
+    private float lastPreviewTime = float.NegativeInfinity;
 
     private void Awake()
     {
-        if (popupRoot == null)
-            return;
-
-        popupAnimator =
-            popupRoot.GetComponent<PopupAnimator>();
-
-        if (popupAnimator != null)
-            popupAnimator.HideImmediate();
-        else
-            popupRoot.SetActive(false);
+        if (popupRoot == null) return;
+        popupAnimator = popupRoot.GetComponent<PopupAnimator>();
+        if (popupAnimator != null) popupAnimator.HideImmediate();
+        else popupRoot.SetActive(false);
     }
 
     private void OnEnable()
     {
         GameSettings.SettingsChanged += RefreshUI;
-
-        if (soundSlider != null)
-            soundSlider.onValueChanged.AddListener(
-                SetSoundVolume
-            );
-
-        if (musicSlider != null)
-            musicSlider.onValueChanged.AddListener(
-                SetMusicVolume
-            );
-
-        if (hapticsToggle != null)
-            hapticsToggle.onValueChanged.AddListener(
-                SetHapticsEnabled
-            );
-
+        if (soundSlider != null) soundSlider.onValueChanged.AddListener(SetSoundVolume);
+        if (musicSlider != null) musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        if (hapticsSlider != null) hapticsSlider.onValueChanged.AddListener(SetHapticsIntensity);
+        else if (hapticsToggle != null) hapticsToggle.onValueChanged.AddListener(SetHapticsEnabled);
         RefreshUI();
     }
 
     private void OnDisable()
     {
         GameSettings.SettingsChanged -= RefreshUI;
-
-        if (soundSlider != null)
-            soundSlider.onValueChanged.RemoveListener(
-                SetSoundVolume
-            );
-
-        if (musicSlider != null)
-            musicSlider.onValueChanged.RemoveListener(
-                SetMusicVolume
-            );
-
-        if (hapticsToggle != null)
-            hapticsToggle.onValueChanged.RemoveListener(
-                SetHapticsEnabled
-            );
-
+        if (soundSlider != null) soundSlider.onValueChanged.RemoveListener(SetSoundVolume);
+        if (musicSlider != null) musicSlider.onValueChanged.RemoveListener(SetMusicVolume);
+        if (hapticsSlider != null) hapticsSlider.onValueChanged.RemoveListener(SetHapticsIntensity);
+        if (hapticsToggle != null) hapticsToggle.onValueChanged.RemoveListener(SetHapticsEnabled);
         GameSettings.Save();
     }
 
     private void OnApplicationPause(bool paused)
     {
-        if (paused)
-            GameSettings.Save();
+        if (paused) GameSettings.Save();
     }
-
-
-    // =====================================================
-    // OPEN / CLOSE
-    // =====================================================
 
     public void Open()
     {
         RefreshUI();
-
-        if (popupRoot == null)
-            return;
-
-        if (popupAnimator != null)
-            popupAnimator.Open();
-        else
-            popupRoot.SetActive(true);
+        if (popupRoot == null) return;
+        if (popupAnimator != null) popupAnimator.Open();
+        else popupRoot.SetActive(true);
     }
 
     public void Close()
     {
         GameSettings.Save();
-
-        if (popupRoot == null)
-            return;
-
-        if (popupAnimator != null)
-            popupAnimator.Close();
-        else
-            popupRoot.SetActive(false);
+        if (popupRoot == null) return;
+        if (popupAnimator != null) popupAnimator.Close();
+        else popupRoot.SetActive(false);
     }
 
+    public void SetSoundVolume(float value) => GameSettings.SetSoundVolume(value);
+    public void SetMusicVolume(float value) => GameSettings.SetMusicVolume(value);
+    public void SetHapticsEnabled(bool enabled) => GameSettings.SetHapticsEnabled(enabled);
 
-    // =====================================================
-    // CALLBACKS
-    // =====================================================
-
-    public void SetSoundVolume(float value)
+    public void SetHapticsIntensity(float value)
     {
-        GameSettings.SetSoundVolume(value);
+        GameSettings.SetHapticsIntensity(value);
+        if (!previewHaptics || value <= 0f || popupRoot == null || !popupRoot.activeInHierarchy) return;
+        if (Time.unscaledTime - lastPreviewTime < previewInterval) return;
+        lastPreviewTime = Time.unscaledTime;
+        HapticManager.Vibrate();
     }
-
-    public void SetMusicVolume(float value)
-    {
-        GameSettings.SetMusicVolume(value);
-    }
-
-    public void SetHapticsEnabled(bool enabled)
-    {
-        GameSettings.SetHapticsEnabled(enabled);
-    }
-
-
-    // =====================================================
-    // REFRESH
-    // =====================================================
 
     private void RefreshUI()
     {
-        if (soundSlider != null)
-        {
-            soundSlider.SetValueWithoutNotify(
-                GameSettings.SoundVolume
-            );
-        }
-
-        if (musicSlider != null)
-        {
-            musicSlider.SetValueWithoutNotify(
-                GameSettings.MusicVolume
-            );
-        }
-
-        if (hapticsToggle != null)
-        {
-            hapticsToggle.SetIsOnWithoutNotify(
-                GameSettings.HapticsEnabled
-            );
-        }
-
-        if (soundValueText != null)
-        {
-            soundValueText.text =
-                $"{Mathf.RoundToInt(GameSettings.SoundVolume * 100)}%";
-        }
-
-        if (musicValueText != null)
-        {
-            musicValueText.text =
-                $"{Mathf.RoundToInt(GameSettings.MusicVolume * 100)}%";
-        }
+        if (soundSlider != null) soundSlider.SetValueWithoutNotify(GameSettings.SoundVolume);
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
+        if (hapticsSlider != null) hapticsSlider.SetValueWithoutNotify(GameSettings.HapticsIntensity);
+        if (hapticsToggle != null) hapticsToggle.SetIsOnWithoutNotify(GameSettings.HapticsEnabled);
+        if (soundValueText != null) soundValueText.text = Percent(GameSettings.SoundVolume);
+        if (musicValueText != null) musicValueText.text = Percent(GameSettings.MusicVolume);
+        if (hapticsValueText != null) hapticsValueText.text = Percent(GameSettings.HapticsIntensity);
     }
+
+    private static string Percent(float value) => $"{Mathf.RoundToInt(value * 100)}%";
 }
