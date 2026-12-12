@@ -9,10 +9,12 @@ public class HintShopController : MonoBehaviour
     [Header("Selected Hint")]
     [SerializeField] private Image selectedHintIcon;
     [SerializeField] private TMP_Text ownedText;
+    [SerializeField] private TMP_Text descriptionText;
     [Header("Quantity")]
     [SerializeField] private Slider quantitySlider;
     [SerializeField] private TMP_Text quantityText;
     [SerializeField] private TMP_Text costText;
+    [SerializeField] private Image priceCoinIcon;
     [SerializeField] private Button minusButton;
     [SerializeField] private Button plusButton;
     [Header("Buttons")]
@@ -168,9 +170,14 @@ public class HintShopController : MonoBehaviour
             selectedHintIcon.sprite = GetHintIcon(selectedType);
             selectedHintIcon.preserveAspect = true;
         }
-        if (ownedText != null) ownedText.text = $"В наличии: {owned}/{PlayerResources.MaxHintCount}";
+        if (descriptionText != null)
+            descriptionText.text = selectedType == HintType.RevealPiece
+                ? "Показывает правильное расположение одной фигуры на игровом поле."
+                : "Отмечает клетки, которые должны остаться пустыми.";
+        if (ownedText != null) ownedText.text = $"В наличии: <b>{owned}</b>/{PlayerResources.MaxHintCount}";
         if (quantityText != null) quantityText.text = quantity.ToString();
-        if (costText != null) costText.text = quantity > 0 ? $"Стоимость: {totalPrice}" : "ДОСТИГНУТ ЛИМИТ";
+        if (costText != null) costText.text = quantity > 0 ? totalPrice.ToString() : "ЛИМИТ";
+        if (priceCoinIcon != null) priceCoinIcon.gameObject.SetActive(quantity > 0);
         if (minusButton != null && quantitySlider != null)
             minusButton.interactable = quantitySlider.value > quantitySlider.minValue;
         if (plusButton != null && quantitySlider != null)
