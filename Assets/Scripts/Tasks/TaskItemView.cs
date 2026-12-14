@@ -3,224 +3,143 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-
-public class TaskItemView :
-    MonoBehaviour
+public class TaskItemView : MonoBehaviour
 {
-    // =====================================================
-    // UI
-    // =====================================================
-
+    // Existing serialized field names are preserved for prefab compatibility.
     [Header("Texts")]
-
-    [SerializeField]
-    private TMP_Text titleText;
-
-    [SerializeField]
-    private TMP_Text progressText;
-
-    [SerializeField]
-    private TMP_Text rewardText;
-
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text progressText;
+    [SerializeField] private TMP_Text rewardText;
 
     [Header("Claim Button")]
+    [SerializeField] private Button claimButton;
+    [SerializeField] private TMP_Text claimButtonText;
 
-    [SerializeField]
-    private Button claimButton;
+    [Header("Progress Bar")]
+    [SerializeField] private RoundedImage progressFill;
 
-    [SerializeField]
-    private TMP_Text claimButtonText;
+    [Header("Task Icon (Optional)")]
+    [SerializeField] private Image taskIcon;
+    [SerializeField] private Sprite piecesIcon;
+    [SerializeField] private Sprite levelsIcon;
+    [SerializeField] private Sprite hintsIcon;
 
+    [Header("Card Backgrounds (Optional)")]
+    [SerializeField] private GameObject normalBackground;
+    [SerializeField] private GameObject readyBackground;
 
-    // =====================================================
-    // STATE
-    // =====================================================
+    [Header("Claim Button Backgrounds (Optional)")]
+    [SerializeField] private GameObject readyButtonBackground;
+    [SerializeField] private GameObject claimedButtonBackground;
+    [SerializeField] private GameObject lockedButtonBackground;
+
+    [Header("Status Icon (Optional)")]
+    [SerializeField] private Image statusIcon;
+    [SerializeField] private Sprite claimedIcon;
+    [SerializeField] private Sprite lockedIcon;
+
+    [Header("Claim Text Colors (Both Themes)")]
+    [SerializeField] private Color readyTextColor = new Color32(18, 45, 50, 255);
+    [SerializeField] private Color claimedTextColor = new Color32(225, 240, 236, 255);
+    [SerializeField] private Color lockedTextColor = new Color32(222, 228, 233, 255);
 
     private TaskDefinition taskDefinition;
+    private Action<TaskDefinition> claimCallback;
+    private bool canClaim;
 
-    private Action<TaskDefinition>
-        claimCallback;
-
-
-    public RectTransform RewardOrigin =>
-    rewardText != null
+    public RectTransform RewardOrigin => rewardText != null
         ? rewardText.rectTransform
         : transform as RectTransform;
 
-
-    // =====================================================
-    // INITIALIZE
-    // =====================================================
-
-    public void Initialize(
-        TaskDefinition definition,
-        int currentProgress,
-        bool rewardClaimed,
-        Action<TaskDefinition> onClaim
-    )
+    public void Initialize(TaskDefinition definition, int currentProgress,
+        bool rewardClaimed, Action<TaskDefinition> onClaim)
     {
-        taskDefinition =
-            definition;
-
-
-        claimCallback =
-            onClaim;
-
+        taskDefinition = definition;
+        claimCallback = onClaim;
+        canClaim = false;
 
         if (claimButton != null)
         {
-            claimButton.onClick
-                .RemoveAllListeners();
-
-
-            claimButton.onClick
-                .AddListener(
-                    OnClaimClicked
-                );
+            claimButton.onClick.RemoveListener(OnClaimClicked);
+            claimButton.onClick.AddListener(OnClaimClicked);
         }
 
-
-        Refresh(
-            currentProgress,
-            rewardClaimed
-        );
+        Refresh(currentProgress, rewardClaimed);
     }
 
-
-    // =====================================================
-    // REFRESH
-    // =====================================================
-
-    public void Refresh(
-        int currentProgress,
-        bool rewardClaimed
-    )
+    public void Refresh(int currentProgress, bool rewardClaimed)
     {
-        if (taskDefinition == null)
-        {
-            return;
-        }
+        if (taskDefinition == null) return;
 
+        int target = taskDefinition.Target;
+        int visibleProgress = rewardClaimed ? target : Mathf.Clamp(currentProgress, 0, target);
+        bool completed = currentProgress >= target;
+        canClaim = completed && !rewardClaimed;
 
-        int target =
-            taskDefinition.Target;
+        if (titleText != null) titleText.text = taskDefinition.Title;
+        if (progressText != null) progressText.text = $"{visibleProgress} / {target}";
+        if (rewardText != null) rewardText.text = $"+{taskDefinition.RewardCoins}";
+        if (progressFill != null) progressFill.Progress = (float)visibleProgress / target;
 
+        UpdateTaskIcon();
 
-        int visibleProgress =
-            Mathf.Min(
-                currentProgress,
-                target
-            );
+        // A ready background is a separate graphic, not a theme override.
+        // Each background can have its own Dark/Light presets.
+        bool useReadyCard = canClaim && readyBackground != null;
+        SetVisible(normalBackground, !useReadyCard);
+        SetVisible(readyBackground, useReadyCard);
 
+        SetVisible(readyButtonBackground, canClaim);
+        SetVisible(claimedButtonBackground, rewardClaimed);
+        SetVisible(lockedButtonBackground, !completed && !rewardClaimed);
 
-        bool completed =
-            currentProgress >=
-            target;
-
-
-        // ---------------------------------------------
-        // TITLE
-        // ---------------------------------------------
-
-        if (titleText != null)
-        {
-            titleText.text =
-                taskDefinition.Title;
-        }
-
-
-        // ---------------------------------------------
-        // PROGRESS
-        // ---------------------------------------------
-
-        if (progressText != null)
-        {
-            progressText.text =
-                $"{visibleProgress} / {target}";
-        }
-
-
-        // ---------------------------------------------
-        // REWARD
-        // ---------------------------------------------
-
-        if (rewardText != null)
-        {
-            rewardText.text =
-                $"+{taskDefinition.RewardCoins}";
-        }
-
-
-        // ---------------------------------------------
-        // BUTTON
-        // ---------------------------------------------
-
-        if (claimButton == null)
-        {
-            return;
-        }
-
-
-        if (rewardClaimed)
-        {
-            claimButton.interactable =
-                false;
-
-
-            if (claimButtonText != null)
-            {
-                claimButtonText.text =
-                    "ПОЛУЧЕНО";
-            }
-
-
-            return;
-        }
-
-
-        if (completed)
-        {
-            claimButton.interactable =
-                true;
-
-
-            if (claimButtonText != null)
-            {
-                claimButtonText.text =
-                    "ПОЛУЧИТЬ";
-            }
-
-
-            return;
-        }
-
-
-        claimButton.interactable =
-            false;
-
-
+        if (claimButton != null) claimButton.interactable = canClaim;
         if (claimButtonText != null)
         {
-            claimButtonText.text =
-                "НЕ ГОТОВО";
+            claimButtonText.text = rewardClaimed ? "ПОЛУЧЕНО" : canClaim ? "ПОЛУЧИТЬ" : "НЕ ГОТОВО";
+            claimButtonText.color = rewardClaimed ? claimedTextColor : canClaim ? readyTextColor : lockedTextColor;
+        }
+
+        if (statusIcon != null)
+        {
+            Sprite icon = rewardClaimed ? claimedIcon : canClaim ? null : lockedIcon;
+            statusIcon.sprite = icon;
+            statusIcon.preserveAspect = true;
+            statusIcon.gameObject.SetActive(icon != null);
         }
     }
 
+    private void UpdateTaskIcon()
+    {
+        if (taskIcon == null) return;
+        Sprite icon = null;
+        switch (taskDefinition.Condition)
+        {
+            case TaskCondition.TotalPiecesPlaced:
+                icon = piecesIcon;
+                break;
+            case TaskCondition.LevelsCompleted:
+            case TaskCondition.DailyLevelsCompleted:
+                icon = levelsIcon;
+                break;
+            case TaskCondition.TotalHintsUsed:
+            case TaskCondition.DailyHintsUsed:
+                icon = hintsIcon;
+                break;
+        }
+        taskIcon.sprite = icon;
+        taskIcon.preserveAspect = true;
+        taskIcon.enabled = icon != null;
+    }
 
-    // =====================================================
-    // CLAIM
-    // =====================================================
+    private static void SetVisible(GameObject obj, bool visible)
+    {
+        if (obj != null && obj.activeSelf != visible) obj.SetActive(visible);
+    }
 
     private void OnClaimClicked()
     {
-        if (taskDefinition == null)
-        {
-            return;
-        }
-
-
-        claimCallback?.Invoke(
-            taskDefinition
-        );
+        if (taskDefinition == null || !canClaim || claimButton == null || !claimButton.IsInteractable()) return;
+        claimCallback?.Invoke(taskDefinition);
     }
 }
