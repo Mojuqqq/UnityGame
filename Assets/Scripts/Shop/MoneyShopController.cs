@@ -5,9 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 
 [Serializable]
-public class StringUnityEvent : UnityEvent<string>
-{
-}
+public class StringUnityEvent : UnityEvent<string> { }
 
 public class MoneyShopController : MonoBehaviour
 {
@@ -17,6 +15,13 @@ public class MoneyShopController : MonoBehaviour
     [SerializeField] private MoneyShopDatabase database;
     [SerializeField] private MoneyShopItemView itemPrefab;
     [SerializeField] private RectTransform productsContent;
+
+    [Header("Catalog Layout (Optional)")]
+    [SerializeField] private MoneyShopItemView featuredItemPrefab;
+    [SerializeField] private MoneyShopItemView wideItemPrefab;
+    [SerializeField] private string featuredProductId = "starter_bundle";
+    [SerializeField] private string wideProductId = "coins_3000";
+
     [Header("Remove Ads")]
     [SerializeField] private Button removeAdsButton;
     [SerializeField] private TMP_Text removeAdsButtonText;
@@ -30,21 +35,18 @@ public class MoneyShopController : MonoBehaviour
     [SerializeField] private bool simulatePurchases = true;
     [Header("Real Purchase")]
     [SerializeField] private StringUnityEvent purchaseRequested;
+
     private MoneyShopProductDefinition removeAdsProduct;
 
-    private void OnEnable()
-    {
-        MoneyShopRewardService.RewardsChanged += OnRewardsChanged;
-    }
-    private void OnDisable()
-    {
-        MoneyShopRewardService.RewardsChanged -= OnRewardsChanged;
-    }
+    private void OnEnable() => MoneyShopRewardService.RewardsChanged += OnRewardsChanged;
+    private void OnDisable() => MoneyShopRewardService.RewardsChanged -= OnRewardsChanged;
+
     private void Start()
     {
         HideShopImmediate();
         RefreshCounters();
     }
+
     public void OpenShop()
     {
         if (!ValidateReferences()) return;
@@ -56,8 +58,15 @@ public class MoneyShopController : MonoBehaviour
         RefreshRemoveAdsButton();
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(productsContent);
-        Debug.Log($"MoneyShop: built {productsContent.childCount} product cards.");
+        Canvas.ForceUpdateCanvases();
+        ScrollRect scroll = productsContent.GetComponentInParent<ScrollRect>();
+        if (scroll != null)
+        {
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
+        }
     }
+
     public void CloseShop()
     {
         if (shopPopup == null) return;
@@ -65,6 +74,7 @@ public class MoneyShopController : MonoBehaviour
         if (animator != null) animator.Close();
         else shopPopup.SetActive(false);
     }
+
     private void HideShopImmediate()
     {
         if (shopPopup == null) return;
@@ -72,6 +82,7 @@ public class MoneyShopController : MonoBehaviour
         if (animator != null) animator.HideImmediate();
         else shopPopup.SetActive(false);
     }
+
     private bool ValidateReferences()
     {
         if (shopPopup == null)
@@ -89,23 +100,24 @@ public class MoneyShopController : MonoBehaviour
             Debug.LogError("MoneyShopController: " + errorMessage);
             return false;
         }
-        if (itemPrefab == null)
+        if (itemPrefab == null || productsContent == null)
         {
-            Debug.LogError("MoneyShopController: Item Prefab is not assigned.");
-            return false;
-        }
-        if (productsContent == null)
-        {
-            Debug.LogError("MoneyShopController: Products Content is not assigned.");
+            Debug.LogError("MoneyShopController: Item Prefab or Products Content is not assigned.");
             return false;
         }
         return true;
     }
+
     private void BuildProducts()
     {
+        MoneyShopCatalogLayout catalog = productsContent.GetComponent<MoneyShopCatalogLayout>();
+        if (catalog != null) catalog.ClearFullWidthItems();
         ClearProducts();
         removeAdsProduct = null;
-        int builtCount = 0;
+        MoneyShopProductDefinition featured = null;
+        MoneyShopProductDefinition wide = null;
+        var regular = new System.Collections.Generic.List<MoneyShopProductDefinition>();
+
         foreach (MoneyShopProductDefinition product in database.Products)
         {
             if (product == null) continue;
@@ -114,12 +126,34 @@ public class MoneyShopController : MonoBehaviour
                 removeAdsProduct = product;
                 continue;
             }
-            MoneyShopItemView item = Instantiate(itemPrefab, productsContent);
-            item.Initialize(product, product.FallbackPriceText, RequestPurchase);
-            builtCount++;
+            if (catalog != null && product.Id == featuredProductId)
+                featured = product;
+            else if (catalog != null && product.Id == wideProductId)
+                wide = product;
+            else
+                regular.Add(product);
         }
-        Debug.Log($"MoneyShop: created {builtCount} grid products.");
+
+        // Each database entry is instantiated once; feature/wide are only visual placements.
+        if (featured != null) CreateItem(featured, featuredItemPrefab, catalog, true);
+        foreach (var product in regular) CreateItem(product, itemPrefab, catalog, false);
+        if (wide != null) CreateItem(wide, wideItemPrefab, catalog, true);
+        Debug.Log($"MoneyShop: created {regular.Count + (featured != null ? 1 : 0) + (wide != null ? 1 : 0)} product cards.");
     }
+
+    private void CreateItem(MoneyShopProductDefinition product, MoneyShopItemView prefab,
+        MoneyShopCatalogLayout catalog, bool fullWidth)
+    {
+        if (prefab == null)
+        {
+            Debug.LogWarning($"MoneyShop: missing special prefab for {product.Id}; using Item Prefab.");
+            prefab = itemPrefab;
+        }
+        MoneyShopItemView item = Instantiate(prefab, productsContent);
+        if (catalog != null) catalog.SetFullWidth(item.transform as RectTransform, fullWidth);
+        item.Initialize(product, product.FallbackPriceText, RequestPurchase);
+    }
+
     private void ClearProducts()
     {
         for (int i = productsContent.childCount - 1; i >= 0; i--)
@@ -129,6 +163,7 @@ public class MoneyShopController : MonoBehaviour
             Destroy(child);
         }
     }
+
     private void RequestPurchase(MoneyShopProductDefinition product)
     {
         if (product == null) return;
@@ -145,11 +180,13 @@ public class MoneyShopController : MonoBehaviour
         }
         purchaseRequested?.Invoke(product.StoreProductId);
     }
+
     public void BuyRemoveAds()
     {
         if (removeAdsProduct == null || PlayerEntitlements.AreAdsRemoved()) return;
         RequestPurchase(removeAdsProduct);
     }
+
     private void RefreshRemoveAdsButton()
     {
         if (removeAdsButton == null) return;
@@ -165,8 +202,9 @@ public class MoneyShopController : MonoBehaviour
         if (removeAdsButtonText != null)
             removeAdsButtonText.text = owned ? "РЕКЛАМА ОТКЛЮЧЕНА" : removeAdsProduct.Title;
         if (removeAdsPriceText != null)
-            removeAdsPriceText.text = owned ? "" : available ? removeAdsProduct.FallbackPriceText : "ЛИМИТ";
+            removeAdsPriceText.text = owned ? "КУПЛЕНО" : available ? removeAdsProduct.FallbackPriceText : "ЛИМИТ";
     }
+
     private void RefreshCounters()
     {
         CoinRewardAnimator.RefreshCounter(coinsText);
@@ -175,6 +213,7 @@ public class MoneyShopController : MonoBehaviour
         if (emptyCellsCountText != null)
             emptyCellsCountText.text = PlayerResources.GetHintCount(HintType.RevealEmptyCells).ToString();
     }
+
     private void OnRewardsChanged()
     {
         if (productsContent != null)

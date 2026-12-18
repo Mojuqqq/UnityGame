@@ -15,6 +15,15 @@ public class MoneyShopItemView : MonoBehaviour
     private string normalPrice;
     private Action<MoneyShopProductDefinition> buyCallback;
 
+    public bool CatalogFullWidth { get; private set; }
+
+    public void SetCatalogFullWidth(bool fullWidth)
+    {
+        CatalogFullWidth = fullWidth;
+        if (transform.parent is RectTransform parent)
+            LayoutRebuilder.MarkLayoutForRebuild(parent);
+    }
+
     public void Initialize(MoneyShopProductDefinition definition, string displayedPrice,
         Action<MoneyShopProductDefinition> onBuy)
     {
@@ -30,6 +39,7 @@ public class MoneyShopItemView : MonoBehaviour
         {
             icon.sprite = product.Icon;
             icon.preserveAspect = true;
+            icon.enabled = icon.sprite != null;
         }
         if (titleText != null) titleText.text = product.Title;
         if (descriptionText != null) descriptionText.text = product.Description;
@@ -41,6 +51,7 @@ public class MoneyShopItemView : MonoBehaviour
         }
         RefreshAvailability();
     }
+
     public void RefreshAvailability()
     {
         if (product == null) return;
@@ -48,9 +59,10 @@ public class MoneyShopItemView : MonoBehaviour
         if (buyButton != null) buyButton.interactable = available;
         if (priceText != null) priceText.text = available ? normalPrice : "ЛИМИТ";
     }
+
     private void OnBuyClicked()
     {
-        if (product == null) return;
+        if (product == null || !MoneyShopRewardService.CanGrant(product)) return;
         buyCallback?.Invoke(product);
     }
 }
