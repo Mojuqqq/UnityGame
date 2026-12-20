@@ -444,8 +444,7 @@ private void OnDisable()
             );
 
 
-            newCell.color =
-                definition.Color;
+            newCell.color = newCell is RoundedImage ? Color.white : definition.Color;
         }
 
 
@@ -619,8 +618,7 @@ cellRect.anchoredPosition =
 cellRect.localRotation = visualRotation;
 
 
-            image.color =
-                definition.Color;
+            image.color = image is RoundedImage ? Color.white : definition.Color;
 
 
             image.name =

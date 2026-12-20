@@ -55,9 +55,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 903982814089923441}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -76,6 +76,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 20
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  gradientBottom: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!114 &2968229334254355134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,7 +109,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 903982814089923441}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -123,10 +149,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4843297044073692587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.17, y: 0.44}
+  m_AnchorMax: {x: 0.83, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 10}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2072418813947751736
 CanvasRenderer:
@@ -145,9 +171,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3400539904490279925}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -166,6 +192,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 99
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!1 &3989903659771981914
 GameObject:
   m_ObjectHideFlags: 0
@@ -197,6 +249,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7000000001200010001}
   - {fileID: 4021325638147291328}
   - {fileID: 2490722184655893280}
   - {fileID: 4843297044073692587}
@@ -224,9 +277,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3989903659771981914}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -235,7 +288,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3500895961039724889, guid: a617b739b5a3b3b4e8ac307a81363dac, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -245,6 +298,43 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 24
+  borderWidth: 2.5
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.098039, g: 0.172549, b: 0.223529, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.098039, g: 0.172549, b: 0.223529, a: 1.000000}
+  gradientBottom: {r: 0.082353, g: 0.141176, b: 0.188235, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 1
+  borderGradientStart: {r: 0.133333, g: 0.215686, b: 0.270588, a: 1.000000}
+  borderGradientEnd: {r: 0.317647, g: 0.423529, b: 0.482353, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows:
+  - enabled: 1
+    kind: 0
+    color: {r: 0, g: 0, b: 0, a: 1}
+    opacity: 35
+    distance: 7
+    angle: 270
+    blur: 14
+    spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!114 &7293251455053345124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,9 +350,10 @@ MonoBehaviour:
   blockedVisual: {fileID: 8141924100208770435}
   solutionHintOverlay: {fileID: 8109249837937506945}
   emptyHintVisual: {fileID: 8939585306184512642}
-  emptyColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
+  emptyColor: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
   occupiedColor: {r: 0.35, g: 0.65, b: 0.35, a: 1}
-  blockedColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  blockedColor: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  tile: {fileID: 7000000001200010002}
 --- !u!1 &4461753308248045991
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,10 +386,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4021325638147291328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.17, y: 0.44}
+  m_AnchorMax: {x: 0.83, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 10}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4167018325708620367
 CanvasRenderer:
@@ -317,12 +408,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4461753308248045991}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -338,6 +429,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 99
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!1 &5997541064028750652
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,10 +487,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4843297044073692587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.17, y: 0.44}
+  m_AnchorMax: {x: 0.83, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 10}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7916622637194234300
 CanvasRenderer:
@@ -392,9 +509,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5997541064028750652}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -413,6 +530,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 99
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!1 &7463895721745885701
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,10 +588,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4021325638147291328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.17, y: 0.44}
+  m_AnchorMax: {x: 0.83, y: 0.56}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 70, y: 10}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1284761673742313431
 CanvasRenderer:
@@ -467,12 +610,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7463895721745885701}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -488,6 +631,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 99
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!1 &8141924100208770435
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,8 +691,8 @@ RectTransform:
   - {fileID: 5666993478764896239}
   m_Father: {fileID: 86738466316740358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.12, y: 0.12}
-  m_AnchorMax: {x: 0.88, y: 0.88}
+  m_AnchorMin: {x: 0.155, y: 0.155}
+  m_AnchorMax: {x: 0.845, y: 0.845}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -544,11 +713,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8141924100208770435}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -565,6 +734,43 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 2
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.086275, g: 0.392157, b: 0.337255, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.086275, g: 0.392157, b: 0.337255, a: 1.000000}
+  gradientBottom: {r: 0.035294, g: 0.243137, b: 0.219608, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 1
+  borderGradientStart: {r: 0.031373, g: 0.180392, b: 0.172549, a: 1.000000}
+  borderGradientEnd: {r: 0.207843, g: 0.576471, b: 0.486275, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows:
+  - enabled: 1
+    kind: 0
+    color: {r: 0, g: 0, b: 0, a: 1}
+    opacity: 35
+    distance: 7
+    angle: 270
+    blur: 14
+    spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!1 &8939585306184512642
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,8 +805,8 @@ RectTransform:
   - {fileID: 6199094492373298850}
   m_Father: {fileID: 86738466316740358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.25, y: 0.25}
-  m_AnchorMax: {x: 0.75, y: 0.75}
+  m_AnchorMin: {x: 0.155, y: 0.155}
+  m_AnchorMax: {x: 0.845, y: 0.845}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -621,11 +827,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8939585306184512642}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.18396229, g: 1, b: 0.3313438, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -642,3 +848,152 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 2
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.086275, g: 0.392157, b: 0.337255, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 0.086275, g: 0.392157, b: 0.337255, a: 1.000000}
+  gradientBottom: {r: 0.035294, g: 0.243137, b: 0.219608, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 1
+  borderGradientStart: {r: 0.031373, g: 0.180392, b: 0.172549, a: 1.000000}
+  borderGradientEnd: {r: 0.207843, g: 0.576471, b: 0.486275, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows:
+  - enabled: 1
+    kind: 0
+    color: {r: 0, g: 0, b: 0, a: 1}
+    opacity: 35
+    distance: 7
+    angle: 270
+    blur: 14
+    spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
+--- !u!1 &7000000001200010000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000001200010001}
+  - component: {fileID: 7000000001200010003}
+  - component: {fileID: 7000000001200010002}
+  m_Layer: 5
+  m_Name: Tile
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &7000000001200010001
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200010000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 86738466316740358}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -5, y: -5}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7000000001200010002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200010000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 21
+  borderWidth: 2.5
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
+  gradientBottom: {r: 0.901961, g: 0.631373, b: 0.039216, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 1
+  borderGradientStart: {r: 0.772549, g: 0.517647, b: 0.019608, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 0.945098, b: 0.541176, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows:
+  - enabled: 1
+    kind: 0
+    color: {r: 0, g: 0, b: 0, a: 1}
+    opacity: 35
+    distance: 5
+    angle: 270
+    blur: 10
+    spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
+--- !u!222 &7000000001200010003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200010000}
+  m_CullTransparentMesh: 1

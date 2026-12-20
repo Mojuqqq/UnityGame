@@ -11,6 +11,8 @@ public class MoneyShopController : MonoBehaviour
 {
     [Header("Popup")]
     [SerializeField] private GameObject shopPopup;
+    [SerializeField] private RectTransform shopPanel;
+    [SerializeField, Min(0f)] private float verticalScreenMargin = 64f;
     [Header("Products")]
     [SerializeField] private MoneyShopDatabase database;
     [SerializeField] private MoneyShopItemView itemPrefab;
@@ -37,6 +39,7 @@ public class MoneyShopController : MonoBehaviour
     [SerializeField] private StringUnityEvent purchaseRequested;
 
     private MoneyShopProductDefinition removeAdsProduct;
+    private Vector2 lastPopupSize = new Vector2(-1f, -1f);
 
     private void OnEnable() => MoneyShopRewardService.RewardsChanged += OnRewardsChanged;
     private void OnDisable() => MoneyShopRewardService.RewardsChanged -= OnRewardsChanged;
@@ -56,12 +59,66 @@ public class MoneyShopController : MonoBehaviour
         BuildProducts();
         RefreshCounters();
         RefreshRemoveAdsButton();
+        RefreshAdaptiveLayout(true);
+    }
+
+    private void LateUpdate()
+    {
+        if (shopPopup == null || !shopPopup.activeInHierarchy || shopPanel == null)
+            return;
+
+        // The popup parent is the full available UI rect. Its size changes on
+        // window resize, aspect-ratio changes and SafeArea layout updates.
+        RectTransform bounds = shopPanel.parent as RectTransform;
+        if (bounds != null && (bounds.rect.size - lastPopupSize).sqrMagnitude > 0.01f)
+            RefreshAdaptiveLayout(false);
+    }
+
+    private void RefreshAdaptiveLayout(bool resetScroll)
+    {
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(productsContent);
         Canvas.ForceUpdateCanvases();
+
         ScrollRect scroll = productsContent.GetComponentInParent<ScrollRect>();
-        if (scroll != null)
+        RectTransform bounds = shopPanel != null ? shopPanel.parent as RectTransform : null;
+        RectTransform scrollRect = scroll != null ? scroll.transform as RectTransform : null;
+
+        if (shopPanel != null && bounds != null && scrollRect != null)
         {
+            // Scroll view uses stretch anchors in Menu.unity. Its top and bottom
+            // offsets reserve room for Header and RemoveAdsButton.
+            float top = Mathf.Max(0f, -scrollRect.offsetMax.y);
+            float bottom = Mathf.Max(0f, scrollRect.offsetMin.y);
+            float fixedHeight = top + bottom;
+            float contentHeight = LayoutUtility.GetPreferredHeight(productsContent);
+            if (contentHeight <= 0f)
+                contentHeight = Mathf.Max(0f, productsContent.rect.height);
+
+            float parentHeight = Mathf.Max(1f, bounds.rect.height);
+            // Reduce the margin on very short screens before clipping the catalog.
+            float margin = Mathf.Min(verticalScreenMargin,
+                Mathf.Max(0f, (parentHeight - fixedHeight - 1f) * 0.5f));
+            float maxHeight = Mathf.Max(1f, parentHeight - 2f * margin);
+            float desiredHeight = Mathf.Min(maxHeight, fixedHeight + contentHeight);
+            if (Mathf.Abs(shopPanel.rect.height - desiredHeight) > 0.01f)
+                shopPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, desiredHeight);
+
+            lastPopupSize = bounds.rect.size;
+            Canvas.ForceUpdateCanvases();
+
+            RectTransform viewport = scroll.viewport != null ? scroll.viewport : scrollRect;
+            bool needsScroll = productsContent.rect.height > viewport.rect.height + 0.5f;
+            scroll.vertical = needsScroll;
+            if (resetScroll || !needsScroll)
+            {
+                scroll.StopMovement();
+                scroll.verticalNormalizedPosition = 1f;
+            }
+        }
+        else if (scroll != null && resetScroll)
+        {
+            // Keep backward compatibility with other scenes that have not assigned Shop Panel.
             scroll.StopMovement();
             scroll.verticalNormalizedPosition = 1f;
         }

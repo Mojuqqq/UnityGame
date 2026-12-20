@@ -55,9 +55,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1860994962529779786}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7857127837193681336, guid: cd767546dde417b488555fdba035c30d, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -76,6 +76,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 5
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  gradientBottom: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
 --- !u!114 &6824359893348799716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,6 +114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e733cfc5a8dfcbf47a7f65b3ab94fdb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HintIndicatorView
-  emptyColor: {r: 1, g: 1, b: 1, a: 1}
-  filledColor: {r: 0.45, g: 1, b: 0.2, a: 1}
-  overflowColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  emptyColor: {r: 0.807843, g: 0.937255, b: 0.956863, a: 1.000000}
+  filledColor: {r: 0.337255, g: 0.874510, b: 0.741176, a: 1.000000}
+  overflowColor: {r: 1.000000, g: 0.450980, b: 0.450980, a: 1.000000}

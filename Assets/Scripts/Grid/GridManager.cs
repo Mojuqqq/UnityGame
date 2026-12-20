@@ -728,8 +728,7 @@ public class GridManager : MonoBehaviour
 
         if (valid)
         {
-            previewColor =
-                pieceColor;
+            previewColor = validPreviewColor;
 
 
             previewColor.a =

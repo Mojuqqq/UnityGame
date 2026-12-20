@@ -18,6 +18,9 @@ public class GridCell : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject blockedVisual;
+    [SerializeField] private RoundedImage tile;
+    private Color tileTop, tileBottom;
+    private bool previewing;
 
     [Header("Gameplay Hint Visuals")]
     [SerializeField] private Image solutionHintOverlay;
@@ -57,6 +60,11 @@ public class GridCell : MonoBehaviour
     {
         EnsureImage();
         currentOccupiedColor = occupiedColor;
+        if (tile != null)
+        {
+            tileTop = tile.GradientTop;
+            tileBottom = tile.GradientBottom;
+        }
         EnsureHintVisuals();
         UpdateBlockedVisual();
         ClearGameplayHints();
@@ -106,7 +114,18 @@ public class GridCell : MonoBehaviour
     public void ShowPreview(Color previewColor)
     {
         EnsureImage();
-        cellImage.color = previewColor;
+        if (tile == null)
+        {
+            cellImage.color = previewColor;
+            return;
+        }
+
+        // The caller supplies the valid/invalid tint and ghost opacity.
+        previewing = true;
+        tile.gameObject.SetActive(true);
+        tile.GradientTop = Color.white;
+        tile.GradientBottom = new Color(.9f, .9f, .9f);
+        tile.color = previewColor;
     }
 
     public void ClearPreview()
@@ -122,7 +141,7 @@ public class GridCell : MonoBehaviour
             return;
 
         // Preserve the actual alpha supplied by GameplayHintController.
-        solutionHintOverlay.color = color;
+        solutionHintOverlay.color = tile == null ? color : new Color(1f, .78f, .13f, color.a);
         SetHintVisible(solutionVisual, true);
     }
 
@@ -307,13 +326,24 @@ public class GridCell : MonoBehaviour
     private void ApplyStateVisuals()
     {
         EnsureImage();
+        if (tile != null)
+        {
+            tile.gameObject.SetActive(State == GridCellState.Occupied);
+            if (previewing)
+            {
+                tile.GradientTop = tileTop;
+                tile.GradientBottom = tileBottom;
+                tile.color = Color.white;
+                previewing = false;
+            }
+        }
         switch (State)
         {
             case GridCellState.Empty:
                 cellImage.color = emptyColor;
                 break;
             case GridCellState.Occupied:
-                cellImage.color = currentOccupiedColor;
+                cellImage.color = tile != null ? emptyColor : currentOccupiedColor;
                 break;
             case GridCellState.Blocked:
                 cellImage.color = blockedColor;

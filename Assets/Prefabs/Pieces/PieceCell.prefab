@@ -54,18 +54,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 7684015782502531865}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8018868, g: 0.5779013, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7974657237315290115, guid: 543f6bb1ca3faf44091809983fbb3e34, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -75,3 +75,40 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 15
+  borderWidth: 2.5
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
+  useGradient: 1
+  gradientTop: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
+  gradientBottom: {r: 0.901961, g: 0.631373, b: 0.039216, a: 1.000000}
+  edgeFeather: 1.5
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 90
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 1
+  borderGradientStart: {r: 0.772549, g: 0.517647, b: 0.019608, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 0.945098, b: 0.541176, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows:
+  - enabled: 1
+    kind: 0
+    color: {r: 0, g: 0, b: 0, a: 1}
+    opacity: 35
+    distance: 5
+    angle: 270
+    blur: 10
+    spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
