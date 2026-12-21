@@ -33,6 +33,7 @@ public class SettingsPopupController : MonoBehaviour
     private void Awake()
     {
         if (popupRoot == null) return;
+        EnsureLayout();
         popupAnimator = popupRoot.GetComponent<PopupAnimator>();
         if (popupAnimator != null) popupAnimator.HideImmediate();
         else popupRoot.SetActive(false);
@@ -65,6 +66,7 @@ public class SettingsPopupController : MonoBehaviour
 
     public void Open()
     {
+        EnsureLayout();
         RefreshUI();
         if (popupRoot == null) return;
         if (popupAnimator != null) popupAnimator.Open();
@@ -90,6 +92,14 @@ public class SettingsPopupController : MonoBehaviour
         if (Time.unscaledTime - lastPreviewTime < previewInterval) return;
         lastPreviewTime = Time.unscaledTime;
         HapticManager.Vibrate();
+    }
+
+    private void EnsureLayout()
+    {
+        SettingsPopupLayout.EnsureVolumeRow(soundSlider, ref soundNameText, ref soundValueText, "ЗВУК");
+        SettingsPopupLayout.EnsureVolumeRow(musicSlider, ref musicNameText, ref musicValueText, "МУЗЫКА");
+        SettingsPopupLayout.EnsureVolumeRow(hapticsSlider, ref hapticsNameText, ref hapticsValueText, "ВИБРАЦИЯ");
+        SettingsPopupLayout.EnsureThemeSelector(popupRoot);
     }
 
     private void RefreshUI()

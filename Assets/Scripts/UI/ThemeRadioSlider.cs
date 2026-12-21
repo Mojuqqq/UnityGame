@@ -24,6 +24,20 @@ public sealed class ThemeRadioSlider : Selectable, IDragHandler, IInitializePote
     private bool sliding;
     private bool pressed;
     private int pointerId;
+    private float lastTrackWidth = -1f;
+
+    public bool IsConfigured => track != null && thumb != null && darkLabel != null && lightLabel != null;
+
+    public void Configure(RectTransform trackRect, RectTransform thumbRect, TMP_Text dark, TMP_Text light)
+    {
+        track = trackRect;
+        thumb = thumbRect;
+        darkLabel = dark;
+        lightLabel = light;
+        transition = Transition.None;
+        targetGraphic = thumb != null ? thumb.GetComponent<Graphic>() : null;
+        SetImmediate(GameSettings.LightTheme ? 1f : 0f);
+    }
 
     protected override void OnEnable()
     {
@@ -41,6 +55,8 @@ public sealed class ThemeRadioSlider : Selectable, IDragHandler, IInitializePote
 
     private void Update()
     {
+        if (track != null && !Mathf.Approximately(track.rect.width, lastTrackWidth))
+            ApplyPosition();
         if (!sliding) return;
         elapsed += Time.unscaledDeltaTime;
         float t = slideDuration <= 0f ? 1f : Mathf.Clamp01(elapsed / slideDuration);
@@ -75,7 +91,8 @@ public sealed class ThemeRadioSlider : Selectable, IDragHandler, IInitializePote
     {
         if (track != null && thumb != null)
         {
-            float travel = Mathf.Max(0f, track.rect.width - thumb.rect.width - 2f * thumbPadding);
+            lastTrackWidth = track.rect.width;
+            float travel = Mathf.Max(0f, lastTrackWidth - thumb.rect.width - 2f * thumbPadding);
             thumb.anchoredPosition = new Vector2((position - .5f) * travel, 0f);
         }
         if (darkLabel != null) darkLabel.color = Color.Lerp(activeLabelColor, inactiveLabelColor, position);
