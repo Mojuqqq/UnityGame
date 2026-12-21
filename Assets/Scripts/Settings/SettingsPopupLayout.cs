@@ -96,8 +96,11 @@ internal static class SettingsPopupLayout
 
         RectTransform selectorRect = selector as RectTransform;
         if (selectorRect != null)
-            SetRect(selectorRect, new Vector2(.39f, .5f), new Vector2(1f, .5f),
-                new Vector2(-24f, 88f), new Vector2(-12f, 0f));
+            SetRect(selectorRect,
+    new Vector2(.44f, .5f),
+    new Vector2(1f, .5f),
+    new Vector2(-72f, 88f),
+    new Vector2(-12f, 0f));
         RectTransform titleRect = template.rectTransform;
         titleRect.anchorMax = new Vector2(.39f, titleRect.anchorMax.y);
         template.enableAutoSizing = true;
