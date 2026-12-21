@@ -22,6 +22,8 @@ public sealed class RoundedImage : Image
     [SerializeField] private Color borderColor = new Color32(57, 70, 84, 255);
     [SerializeField] private Color fillColor = new Color32(34, 43, 54, 255);
     [SerializeField] private bool useGradient;
+    public enum GradientMode { Linear = 0, CenterToEdge = 1 }
+    [SerializeField] private GradientMode fillGradientMode = GradientMode.Linear;
     [SerializeField] private Color gradientTop = new Color32(82, 148, 208, 255);
     [SerializeField] private Color gradientBottom = new Color32(69, 183, 189, 255);
     [SerializeField, Min(0f)] private float edgeFeather = 1.5f;
@@ -102,6 +104,7 @@ public sealed class RoundedImage : Image
         cornerRadius = a.cornerRadius; individualCorners = a.individualCorners; cornerRadii = a.cornerRadii;
         fillColor = a.fillColor; useGradient = a.useGradient; gradientTop = a.gradientTop;
         gradientBottom = a.gradientBottom; fillGradientAngle = a.fillGradientAngle;
+        fillGradientMode = a.fillGradientMode;
         borderWidth = a.borderWidth; borderColor = a.borderColor; borderOpacity = a.borderOpacity;
         borderSoftness = a.borderSoftness; borderGradient = a.borderGradient;
         borderGradientStart = a.borderGradientStart; borderGradientEnd = a.borderGradientEnd;
@@ -126,6 +129,7 @@ public sealed class RoundedImage : Image
         cornerRadius = cornerRadius, individualCorners = individualCorners, cornerRadii = cornerRadii,
         fillColor = fillColor, useGradient = useGradient, gradientTop = gradientTop,
         gradientBottom = gradientBottom, fillGradientAngle = fillGradientAngle,
+        fillGradientMode = fillGradientMode,
         borderWidth = borderWidth, borderColor = borderColor, borderOpacity = borderOpacity,
         borderSoftness = borderSoftness, borderGradient = borderGradient,
         borderGradientStart = borderGradientStart, borderGradientEnd = borderGradientEnd,
@@ -150,6 +154,7 @@ public sealed class RoundedImage : Image
         public Vector4 cornerRadii = new Vector4(24f, 24f, 24f, 24f);
         public Color fillColor = new Color32(34, 43, 54, 255);
         public bool useGradient;
+        public GradientMode fillGradientMode = GradientMode.Linear;
         public Color gradientTop = new Color32(82, 148, 208, 255);
         public Color gradientBottom = new Color32(69, 183, 189, 255);
         [Range(0f, 360f)] public float fillGradientAngle = 90f;
@@ -171,7 +176,7 @@ public sealed class RoundedImage : Image
 
     private bool NeedsAdvanced()
     {
-        if (forceAdvancedRenderer || individualCorners || (useGradient && Mathf.Abs(Mathf.DeltaAngle(fillGradientAngle, 90f)) > 0.001f)) return true;
+        if (forceAdvancedRenderer || individualCorners || (useGradient && (fillGradientMode == GradientMode.CenterToEdge || Mathf.Abs(Mathf.DeltaAngle(fillGradientAngle, 90f)) > 0.001f))) return true;
         if (borderWidth > 0f && (borderGradient || borderOpacity < 99.999f || borderVisibility < 99.999f || borderSoftness > 0f)) return true;
         if (shadows != null)
             for (int i = 0; i < shadows.Length; i++)
@@ -304,6 +309,7 @@ public sealed class RoundedImage : Image
         mat.SetVector("_FillEnd", ShaderColor(useGradient ? gradientTop : fillColor));
         mat.SetVector("_BorderStart", ShaderColor(borderGradient ? borderGradientStart : borderColor));
         mat.SetVector("_BorderEnd", ShaderColor(borderGradient ? borderGradientEnd : borderColor));
+        mat.SetFloat("_FillGradientMode", useGradient && fillGradientMode == GradientMode.CenterToEdge ? 1f : 0f);
         mat.SetVector("_GradientDirs", new Vector4(fd.x, fd.y, bd.x, bd.y));
         mat.SetVector("_BorderParams", new Vector4(Mathf.Clamp(borderWidth, 0f, half), Mathf.Max(0f, borderSoftness), Mathf.Clamp01(borderOpacity / 100f), Mathf.Max(0f, edgeFeather)));
         mat.SetVector("_BorderReveal", new Vector4(rd.x, rd.y, Mathf.Clamp01(borderVisibility / 100f), Mathf.Max(0f, borderRevealFeather)));
@@ -495,13 +501,44 @@ public sealed class RoundedImage : Image
         return center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
     }
 
+    private float ContourGradient(Vector2 point, Rect reference)
+    {
+        Vector2 p = point - reference.center;
+        float len = p.magnitude;
+        if (len <= .000001f) return 0f;
+
+        Vector2 h = reference.size * .5f;
+        float r = Mathf.Clamp(cornerRadius, 0f, Mathf.Min(h.x, h.y));
+        Vector2 dir = new Vector2(Mathf.Abs(p.x), Mathf.Abs(p.y)) / len;
+        float edge = Mathf.Min(h.x / Mathf.Max(dir.x, .000001f), h.y / Mathf.Max(dir.y, .000001f));
+        Vector2 core = h - Vector2.one * r;
+        Vector2 hit = dir * edge;
+        if (r > 0f && hit.x > core.x && hit.y > core.y)
+        {
+            float along = Vector2.Dot(dir, core);
+            Vector2 offset = core - dir * along;
+            edge = along + Mathf.Sqrt(Mathf.Max(r * r - offset.sqrMagnitude, 0f));
+        }
+        return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(len / Mathf.Max(edge, .000001f)));
+    }
+
     private Color VertexColor(Vector2 point, Rect reference, bool isBorder, bool transparent)
     {
         Color c;
         if (isBorder) c = borderColor;
         else if (useGradient)
-            c = Color.Lerp(gradientBottom, gradientTop,
-                Mathf.InverseLerp(reference.yMin, reference.yMax, point.y));
+        {
+            float t;
+            if (fillGradientMode == GradientMode.CenterToEdge)
+            {
+                // Same ray/outline intersection as the advanced shader.
+                t = ContourGradient(point, reference);
+            }
+            else
+                t = Mathf.InverseLerp(reference.yMin, reference.yMax, point.y);
+
+            c = Color.Lerp(gradientBottom, gradientTop, t);
+        }
         else c = fillColor;
         c *= color; // inherited Image tint, e.g. Button color transitions
         if (transparent) c.a = 0f;
@@ -523,12 +560,51 @@ public sealed class RoundedImage : Image
         if (isBorder ? borderColor.a <= 0f :
             (useGradient ? gradientTop.a <= 0f && gradientBottom.a <= 0f : fillColor.a <= 0f))
             return;
+        if (!isBorder && useGradient && fillGradientMode == GradientMode.CenterToEdge)
+        {
+            AddContourFan(vh, rect, radius, reference, segments, count);
+            return;
+        }
+
         int start = vh.currentVertCount;
         AddVertex(vh, rect.center, reference, isBorder);
         for (int i = 0; i < count; i++)
             AddVertex(vh, Point(rect, radius, i, segments), reference, isBorder);
         for (int i = 0; i < count; i++)
             vh.AddTriangle(start, start + 1 + i, start + 1 + (i + 1) % count);
+    }
+
+    // Legacy-only fallback. Subdivide from the center so the gradient remains
+    // smooth even without the per-pixel advanced renderer.
+    private void AddContourFan(VertexHelper vh, Rect rect, float radius, Rect reference,
+                               int segments, int count)
+    {
+        const int rings = 8;
+        int start = vh.currentVertCount;
+        AddVertex(vh, rect.center, reference, false);
+        for (int j = 1; j <= rings; j++)
+        {
+            float t = j / (float)rings;
+            int ring = vh.currentVertCount;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 p = Vector2.Lerp(rect.center, Point(rect, radius, i, segments), t);
+                AddVertex(vh, p, reference, false);
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                int next = (i + 1) % count;
+                if (j == 1)
+                    vh.AddTriangle(start, ring + i, ring + next);
+                else
+                {
+                    int inner = ring - count;
+                    vh.AddTriangle(inner + i, ring + i, ring + next);
+                    vh.AddTriangle(inner + i, ring + next, inner + next);
+                }
+            }
+        }
     }
 
     private void AddRing(VertexHelper vh, Rect outer, float outerRadius,
@@ -570,8 +646,13 @@ public sealed class RoundedImageEditor : Editor
             Field("useGradient", "Use Gradient");
             if (Enabled("useGradient"))
             {
-                Field("gradientBottom", "Gradient Start"); Field("gradientTop", "Gradient End");
-                Field("fillGradientAngle", "Gradient Angle");
+                Field("fillGradientMode", "Gradient Mode");
+                var mode = serializedObject.FindProperty("fillGradientMode");
+                bool centerToEdge = !mode.hasMultipleDifferentValues &&
+                    mode.enumValueIndex == (int)RoundedImage.GradientMode.CenterToEdge;
+                Field("gradientBottom", centerToEdge ? "Center Color" : "Gradient Start");
+                Field("gradientTop", centerToEdge ? "Edge Color" : "Gradient End");
+                if (!centerToEdge) Field("fillGradientAngle", "Gradient Angle");
             }
             Field("edgeFeather", "Edge Feather");
         }

@@ -149,8 +149,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4843297044073692587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
-  m_AnchorMin: {x: 0.17, y: 0.44}
-  m_AnchorMax: {x: 0.83, y: 0.56}
+  m_AnchorMin: {x: 0.05, y: 0.39}
+  m_AnchorMax: {x: 0.95, y: 0.61}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -192,19 +192,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  cornerRadius: 99
+  cornerRadius: 999
   borderWidth: 0
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  fillColor: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
   useGradient: 1
-  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  edgeFeather: 1.5
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 0.8
   cornerSegments: 8
   forceAdvancedRenderer: 0
   individualCorners: 0
   cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-  fillGradientAngle: 90
+  fillGradientAngle: 135
   borderOpacity: 100
   borderSoftness: 0
   borderGradient: 0
@@ -386,8 +386,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4021325638147291328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
-  m_AnchorMin: {x: 0.17, y: 0.44}
-  m_AnchorMax: {x: 0.83, y: 0.56}
+  m_AnchorMin: {x: 0.05, y: 0.39}
+  m_AnchorMax: {x: 0.95, y: 0.61}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -429,19 +429,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  cornerRadius: 99
+  cornerRadius: 999
   borderWidth: 0
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  fillColor: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
   useGradient: 1
-  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  edgeFeather: 1.5
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 0.8
   cornerSegments: 8
   forceAdvancedRenderer: 0
   individualCorners: 0
   cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-  fillGradientAngle: 90
+  fillGradientAngle: 135
   borderOpacity: 100
   borderSoftness: 0
   borderGradient: 0
@@ -487,8 +487,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4843297044073692587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.17, y: 0.44}
-  m_AnchorMax: {x: 0.83, y: 0.56}
+  m_AnchorMin: {x: 0.05, y: 0.39}
+  m_AnchorMax: {x: 0.95, y: 0.61}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -530,19 +530,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  cornerRadius: 99
+  cornerRadius: 999
   borderWidth: 0
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  fillColor: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
   useGradient: 1
-  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  edgeFeather: 1.5
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 0.8
   cornerSegments: 8
   forceAdvancedRenderer: 0
   individualCorners: 0
   cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-  fillGradientAngle: 90
+  fillGradientAngle: 45
   borderOpacity: 100
   borderSoftness: 0
   borderGradient: 0
@@ -588,8 +588,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4021325638147291328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.17, y: 0.44}
-  m_AnchorMax: {x: 0.83, y: 0.56}
+  m_AnchorMin: {x: 0.05, y: 0.39}
+  m_AnchorMax: {x: 0.95, y: 0.61}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -631,19 +631,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  cornerRadius: 99
+  cornerRadius: 999
   borderWidth: 0
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
+  fillColor: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
   useGradient: 1
-  gradientTop: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  gradientBottom: {r: 0.686275, g: 0.972549, b: 0.894118, a: 1.000000}
-  edgeFeather: 1.5
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 0.8
   cornerSegments: 8
   forceAdvancedRenderer: 0
   individualCorners: 0
   cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-  fillGradientAngle: 90
+  fillGradientAngle: 45
   borderOpacity: 100
   borderSoftness: 0
   borderGradient: 0
@@ -687,12 +687,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7000000001200050001}
+  - {fileID: 7000000001200050011}
   - {fileID: 7409075387044587831}
   - {fileID: 5666993478764896239}
   m_Father: {fileID: 86738466316740358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.155, y: 0.155}
-  m_AnchorMax: {x: 0.845, y: 0.845}
+  m_AnchorMin: {x: 0.1, y: 0.1}
+  m_AnchorMax: {x: 0.9, y: 0.9}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -711,7 +713,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8141924100208770435}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
@@ -801,12 +803,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7000000001200050101}
+  - {fileID: 7000000001200050111}
   - {fileID: 9202058733595073751}
   - {fileID: 6199094492373298850}
   m_Father: {fileID: 86738466316740358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.155, y: 0.155}
-  m_AnchorMax: {x: 0.845, y: 0.845}
+  m_AnchorMin: {x: 0.1, y: 0.1}
+  m_AnchorMax: {x: 0.9, y: 0.9}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -825,7 +829,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8939585306184512642}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
   m_Name: 
@@ -953,12 +957,13 @@ MonoBehaviour:
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
   cornerRadius: 21
-  borderWidth: 2.5
-  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
-  useGradient: 1
-  gradientTop: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
-  gradientBottom: {r: 0.901961, g: 0.631373, b: 0.039216, a: 1.000000}
+  borderWidth: 1.5
+  borderColor: {r: 0.952941, g: 0.819608, b: 0.415686, a: 1.000000}
+  fillColor: {r: 0.976471, g: 0.772549, b: 0.168627, a: 1.000000}
+  useGradient: 0
+  fillGradientMode: 0
+  gradientTop: {r: 0.909804, g: 0.666667, b: 0.062745, a: 1.000000}
+  gradientBottom: {r: 1.000000, g: 0.850980, b: 0.262745, a: 1.000000}
   edgeFeather: 1.5
   cornerSegments: 8
   forceAdvancedRenderer: 0
@@ -967,7 +972,7 @@ MonoBehaviour:
   fillGradientAngle: 90
   borderOpacity: 100
   borderSoftness: 0
-  borderGradient: 1
+  borderGradient: 0
   borderGradientStart: {r: 0.772549, g: 0.517647, b: 0.019608, a: 1.000000}
   borderGradientEnd: {r: 1.000000, g: 0.945098, b: 0.541176, a: 1.000000}
   borderGradientAngle: 90
@@ -977,12 +982,34 @@ MonoBehaviour:
   shadows:
   - enabled: 1
     kind: 0
-    color: {r: 0, g: 0, b: 0, a: 1}
-    opacity: 35
-    distance: 5
-    angle: 270
-    blur: 10
+    color: {r: 0.027451, g: 0.066667, b: 0.098039, a: 1.000000}
+    opacity: 25
+    distance: 0
+    angle: 0
+    blur: 7
     spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  - enabled: 1
+    kind: 1
+    color: {r: 0.717647, g: 0.482353, b: 0.050980, a: 1.000000}
+    opacity: 34
+    distance: 0
+    angle: 0
+    blur: 5
+    spread: 3
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  - enabled: 1
+    kind: 1
+    color: {r: 1.000000, g: 0.945098, b: 0.635294, a: 1.000000}
+    opacity: 36
+    distance: 0
+    angle: 0
+    blur: 1.5
+    spread: 2
     visibility: 100
     revealAngle: 0
     revealFeather: 0
@@ -997,3 +1024,407 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7000000001200010000}
   m_CullTransparentMesh: 1
+--- !u!1 &7000000001200050000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000001200050001}
+  - component: {fileID: 7000000001200050002}
+  - component: {fileID: 7000000001200050003}
+  m_Layer: 5
+  m_Name: DepthA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7000000001200050001
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050000}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4021325638147291328}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
+  m_AnchorMin: {x: 0.05, y: 0.37}
+  m_AnchorMax: {x: 0.95, y: 0.59}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7000000001200050002
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050000}
+  m_CullTransparentMesh: 1
+--- !u!114 &7000000001200050003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.074510, g: 0.474510, b: 0.427451, a: 1}
+  useGradient: 0
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 1.1
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 45
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
+--- !u!1 &7000000001200050010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000001200050011}
+  - component: {fileID: 7000000001200050012}
+  - component: {fileID: 7000000001200050013}
+  m_Layer: 5
+  m_Name: DepthB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7000000001200050011
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050010}
+  m_LocalRotation: {x: 0, y: 0, z: -0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4021325638147291328}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
+  m_AnchorMin: {x: 0.05, y: 0.37}
+  m_AnchorMax: {x: 0.95, y: 0.59}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7000000001200050012
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050010}
+  m_CullTransparentMesh: 1
+--- !u!114 &7000000001200050013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.074510, g: 0.474510, b: 0.427451, a: 1}
+  useGradient: 0
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 1.1
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 135
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
+--- !u!1 &7000000001200050100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000001200050101}
+  - component: {fileID: 7000000001200050102}
+  - component: {fileID: 7000000001200050103}
+  m_Layer: 5
+  m_Name: DepthA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7000000001200050101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050100}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4843297044073692587}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
+  m_AnchorMin: {x: 0.05, y: 0.37}
+  m_AnchorMax: {x: 0.95, y: 0.59}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7000000001200050102
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050100}
+  m_CullTransparentMesh: 1
+--- !u!114 &7000000001200050103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.074510, g: 0.474510, b: 0.427451, a: 1}
+  useGradient: 0
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 1.1
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 45
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []
+--- !u!1 &7000000001200050110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000001200050111}
+  - component: {fileID: 7000000001200050112}
+  - component: {fileID: 7000000001200050113}
+  m_Layer: 5
+  m_Name: DepthB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7000000001200050111
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050110}
+  m_LocalRotation: {x: 0, y: 0, z: -0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4843297044073692587}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
+  m_AnchorMin: {x: 0.05, y: 0.37}
+  m_AnchorMax: {x: 0.95, y: 0.59}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7000000001200050112
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050110}
+  m_CullTransparentMesh: 1
+--- !u!114 &7000000001200050113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001200050110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025aa0c662e34114bb837303f771860d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+  cornerRadius: 999
+  borderWidth: 0
+  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+  fillColor: {r: 0.074510, g: 0.474510, b: 0.427451, a: 1}
+  useGradient: 0
+  gradientTop: {r: 0.501961, g: 0.952941, b: 0.850980, a: 1}
+  gradientBottom: {r: 0.152941, g: 0.741176, b: 0.670588, a: 1}
+  edgeFeather: 1.1
+  cornerSegments: 8
+  forceAdvancedRenderer: 0
+  individualCorners: 0
+  cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+  fillGradientAngle: 135
+  borderOpacity: 100
+  borderSoftness: 0
+  borderGradient: 0
+  borderGradientStart: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientEnd: {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}
+  borderGradientAngle: 90
+  borderVisibility: 100
+  borderRevealAngle: 0
+  borderRevealFeather: 0
+  shadows: []
+  darkStyle: {fileID: 0}
+  lightStyle: {fileID: 0}
+  linkedTexts: []

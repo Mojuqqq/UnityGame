@@ -294,8 +294,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 253.79251, y: -40}
-  m_SizeDelta: {x: 66.22643, y: 72}
+  m_AnchoredPosition: {x: 310.58395, y: -40}
+  m_SizeDelta: {x: 82.45255, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &24648589
 MonoBehaviour:
@@ -380,6 +380,7 @@ MonoBehaviour:
   borderColor: {r: 0.32156864, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -672,6 +673,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.07450981, g: 0.7137255, b: 0.64705884, a: 1}
   edgeFeather: 1
@@ -1173,6 +1175,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.07450981, g: 0.7137255, b: 0.64705884, a: 1}
   edgeFeather: 1
@@ -1489,6 +1492,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -2156,6 +2160,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1764706, g: 0.23137255, b: 0.28235295, a: 1}
   gradientBottom: {r: 0.11372549, g: 0.15686275, b: 0.2, a: 1}
   edgeFeather: 1.5
@@ -2322,6 +2327,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1254902, g: 0.17254902, b: 0.22352941, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.12156863, b: 0.16470589, a: 1}
   edgeFeather: 1.5
@@ -2673,8 +2679,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 377.65372, y: -1074}
-  m_SizeDelta: {x: 691.30743, y: 140}
+  m_AnchoredPosition: {x: 450.09174, y: -1074}
+  m_SizeDelta: {x: 836.1835, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &365358229
 MonoBehaviour:
@@ -2746,8 +2752,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 91.78304, y: -44}
-  m_SizeDelta: {x: 175.56609, y: 80}
+  m_AnchoredPosition: {x: 112.06569, y: -44}
+  m_SizeDelta: {x: 216.13138, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &375063461
 MonoBehaviour:
@@ -2832,6 +2838,7 @@ MonoBehaviour:
   borderColor: {r: 0.52156866, g: 0.9098039, b: 0.84705883, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.07450981, g: 0.7137255, b: 0.64705884, a: 1}
   edgeFeather: 1.5
@@ -2936,8 +2943,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 181.56609, y: -40}
-  m_SizeDelta: {x: 66.22643, y: 72}
+  m_AnchoredPosition: {x: 222.13138, y: -40}
+  m_SizeDelta: {x: 82.45255, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &377964070
 MonoBehaviour:
@@ -3022,6 +3029,7 @@ MonoBehaviour:
   borderColor: {r: 0.32156864, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -3228,6 +3236,7 @@ MonoBehaviour:
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
   fillColor: {r: 0.09803922, g: 0.49411765, b: 0.53333336, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.18431373, g: 0.79607844, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.039215688, g: 0.3764706, b: 0.43529412, a: 1}
   edgeFeather: 1.5
@@ -3790,6 +3799,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
   gradientBottom: {r: 0.15686275, g: 0.21960784, b: 0.27450982, a: 1}
   edgeFeather: 1.5
@@ -3993,6 +4003,7 @@ MonoBehaviour:
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.3254902, g: 0.90588236, b: 0.83137256, a: 1}
   gradientBottom: {r: 0.043137256, g: 0.6784314, b: 0.6117647, a: 1}
   edgeFeather: 1.5
@@ -4248,6 +4259,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -4507,6 +4519,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.16078432, g: 0.21568628, b: 0.26666668, a: 1}
   gradientBottom: {r: 0.105882354, g: 0.14509805, b: 0.1882353, a: 1}
   edgeFeather: 1.5
@@ -4882,6 +4895,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.11764706, g: 0.49019608, b: 1, a: 1}
   gradientBottom: {r: 0.24313726, g: 0.654902, b: 1, a: 1}
   edgeFeather: 1.5
@@ -5106,6 +5120,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 1, b: 1, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 1, b: 1, a: 1}
   gradientBottom: {r: 0.627451, g: 0.627451, b: 0.627451, a: 1}
   edgeFeather: 1.5
@@ -5326,6 +5341,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -5757,8 +5773,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 345.65372, y: -64}
-  m_SizeDelta: {x: 691.30743, y: 128}
+  m_AnchoredPosition: {x: 418.09174, y: -64}
+  m_SizeDelta: {x: 836.1835, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &611190001
 MonoBehaviour:
@@ -5855,6 +5871,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -6268,6 +6285,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -6783,6 +6801,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1254902, g: 0.17254902, b: 0.22352941, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.12156863, b: 0.16470589, a: 1}
   edgeFeather: 1.5
@@ -7055,7 +7074,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 66.45
+  m_fontSize: 72
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7182,6 +7201,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -7567,8 +7587,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 377.65372, y: -904}
-  m_SizeDelta: {x: 691.30743, y: 152}
+  m_AnchoredPosition: {x: 450.09174, y: -904}
+  m_SizeDelta: {x: 836.1835, y: 152}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &771304605
 MonoBehaviour:
@@ -7627,6 +7647,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.11372549, g: 0.15686275, b: 0.20392157, a: 1}
   gradientBottom: {r: 0.16470589, g: 0.22352941, b: 0.2784314, a: 1}
   edgeFeather: 1.5
@@ -7865,6 +7886,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -7960,8 +7982,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 37.113216, y: -40}
-  m_SizeDelta: {x: 66.22643, y: 72}
+  m_AnchoredPosition: {x: 45.226276, y: -40}
+  m_SizeDelta: {x: 82.45255, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &802758599
 MonoBehaviour:
@@ -8046,6 +8068,7 @@ MonoBehaviour:
   borderColor: {r: 0.32156864, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -8323,8 +8346,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 377.65372, y: -436}
-  m_SizeDelta: {x: 691.30743, y: 384}
+  m_AnchoredPosition: {x: 450.09174, y: -436}
+  m_SizeDelta: {x: 836.1835, y: 384}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &825657388
 MonoBehaviour:
@@ -8383,6 +8406,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.11372549, g: 0.15686275, b: 0.20392157, a: 1}
   gradientBottom: {r: 0.16470589, g: 0.22352941, b: 0.2784314, a: 1}
   edgeFeather: 1.5
@@ -8890,6 +8914,7 @@ MonoBehaviour:
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
   fillColor: {r: 0.1254902, g: 0.8039216, b: 0.70980394, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.3254902, g: 0.90588236, b: 0.83137256, a: 1}
   gradientBottom: {r: 0.043137256, g: 0.6784314, b: 0.6117647, a: 1}
   edgeFeather: 1.5
@@ -9028,8 +9053,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 109.339645, y: -40}
-  m_SizeDelta: {x: 66.22643, y: 72}
+  m_AnchoredPosition: {x: 133.67883, y: -40}
+  m_SizeDelta: {x: 82.45255, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &872907285
 MonoBehaviour:
@@ -9114,6 +9139,7 @@ MonoBehaviour:
   borderColor: {r: 0.52156866, g: 0.9098039, b: 0.84705883, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.07450981, g: 0.7137255, b: 0.64705884, a: 1}
   edgeFeather: 1.5
@@ -9569,6 +9595,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1254902, g: 0.17254902, b: 0.22352941, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.12156863, b: 0.16470589, a: 1}
   edgeFeather: 1.5
@@ -9794,8 +9821,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 326.01895, y: -40}
-  m_SizeDelta: {x: 66.22643, y: 72}
+  m_AnchoredPosition: {x: 399.0365, y: -40}
+  m_SizeDelta: {x: 82.45255, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &934645274
 MonoBehaviour:
@@ -9876,6 +9903,7 @@ MonoBehaviour:
   borderColor: {r: 0.32156864, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -10309,6 +10337,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 1, b: 1, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 1, b: 1, a: 1}
   gradientBottom: {r: 0.87058824, g: 0.8392157, b: 0.7764706, a: 1}
   edgeFeather: 1.5
@@ -10511,6 +10540,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 1, b: 1, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 1, b: 1, a: 1}
   gradientBottom: {r: 0.87058824, g: 0.8392157, b: 0.7764706, a: 1}
   edgeFeather: 1.5
@@ -10666,6 +10696,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.16078432, g: 0.21568628, b: 0.26666668, a: 1}
   gradientBottom: {r: 0.23137255, g: 0.3019608, b: 0.3647059, a: 1}
   edgeFeather: 1.5
@@ -10975,6 +11006,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -11185,7 +11217,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36.15
+  m_fontSize: 42
   m_fontSizeBase: 42
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -12089,6 +12121,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -12269,6 +12302,7 @@ MonoBehaviour:
   borderColor: {r: 0.39607844, g: 0.48235294, b: 0.5647059, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.20784314, g: 0.26666668, b: 0.32156864, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -12785,8 +12819,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 377.65372, y: -130}
-  m_SizeDelta: {x: 691.30743, y: 180}
+  m_AnchoredPosition: {x: 450.09174, y: -130}
+  m_SizeDelta: {x: 836.1835, y: 180}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1324662132
 MonoBehaviour:
@@ -13117,6 +13151,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.16078432, g: 0.21568628, b: 0.26666668, a: 1}
   gradientBottom: {r: 0.23137255, g: 0.3019608, b: 0.3647059, a: 1}
   edgeFeather: 1.5
@@ -13735,6 +13770,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -13949,6 +13985,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 0.88235295, b: 0.88235295, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 0.30588236, b: 0.36078432, a: 1}
   gradientBottom: {r: 1, g: 0.42745098, b: 0.41568628, a: 1}
   edgeFeather: 1.5
@@ -14168,6 +14205,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.09019608, g: 0.13333334, b: 0.1764706, a: 1}
   useGradient: 0
+  fillGradientMode: 0
   gradientTop: {r: 0.32156864, g: 0.5803922, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.27058825, g: 0.7176471, b: 0.7411765, a: 1}
   edgeFeather: 1.5
@@ -14402,6 +14440,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.16078432, g: 0.21568628, b: 0.26666668, a: 1}
   gradientBottom: {r: 0.23137255, g: 0.3019608, b: 0.3647059, a: 1}
   edgeFeather: 1.5
@@ -14582,6 +14621,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 1, b: 1, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 1, b: 1, a: 1}
   gradientBottom: {r: 0.627451, g: 0.627451, b: 0.627451, a: 1}
   edgeFeather: 1.5
@@ -14770,6 +14810,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -15197,6 +15238,7 @@ MonoBehaviour:
   borderColor: {r: 0.46666667, g: 0.8980392, b: 0.8352941, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8117647, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.62352943, b: 0.5686275, a: 1}
   edgeFeather: 1.5
@@ -15552,8 +15594,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 345.65372, y: -192}
-  m_SizeDelta: {x: 691.30743, y: 128}
+  m_AnchoredPosition: {x: 418.09174, y: -192}
+  m_SizeDelta: {x: 836.1835, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1556186407
 MonoBehaviour:
@@ -15626,6 +15668,9 @@ MonoBehaviour:
   musicSlider: {fileID: 935710825}
   hapticsToggle: {fileID: 0}
   hapticsSlider: {fileID: 647779741}
+  soundNameText: {fileID: 0}
+  musicNameText: {fileID: 0}
+  hapticsNameText: {fileID: 0}
   soundValueText: {fileID: 1295098316}
   musicValueText: {fileID: 1043788081}
   hapticsValueText: {fileID: 1872769268}
@@ -15953,6 +15998,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1254902, g: 0.17254902, b: 0.22352941, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.12156863, b: 0.16470589, a: 1}
   edgeFeather: 1.5
@@ -16248,8 +16294,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 271.34912, y: -44}
-  m_SizeDelta: {x: 175.56609, y: 80}
+  m_AnchoredPosition: {x: 332.19708, y: -44}
+  m_SizeDelta: {x: 216.13138, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1665759961
 MonoBehaviour:
@@ -16334,6 +16380,7 @@ MonoBehaviour:
   borderColor: {r: 0.32156864, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -17288,6 +17335,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -17483,6 +17531,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 0.88235295, b: 0.88235295, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 0.30588236, b: 0.36078432, a: 1}
   gradientBottom: {r: 1, g: 0.42745098, b: 0.41568628, a: 1}
   edgeFeather: 1.5
@@ -17598,6 +17647,7 @@ MonoBehaviour:
   borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
   fillColor: {r: 0.1254902, g: 0.8039216, b: 0.70980394, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.3254902, g: 0.90588236, b: 0.83137256, a: 1}
   gradientBottom: {r: 0.043137256, g: 0.6784314, b: 0.6117647, a: 1}
   edgeFeather: 1.5
@@ -17848,7 +17898,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34.45
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -17974,6 +18024,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -18130,6 +18181,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.09019608, g: 0.13333334, b: 0.1764706, a: 1}
   useGradient: 0
+  fillGradientMode: 0
   gradientTop: {r: 0.32156864, g: 0.5803922, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.27058825, g: 0.7176471, b: 0.7411765, a: 1}
   edgeFeather: 1.5
@@ -18407,6 +18459,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.39607844, g: 0.89411765, b: 0.8156863, a: 1}
   gradientBottom: {r: 0.07450981, g: 0.7137255, b: 0.64705884, a: 1}
   edgeFeather: 1
@@ -18557,7 +18610,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
+  m_fontSize: 38.15
   m_fontSizeBase: 42
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -18693,6 +18746,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.11764706, g: 0.49019608, b: 1, a: 1}
   gradientBottom: {r: 0.24313726, g: 0.654902, b: 1, a: 1}
   edgeFeather: 1.5
@@ -18986,6 +19040,7 @@ MonoBehaviour:
   borderColor: {r: 1, g: 1, b: 1, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 1, g: 1, b: 1, a: 1}
   gradientBottom: {r: 0.87058824, g: 0.8392157, b: 0.7764706, a: 1}
   edgeFeather: 1.5
@@ -19620,8 +19675,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 345.65372, y: -320}
-  m_SizeDelta: {x: 691.30743, y: 128}
+  m_AnchoredPosition: {x: 418.09174, y: -320}
+  m_SizeDelta: {x: 836.1835, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1936793761
 MonoBehaviour:
@@ -19883,6 +19938,7 @@ MonoBehaviour:
   borderColor: {r: 0.63529414, g: 0.5254902, b: 0.31764707, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.36078432, g: 0.30588236, b: 0.21568628, a: 1}
   gradientBottom: {r: 0.27058825, g: 0.23137255, b: 0.1764706, a: 1}
   edgeFeather: 1.5
@@ -20157,8 +20213,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 377.65372, y: -728}
-  m_SizeDelta: {x: 691.30743, y: 152}
+  m_AnchoredPosition: {x: 450.09174, y: -728}
+  m_SizeDelta: {x: 836.1835, y: 152}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2001004734
 MonoBehaviour:
@@ -20217,6 +20273,7 @@ MonoBehaviour:
   borderColor: {r: 0.3254902, g: 0.40392157, b: 0.47058824, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.11372549, g: 0.15686275, b: 0.20392157, a: 1}
   gradientBottom: {r: 0.16470589, g: 0.22352941, b: 0.2784314, a: 1}
   edgeFeather: 1.5
@@ -20540,6 +20597,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -20975,6 +21033,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.1254902, g: 0.17254902, b: 0.22352941, a: 1}
   gradientBottom: {r: 0.08235294, g: 0.12156863, b: 0.16470589, a: 1}
   edgeFeather: 1.5
@@ -21794,6 +21853,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
+  fillGradientMode: 0
   gradientTop: {r: 0.23137255, g: 0.29411766, b: 0.35686275, a: 1}
   gradientBottom: {r: 0.14509805, g: 0.19607843, b: 0.24313726, a: 1}
   edgeFeather: 1.5
@@ -21924,6 +21984,7 @@ MonoBehaviour:
   borderColor: {r: 0.22352941, g: 0.27450982, b: 0.32941177, a: 1}
   fillColor: {r: 0.03137255, g: 0.2901961, b: 0.3372549, a: 1}
   useGradient: 0
+  fillGradientMode: 0
   gradientTop: {r: 0.09803922, g: 0.36078432, b: 0.39215687, a: 1}
   gradientBottom: {r: 0.07058824, g: 0.24705882, b: 0.28235295, a: 1}
   edgeFeather: 1.5

@@ -118,7 +118,7 @@ MonoBehaviour:
   gridManager: {fileID: 0}
   dragLayer: {fileID: 0}
   piecePanel: {fileID: 0}
-  dragAlpha: 0.68
+  dragAlpha: 1
   pickupFadeDuration: 0.08
   snapDuration: 0.15
   snapCurve:

@@ -17,6 +17,7 @@ Shader "TwistIQ/UI/RoundedImageAdvanced"
         [HideInInspector] _FillEnd ("Fill End", Vector) = (1,1,1,1)
         [HideInInspector] _BorderStart ("Border Start", Vector) = (0,0,0,1)
         [HideInInspector] _BorderEnd ("Border End", Vector) = (0,0,0,1)
+        [HideInInspector] _FillGradientMode ("Fill Gradient Mode", Float) = 0
         [HideInInspector] _GradientDirs ("Gradient Directions", Vector) = (0,1,0,1)
         [HideInInspector] _BorderParams ("Width Softness Opacity Feather", Vector) = (0,0,1,1)
         [HideInInspector] _BorderReveal ("Direction Visibility Feather", Vector) = (1,0,1,0)
@@ -74,7 +75,7 @@ Shader "TwistIQ/UI/RoundedImageAdvanced"
             float4 _HalfSize, _Radii;
             float4 _FillStart, _FillEnd, _BorderStart, _BorderEnd;
             float4 _GradientDirs, _BorderParams, _BorderReveal;
-            float _IsShapeMask, _ShadowCount;
+            float _IsShapeMask, _ShadowCount, _FillGradientMode;
             float4 _ShadowColors[MAX_SHADOWS];
             float4 _ShadowGeometry[MAX_SHADOWS]; // offset.xy, blur, spread
             float4 _ShadowReveal[MAX_SHADOWS]; // direction.xy, visibility, feather
@@ -105,6 +106,34 @@ Shader "TwistIQ/UI/RoundedImageAdvanced"
                 float2 q = abs(p) - h + r;
                 return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
             }
+            // Intersection of a ray from the center with the rounded outline.
+            // Dividing the point's radius by that intersection produces nested
+            // scaled copies of the outline, instead of equidistant insets.
+            float contourGradient(float2 p, float2 h, float4 radii)
+            {
+                float len = length(p);
+                if (len <= 0.000001) return 0.0;
+
+                float r = p.x < 0.0 ? (p.y >= 0.0 ? radii.x : radii.w)
+                                    : (p.y >= 0.0 ? radii.y : radii.z);
+                float2 dir = abs(p) / len;
+                float2 side = h / max(dir, float2(0.000001, 0.000001));
+                float edge = min(side.x, side.y);
+                float2 core = max(h - r, 0.0);
+                float2 hit = dir * edge;
+
+                // On a straight edge, the ray meets the rectangle itself.
+                // Only rays aimed at a rounded corner meet the corner circle.
+                if (r > 0.0 && hit.x > core.x && hit.y > core.y)
+                {
+                    float along = dot(dir, core);
+                    float2 offset = core - dir * along;
+                    edge = along + sqrt(max(r * r - dot(offset, offset), 0.0));
+                }
+                float t = saturate(len / max(edge, 0.000001));
+                return smoothstep(0.0, 1.0, t);
+            }
+
             float coverage(float d, float softness)
             {
                 float s = max(softness, 0.0001);
@@ -157,7 +186,12 @@ Shader "TwistIQ/UI/RoundedImageAdvanced"
                         over(result, _ShadowColors[j], a);
                     }
                 }
-                float4 fill = lerp(_FillStart, _FillEnd, projection(p, h, _GradientDirs.xy));
+                float fillT = projection(p, h, _GradientDirs.xy);
+                if (_FillGradientMode > 0.5)
+                {
+                    fillT = contourGradient(p, h, _Radii);
+                }
+                float4 fill = lerp(_FillStart, _FillEnd, fillT);
                 over(result, fill, body);
 
                 // Inner shadows/highlights are clipped to the original silhouette.

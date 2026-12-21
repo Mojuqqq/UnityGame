@@ -19,7 +19,8 @@ public class GridCell : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject blockedVisual;
     [SerializeField] private RoundedImage tile;
-    private Color tileTop, tileBottom;
+    private Color tileFill, tileTint;
+    private bool tileUseGradient;
     private bool previewing;
 
     [Header("Gameplay Hint Visuals")]
@@ -60,11 +61,6 @@ public class GridCell : MonoBehaviour
     {
         EnsureImage();
         currentOccupiedColor = occupiedColor;
-        if (tile != null)
-        {
-            tileTop = tile.GradientTop;
-            tileBottom = tile.GradientBottom;
-        }
         EnsureHintVisuals();
         UpdateBlockedVisual();
         ClearGameplayHints();
@@ -120,12 +116,19 @@ public class GridCell : MonoBehaviour
             return;
         }
 
-        // The caller supplies the valid/invalid tint and ghost opacity.
-        previewing = true;
-        tile.gameObject.SetActive(true);
-        tile.GradientTop = Color.white;
-        tile.GradientBottom = new Color(.9f, .9f, .9f);
+        // Store the skin once. A neutral fill lets the preview use the
+        // caller's exact tint and alpha, even if Use Gradient is disabled.
+        if (!previewing)
+        {
+            tileFill = tile.FillColor;
+            tileTint = tile.color;
+            tileUseGradient = tile.UseGradient;
+            previewing = true;
+            tile.UseGradient = false;
+            tile.FillColor = Color.white;
+        }
         tile.color = previewColor;
+        tile.gameObject.SetActive(true);
     }
 
     public void ClearPreview()
@@ -328,14 +331,14 @@ public class GridCell : MonoBehaviour
         EnsureImage();
         if (tile != null)
         {
-            tile.gameObject.SetActive(State == GridCellState.Occupied);
             if (previewing)
             {
-                tile.GradientTop = tileTop;
-                tile.GradientBottom = tileBottom;
-                tile.color = Color.white;
+                tile.FillColor = tileFill;
+                tile.UseGradient = tileUseGradient;
+                tile.color = tileTint;
                 previewing = false;
             }
+            tile.gameObject.SetActive(State == GridCellState.Occupied);
         }
         switch (State)
         {

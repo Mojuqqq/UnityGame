@@ -76,12 +76,13 @@ MonoBehaviour:
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
   cornerRadius: 15
-  borderWidth: 2.5
-  borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
-  fillColor: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
-  useGradient: 1
-  gradientTop: {r: 1.000000, g: 0.811765, b: 0.160784, a: 1.000000}
-  gradientBottom: {r: 0.901961, g: 0.631373, b: 0.039216, a: 1.000000}
+  borderWidth: 1.5
+  borderColor: {r: 0.952941, g: 0.819608, b: 0.415686, a: 1.000000}
+  fillColor: {r: 0.976471, g: 0.772549, b: 0.168627, a: 1.000000}
+  useGradient: 0
+  fillGradientMode: 0
+  gradientTop: {r: 0.909804, g: 0.666667, b: 0.062745, a: 1.000000}
+  gradientBottom: {r: 1.000000, g: 0.850980, b: 0.262745, a: 1.000000}
   edgeFeather: 1.5
   cornerSegments: 8
   forceAdvancedRenderer: 0
@@ -90,7 +91,7 @@ MonoBehaviour:
   fillGradientAngle: 90
   borderOpacity: 100
   borderSoftness: 0
-  borderGradient: 1
+  borderGradient: 0
   borderGradientStart: {r: 0.772549, g: 0.517647, b: 0.019608, a: 1.000000}
   borderGradientEnd: {r: 1.000000, g: 0.945098, b: 0.541176, a: 1.000000}
   borderGradientAngle: 90
@@ -100,12 +101,34 @@ MonoBehaviour:
   shadows:
   - enabled: 1
     kind: 0
-    color: {r: 0, g: 0, b: 0, a: 1}
-    opacity: 35
-    distance: 5
-    angle: 270
-    blur: 10
+    color: {r: 0.027451, g: 0.066667, b: 0.098039, a: 1.000000}
+    opacity: 25
+    distance: 0
+    angle: 0
+    blur: 7
     spread: 0
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  - enabled: 1
+    kind: 1
+    color: {r: 0.717647, g: 0.482353, b: 0.050980, a: 1.000000}
+    opacity: 34
+    distance: 0
+    angle: 0
+    blur: 5
+    spread: 3
+    visibility: 100
+    revealAngle: 0
+    revealFeather: 0
+  - enabled: 1
+    kind: 1
+    color: {r: 1.000000, g: 0.945098, b: 0.635294, a: 1.000000}
+    opacity: 36
+    distance: 0
+    angle: 0
+    blur: 1.5
+    spread: 2
     visibility: 100
     revealAngle: 0
     revealFeather: 0

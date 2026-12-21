@@ -31,7 +31,7 @@ public class PieceDragHandler :
 
     [SerializeField]
     [Range(0.1f, 1f)]
-    private float dragAlpha = 0.68f;
+    private float dragAlpha = 1f;
 
     [SerializeField]
     [Min(0.01f)]
@@ -445,7 +445,7 @@ private float gridDropLift = 8f;
         if (pieceView != null && pieceView.IsRotating)
     return;
 
-        if (isSettling)
+        if (isDragging || isSettling)
         {
             return;
         }
@@ -600,6 +600,15 @@ private float gridDropLift = 8f;
 
         isDragging =
             true;
+
+        // Cancel any pickup fade before dragging. The target cell preview
+        // provides feedback; the actual piece is always fully opaque.
+        if (alphaFadeRoutine != null)
+        {
+            StopCoroutine(alphaFadeRoutine);
+            alphaFadeRoutine = null;
+        }
+        canvasGroup.alpha = 1f;
 
 
         hasValidPlacement =

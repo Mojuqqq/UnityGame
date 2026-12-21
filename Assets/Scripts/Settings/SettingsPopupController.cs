@@ -13,6 +13,11 @@ public class SettingsPopupController : MonoBehaviour
     [SerializeField] private Toggle hapticsToggle; // Legacy scene compatibility.
     [SerializeField] private Slider hapticsSlider;
 
+    [Header("Setting Names (Never Overwritten)")]
+    [SerializeField] private TMP_Text soundNameText;
+    [SerializeField] private TMP_Text musicNameText;
+    [SerializeField] private TMP_Text hapticsNameText;
+
     [Header("Volume Labels (Optional)")]
     [SerializeField] private TMP_Text soundValueText;
     [SerializeField] private TMP_Text musicValueText;
@@ -93,9 +98,18 @@ public class SettingsPopupController : MonoBehaviour
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
         if (hapticsSlider != null) hapticsSlider.SetValueWithoutNotify(GameSettings.HapticsIntensity);
         if (hapticsToggle != null) hapticsToggle.SetIsOnWithoutNotify(GameSettings.HapticsEnabled);
-        if (soundValueText != null) soundValueText.text = Percent(GameSettings.SoundVolume);
-        if (musicValueText != null) musicValueText.text = Percent(GameSettings.MusicVolume);
-        if (hapticsValueText != null) hapticsValueText.text = Percent(GameSettings.HapticsIntensity);
+        WritePercent(soundValueText, GameSettings.SoundVolume);
+        WritePercent(musicValueText, GameSettings.MusicVolume);
+        WritePercent(hapticsValueText, GameSettings.HapticsIntensity);
+    }
+
+    private void WritePercent(TMP_Text label, float value)
+    {
+        // Refuse title references, including the legacy Menu hierarchy.
+        if (label == null || label == soundNameText || label == musicNameText ||
+            label == hapticsNameText || label.gameObject.name == "Label")
+            return;
+        label.text = Percent(value);
     }
 
     private static string Percent(float value) => $"{Mathf.RoundToInt(value * 100)}%";

@@ -10,7 +10,21 @@ public static class GameSettings
     private const string MusicVolumeKey = "Puzzle_Settings_MusicVolume";
     private const string HapticsIntensityKey = "Puzzle_Settings_HapticsIntensity";
 
+    private const string LightThemeKey = "Puzzle_Settings_LightTheme";
+
     public static event Action SettingsChanged;
+    public static event Action ThemeChanged;
+
+    // This preference is independent of sound, music and haptics.
+    public static bool LightTheme => PlayerPrefs.GetInt(LightThemeKey, 0) == 1;
+
+    public static void SetLightTheme(bool light)
+    {
+        if (LightTheme == light) return;
+        PlayerPrefs.SetInt(LightThemeKey, light ? 1 : 0);
+        Save();
+        ThemeChanged?.Invoke();
+    }
 
     public static float SoundVolume => GetVolume(SoundVolumeKey, SoundKey);
     public static bool SoundEnabled => SoundVolume > 0f;
@@ -71,7 +85,9 @@ public static class GameSettings
         PlayerPrefs.DeleteKey(SoundVolumeKey);
         PlayerPrefs.DeleteKey(MusicVolumeKey);
         PlayerPrefs.DeleteKey(HapticsIntensityKey);
+        PlayerPrefs.DeleteKey(LightThemeKey);
         Save();
         SettingsChanged?.Invoke();
+        ThemeChanged?.Invoke();
     }
 }
