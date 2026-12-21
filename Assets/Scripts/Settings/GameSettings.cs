@@ -10,10 +10,23 @@ public static class GameSettings
     private const string MusicVolumeKey = "Puzzle_Settings_MusicVolume";
     private const string HapticsIntensityKey = "Puzzle_Settings_HapticsIntensity";
 
+    private const string LanguageKey = "Puzzle_Settings_Language";
     private const string LightThemeKey = "Puzzle_Settings_LightTheme";
 
     public static event Action SettingsChanged;
     public static event Action ThemeChanged;
+    public static event Action LanguageChanged;
+
+    // Stable language code for the future localization service.
+    public static string LanguageCode => PlayerPrefs.GetString(LanguageKey, "ru");
+
+    public static void SetLanguageCode(string languageCode)
+    {
+        if (string.IsNullOrWhiteSpace(languageCode) || LanguageCode == languageCode) return;
+        PlayerPrefs.SetString(LanguageKey, languageCode);
+        Save();
+        LanguageChanged?.Invoke();
+    }
 
     // This preference is independent of sound, music and haptics.
     public static bool LightTheme => PlayerPrefs.GetInt(LightThemeKey, 0) == 1;
@@ -86,8 +99,10 @@ public static class GameSettings
         PlayerPrefs.DeleteKey(MusicVolumeKey);
         PlayerPrefs.DeleteKey(HapticsIntensityKey);
         PlayerPrefs.DeleteKey(LightThemeKey);
+        PlayerPrefs.DeleteKey(LanguageKey);
         Save();
         SettingsChanged?.Invoke();
         ThemeChanged?.Invoke();
+        LanguageChanged?.Invoke();
     }
 }

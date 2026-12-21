@@ -28,6 +28,7 @@ public class SettingsPopupController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float previewInterval = 0.2f;
 
     private PopupAnimator popupAnimator;
+    private SettingsLanguageDropdown languageDropdown;
     private float lastPreviewTime = float.NegativeInfinity;
 
     private void Awake()
@@ -75,6 +76,7 @@ public class SettingsPopupController : MonoBehaviour
 
     public void Close()
     {
+        if (languageDropdown != null) languageDropdown.Close();
         GameSettings.Save();
         if (popupRoot == null) return;
         if (popupAnimator != null) popupAnimator.Close();
@@ -100,6 +102,7 @@ public class SettingsPopupController : MonoBehaviour
         SettingsPopupLayout.EnsureVolumeRow(musicSlider, ref musicNameText, ref musicValueText, "МУЗЫКА");
         SettingsPopupLayout.EnsureVolumeRow(hapticsSlider, ref hapticsNameText, ref hapticsValueText, "ВИБРАЦИЯ");
         SettingsPopupLayout.EnsureThemeSelector(popupRoot);
+        languageDropdown = SettingsLanguageDropdown.Ensure(popupRoot);
     }
 
     private void RefreshUI()
