@@ -40,7 +40,7 @@ internal static class SettingsPopupLayout
         title.enableAutoSizing = true;
         title.fontSizeMin = 20f;
         title.fontSizeMax = 37f;
-        title.enableWordWrapping = false;
+        title.textWrappingMode = TextWrappingModes.NoWrap;
 
         RectTransform valueRect = value.rectTransform;
         valueRect.sizeDelta = new Vector2(valueRect.sizeDelta.x, 34f);
@@ -49,7 +49,7 @@ internal static class SettingsPopupLayout
         value.fontSizeMin = 20f;
         value.fontSizeMax = 26f;
         value.fontStyle = FontStyles.Normal;
-        value.enableWordWrapping = false;
+        value.textWrappingMode = TextWrappingModes.NoWrap;
         value.color = new Color32(167, 190, 200, 255);
         value.text = "100%";
         value.gameObject.SetActive(true);
@@ -103,7 +103,7 @@ internal static class SettingsPopupLayout
         template.enableAutoSizing = true;
         template.fontSizeMin = 22f;
         template.fontSizeMax = 37f;
-        template.enableWordWrapping = false;
+        template.textWrappingMode = TextWrappingModes.NoWrap;
 
         EnsureHitArea(selector);
         if (dark == null) dark = NewThemeLabel(template, selector, "DarkLabel", "ТЁМНАЯ");
@@ -161,7 +161,7 @@ internal static class SettingsPopupLayout
         label.fontSizeMin = 18f;
         label.fontSizeMax = 29f;
         label.fontStyle = FontStyles.Bold;
-        label.enableWordWrapping = false;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
         label.gameObject.SetActive(true);
         return label;
     }
