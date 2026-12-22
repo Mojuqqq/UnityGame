@@ -619,7 +619,7 @@ private float gridDropLift = 8f;
 
 
         CaptureGrabbedCell(
-            eventData.position,
+            eventData.pressPosition,
             eventData.pressEventCamera
         );
 
@@ -1548,6 +1548,8 @@ private IEnumerator CompleteDropAfterRotation(
         float nearestDistance =
             float.MaxValue;
 
+        Vector2 nearestGrabPoint = new Vector2(0.5f, 0.5f);
+
 
         for (
             int i = 0;
@@ -1614,23 +1616,15 @@ private IEnumerator CompleteDropAfterRotation(
             }
 
 
-            Vector2 center =
-                new Vector2(
-                    left +
-                    cellSize *
-                    0.5f,
+            // A panel tap can start in the padding or an empty part of the
+            // bounding box. Grab the closest point on a real cell, rather than
+            // snapping the cell center to the finger when the drag begins.
+            Vector2 closestPoint = new Vector2(
+                Mathf.Clamp(localPoint.x, left, right),
+                Mathf.Clamp(localPoint.y, bottom, top)
+            );
 
-                    top -
-                    cellSize *
-                    0.5f
-                );
-
-
-            float distance =
-                Vector2.SqrMagnitude(
-                    localPoint -
-                    center
-                );
+            float distance = (localPoint - closestPoint).sqrMagnitude;
 
 
             if (
@@ -1644,6 +1638,11 @@ private IEnumerator CompleteDropAfterRotation(
 
                 nearestIndex =
                     i;
+
+                nearestGrabPoint = new Vector2(
+                    Mathf.InverseLerp(left, right, closestPoint.x),
+                    Mathf.InverseLerp(top, bottom, closestPoint.y)
+                );
             }
         }
 
@@ -1653,10 +1652,7 @@ private IEnumerator CompleteDropAfterRotation(
 
 
         grabPointInsideCell =
-            new Vector2(
-                0.5f,
-                0.5f
-            );
+            nearestGrabPoint;
     }
 
 

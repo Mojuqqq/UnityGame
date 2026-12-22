@@ -2545,7 +2545,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -640}
+  m_AnchoredPosition: {x: 0, y: -630}
   m_SizeDelta: {x: 660, y: 108}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1128912387
@@ -5780,7 +5780,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2135218267
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6030,7 +6030,7 @@ MonoBehaviour:
   pieceSpawner: {fileID: 1731843281}
   icon: {fileID: 2201200009}
   holdProgress: {fileID: 2201200011}
-  holdDuration: 1.25
+  holdDuration: 1
   singleReturnDuration: 0.2
   allReturnDuration: 0.32
 --- !u!1 &2201200006
@@ -6065,10 +6065,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2201200001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 5}
-  m_SizeDelta: {x: 121, y: 121}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2201200008
 CanvasRenderer:

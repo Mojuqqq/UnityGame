@@ -279,7 +279,16 @@ public class PieceSpawner : MonoBehaviour
 
         foreach (PieceView piece in spawnedPieces)
         {
-            if (piece != null && piece.transform.parent == piecesContainer)
+            if (piece == null)
+                continue;
+
+            // The invisible hit area fits inside this piece's reserved slot.
+            PieceRaycastFilter raycastFilter = piece.GetComponent<PieceRaycastFilter>();
+            if (raycastFilter != null)
+                raycastFilter.ConfigurePanelHitArea(piecesContainer,
+                    new Vector2(horizontalPieceSpacing, verticalPieceSpacing));
+
+            if (piece.transform.parent == piecesContainer)
                 piece.SetLayout(panelCellSize, panelSpacing);
         }
 
@@ -548,3 +557,4 @@ public class PieceSpawner : MonoBehaviour
         }
     }
 }
+
