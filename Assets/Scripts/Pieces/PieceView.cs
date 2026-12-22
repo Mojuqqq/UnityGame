@@ -56,6 +56,9 @@ public bool IsRotating => rotationRoutine != null;
     private bool initialized;
 
 
+    // Current rendered cell, including the active skin/theme.
+    public Image CurrentAppearanceCell => spawnedCells.Count > 0 ? spawnedCells[0] : cellPrefab;
+
     public PieceDefinition Definition =>
         definition;
 

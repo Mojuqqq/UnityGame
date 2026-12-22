@@ -69,6 +69,9 @@ public class WinConditionManager : MonoBehaviour
     private Image victoryFlash;
 
     [SerializeField]
+    private VictoryPresentation victoryPresentation;
+
+    [SerializeField]
     [Min(0f)]
     private float victoryDelay = 0.20f;
 
@@ -132,7 +135,11 @@ public class WinConditionManager : MonoBehaviour
 
     private void Awake()
     {
-        if (levelCompleteOverlay != null)
+        if (victoryPresentation != null && victoryPresentation.IsConfigured)
+        {
+            victoryPresentation.HideImmediate();
+        }
+        else if (levelCompleteOverlay != null)
         {
             popupAnimator =
                 levelCompleteOverlay
@@ -244,19 +251,23 @@ public class WinConditionManager : MonoBehaviour
 
         HapticManager.Vibrate();
 
-        yield return PlayVictoryFlash();
-
         PrepareCompleteUI();
 
-        if (levelCompleteOverlay != null)
+        if (victoryPresentation != null && victoryPresentation.IsConfigured)
         {
-            levelCompleteOverlay.transform
-                .SetAsLastSibling();
-
-            if (popupAnimator != null)
-                popupAnimator.Open();
-            else
-                levelCompleteOverlay.SetActive(true);
+            yield return victoryPresentation.Play(
+                gridManager, levelManager, pieceSpawner, gameplayInputGroups);
+        }
+        else
+        {
+            // Compatibility with older scenes.
+            yield return PlayVictoryFlash();
+            if (levelCompleteOverlay != null)
+            {
+                levelCompleteOverlay.transform.SetAsLastSibling();
+                if (popupAnimator != null) popupAnimator.Open();
+                else levelCompleteOverlay.SetActive(true);
+            }
         }
 
         yield return AnimateReward(
@@ -337,7 +348,9 @@ public class WinConditionManager : MonoBehaviour
 
         if (continueButtonText != null)
         {
-            continueButtonText.text = "В МЕНЮ";
+            continueButtonText.text = levelManager.HasNextLevel()
+                ? "ПРОДОЛЖИТЬ"
+                : "В МЕНЮ";
         }
 
         SetRewardText(0, currentDisplayedReward == 0);
@@ -604,7 +617,11 @@ public class WinConditionManager : MonoBehaviour
 
     private IEnumerator ExitSequence()
     {
-        if (popupAnimator != null)
+        if (victoryPresentation != null && victoryPresentation.IsConfigured)
+        {
+            yield return victoryPresentation.FadeOut();
+        }
+        else if (popupAnimator != null)
         {
             popupAnimator.Close();
 
@@ -645,6 +662,9 @@ public class WinConditionManager : MonoBehaviour
 
         menuLoaded = true;
 
-        levelManager.ContinueAfterCompletion();
+        if (levelManager.HasNextLevel())
+            levelManager.LoadNextLevel();
+        else
+            levelManager.ContinueAfterCompletion();
     }
 }

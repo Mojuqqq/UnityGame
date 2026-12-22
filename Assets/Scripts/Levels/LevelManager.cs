@@ -106,6 +106,8 @@ private AdaptiveGameplayLayout
     // PUBLIC
     // =====================================================
 
+    public LevelDatabase LevelDatabase => levelDatabase;
+
     public LevelData CurrentLevel =>
         currentLevel;
 

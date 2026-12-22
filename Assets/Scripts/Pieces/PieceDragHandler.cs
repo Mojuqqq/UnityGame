@@ -109,6 +109,26 @@ private float gridDropLift = 8f;
 
     private bool isPlaced;
 
+    public bool IsPlaced => isPlaced;
+
+    // Called only after the final drop has committed. Prevent late input
+    // or an unfinished pickup fade from changing the victory composition.
+    public void FreezeForVictory()
+    {
+        StopAllCoroutines();
+        alphaFadeRoutine = null;
+        isDragging = false;
+        isSettling = false;
+        hasValidPlacement = false;
+        if (canvasGroup != null)
+        {
+            if (isPlaced) canvasGroup.alpha = 1f;
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+        }
+        enabled = false;
+    }
+
     private Vector2Int placedOrigin;
 
     private readonly List<Vector2Int>

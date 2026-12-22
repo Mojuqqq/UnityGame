@@ -43,6 +43,7 @@ public class PieceSpawner : MonoBehaviour
     private bool panelWasRotating;
 
     public bool GameplayLocked { get; private set; }
+    public IReadOnlyList<PieceView> SpawnedPieces => spawnedPieces;
     public bool IsPanelReflowing => panelWasRotating || HasPanelRotation() || slotsMoving || returningPiece != null;
 
     private class PieceRow
