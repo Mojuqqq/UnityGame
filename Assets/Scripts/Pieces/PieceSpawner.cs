@@ -36,7 +36,11 @@ public class PieceSpawner : MonoBehaviour
     private readonly Dictionary<PieceView, PanelSlot> panelSlots = new Dictionary<PieceView, PanelSlot>();
     private readonly Dictionary<PieceView, Vector2> slotCenters = new Dictionary<PieceView, Vector2>();
 
-    private PieceView returningPiece;
+    // A batch return reserves every destination before the first flight.
+    private readonly HashSet<PieceView> returningPieces = new HashSet<PieceView>();
+    private long placementCounter;
+
+    internal long NextPlacementOrder() => ++placementCounter;
     private float panelCellSize;
     private float panelSpacing;
     private bool slotsMoving;
@@ -44,7 +48,7 @@ public class PieceSpawner : MonoBehaviour
 
     public bool GameplayLocked { get; private set; }
     public IReadOnlyList<PieceView> SpawnedPieces => spawnedPieces;
-    public bool IsPanelReflowing => panelWasRotating || HasPanelRotation() || slotsMoving || returningPiece != null;
+    public bool IsPanelReflowing => panelWasRotating || HasPanelRotation() || slotsMoving || returningPieces.Count > 0;
 
     private class PieceRow
     {
@@ -117,6 +121,66 @@ public class PieceSpawner : MonoBehaviour
         return true;
     }
 
+    // Undo is only available for settled, genuinely placed pieces.
+    public bool CanResetPlacedPieces()
+    {
+        if (gridManager == null || piecesContainer == null || !CanStartPanelRotation())
+            return false;
+
+        foreach (PieceView piece in spawnedPieces)
+        {
+            if (piece == null || !panelSlots.ContainsKey(piece))
+                continue;
+            PieceDragHandler handler = piece.GetComponent<PieceDragHandler>();
+            if (handler != null && handler.CanPrepareButtonReturn)
+                return true;
+        }
+        return false;
+    }
+
+    public bool TryResetPlacedPieces(bool all, float flightDuration)
+    {
+        if (!CanResetPlacedPieces())
+            return false;
+
+        var selected = new List<PieceDragHandler>();
+        PieceDragHandler latest = null;
+        foreach (PieceView piece in spawnedPieces)
+        {
+            if (piece == null || !panelSlots.ContainsKey(piece))
+                continue;
+            PieceDragHandler handler = piece.GetComponent<PieceDragHandler>();
+            if (handler == null || !handler.CanPrepareButtonReturn)
+                continue;
+
+            if (all)
+                selected.Add(handler);
+            else if (latest == null || handler.PlacementOrder > latest.PlacementOrder)
+                latest = handler;
+        }
+
+        if (!all && latest != null)
+            selected.Add(latest);
+        if (selected.Count == 0)
+            return false;
+
+        // Every piece vacates the board together; hint counters receive a single
+        // GridChanged notification. Panel slots expand as a group.
+        var releasedCells = new List<Vector2Int>();
+        foreach (PieceDragHandler handler in selected)
+        {
+            returningPieces.Add(handler.GetComponent<PieceView>());
+            handler.PrepareButtonReturn(releasedCells);
+        }
+        gridManager.ClearCells(releasedCells);
+
+        foreach (PieceDragHandler handler in selected)
+            handler.BeginButtonReturn(flightDuration);
+
+        HapticManager.Vibrate();
+        return true;
+    }
+
     private void LateUpdate()
     {
         if (cachedRows.Count == 0)
@@ -142,7 +206,7 @@ public class PieceSpawner : MonoBehaviour
         LayoutRows(cachedRows);
         panelWasRotating = rotating;
 
-        if (wasReflowing && !rotating && !slotsMoving && returningPiece == null)
+        if (wasReflowing && !rotating && !slotsMoving && returningPieces.Count == 0)
             RefreshPanelHomes();
     }
 
@@ -251,7 +315,7 @@ public class PieceSpawner : MonoBehaviour
         Vector2 size;
         if (piece.transform.parent == piecesContainer)
             size = piece.GetPanelVisualSize();
-        else if (piece == returningPiece)
+        else if (returningPieces.Contains(piece))
             size = CalculatePieceSize(piece, panelCellSize, panelSpacing);
         else
             return Vector2.zero;
@@ -414,16 +478,16 @@ public class PieceSpawner : MonoBehaviour
         if (piece == null || !panelSlots.TryGetValue(piece, out PanelSlot slot))
             yield break;
 
-        returningPiece = piece;
+        returningPieces.Add(piece);
         yield return null;
 
-        while (piece != null && returningPiece == piece &&
+        while (piece != null && returningPieces.Contains(piece) &&
                ((slot.Current - GetTargetSlotSize(piece)).sqrMagnitude > 0.0001f || slotsMoving))
         {
             yield return null;
         }
 
-        if (piece != null && returningPiece == piece)
+        if (piece != null && returningPieces.Contains(piece))
             LayoutRows(cachedRows);
     }
 
@@ -435,7 +499,7 @@ public class PieceSpawner : MonoBehaviour
         cellSize = panelCellSize;
         spacing = panelSpacing;
 
-        if (piece == null || piecesContainer == null || returningPiece != piece ||
+        if (piece == null || piecesContainer == null || !returningPieces.Contains(piece) ||
             !slotCenters.TryGetValue(piece, out anchoredPosition))
             return false;
 
@@ -448,8 +512,7 @@ public class PieceSpawner : MonoBehaviour
 
     public void EndPanelReturn(PieceView piece)
     {
-        if (returningPiece == piece)
-            returningPiece = null;
+        returningPieces.Remove(piece);
         RefreshPanelHomes();
     }
 
@@ -459,7 +522,8 @@ public class PieceSpawner : MonoBehaviour
         cachedRows.Clear();
         panelSlots.Clear();
         slotCenters.Clear();
-        returningPiece = null;
+        returningPieces.Clear();
+        placementCounter = 0;
         slotsMoving = false;
         panelWasRotating = false;
         GameplayLocked = false;

@@ -110,6 +110,12 @@ private float gridDropLift = 8f;
     private bool isPlaced;
 
     public bool IsPlaced => isPlaced;
+    public long PlacementOrder { get; private set; }
+
+    internal bool CanPrepareButtonReturn =>
+        isActiveAndEnabled && isPlaced && !isDragging && !isSettling &&
+        placedCoordinates.Count > 0 && homeCaptured && homeParent != null &&
+        pieceSpawner != null && pieceView != null && canvasGroup != null;
 
     // Called only after the final drop has committed. Prevent late input
     // or an unfinished pickup fade from changing the victory composition.
@@ -959,6 +965,8 @@ private IEnumerator CompleteDropAfterRotation(
 
         isPlaced =
             true;
+        if (pieceSpawner != null)
+            PlacementOrder = pieceSpawner.NextPlacementOrder();
 
         if (AudioManager.Instance != null)
 {
@@ -1067,7 +1075,34 @@ private IEnumerator CompleteDropAfterRotation(
     // RETURN TO PIECE PANEL
     // =====================================================
 
-    private IEnumerator AnimateBackHome()
+    // Called by PieceSpawner only after checking CanPrepareButtonReturn.
+    internal void PrepareButtonReturn(List<Vector2Int> releasedCells)
+    {
+        if (alphaFadeRoutine != null)
+        {
+            StopCoroutine(alphaFadeRoutine);
+            alphaFadeRoutine = null;
+        }
+        releasedCells.AddRange(placedCoordinates);
+        placedCoordinates.Clear();
+        isPlaced = false;
+        PlacementOrder = 0;
+        isSettling = true;
+        hasValidPlacement = false;
+        wasPlacedAtDragStart = false;
+        canvasGroup.alpha = 1f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+        transform.SetAsLastSibling();
+    }
+
+    internal void BeginButtonReturn(float flightDuration)
+    {
+        StartCoroutine(AnimateBackHome(flightDuration, false));
+    }
+
+    private IEnumerator AnimateBackHome(float durationOverride = -1f,
+        bool reportDragCancelled = true)
 {
     gridManager.ClearPlacementPreview();
 
@@ -1101,7 +1136,8 @@ private IEnumerator CompleteDropAfterRotation(
         homeTopLeftWorld,
         homeCellSize,
         homeSpacing,
-        homeAlpha
+        homeAlpha,
+        durationOverride: durationOverride
     );
 
     RestoreHomeTransform();
@@ -1109,6 +1145,7 @@ private IEnumerator CompleteDropAfterRotation(
     placedCoordinates.Clear();
 
     isPlaced = false;
+    PlacementOrder = 0;
 
     FinishSettling();
 
@@ -1119,7 +1156,8 @@ private IEnumerator CompleteDropAfterRotation(
 
     RefreshPanelHome();
 
-    TutorialEvents.ReportPieceDragCancelled();
+    if (reportDragCancelled)
+        TutorialEvents.ReportPieceDragCancelled();
 }
 
     // =====================================================
@@ -1131,7 +1169,8 @@ private IEnumerator CompleteDropAfterRotation(
     float targetCellSize,
     float targetSpacing,
     float targetAlpha,
-    bool isGridDrop = false
+    bool isGridDrop = false,
+    float durationOverride = -1f
 )
 {
     Vector3 startPosition =
@@ -1143,9 +1182,9 @@ private IEnumerator CompleteDropAfterRotation(
 
     float startAlpha = canvasGroup.alpha;
 
-    float duration = isGridDrop
-        ? gridDropDuration
-        : snapDuration;
+    float duration = durationOverride > 0f
+        ? durationOverride
+        : (isGridDrop ? gridDropDuration : snapDuration);
 
     duration = Mathf.Max(0.01f, duration);
 
