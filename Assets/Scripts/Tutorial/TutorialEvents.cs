@@ -22,6 +22,8 @@ public static class TutorialEvents
     public static event Action
         PieceRotated;
 
+    public static event Action<bool, int> PiecesReset;
+
 
     // =====================================================
     // REPORT
@@ -48,5 +50,9 @@ public static class TutorialEvents
     public static void ReportPieceRotated()
     {
         PieceRotated?.Invoke();
+    }
+    public static void ReportPiecesReset(bool all, int count)
+    {
+        PiecesReset?.Invoke(all, count);
     }
 }

@@ -154,6 +154,28 @@ public class TutorialPointerAnimator :
     }
 
 
+    public void ShowHold(RectTransform target, float duration)
+    {
+        if (target == null) { HidePointer(); return; }
+        RestartAnimation(AnimateHold(target, Mathf.Max(.1f, duration)));
+    }
+
+    private IEnumerator AnimateHold(RectTransform target, float duration)
+    {
+        while (target != null)
+        {
+            pointerRect.anchoredPosition = GetTargetCenter(target);
+            pointerRect.localScale = Vector3.one;
+            yield return WaitUnscaled(.25f);
+            yield return AnimateScale(1f, pressedScale, pressDuration);
+            // Sustain the pressed pose for the real reset button's hold time.
+            yield return WaitUnscaled(duration);
+            yield return AnimateTapRing();
+            yield return AnimateScale(pressedScale, 1f, releaseDuration);
+            yield return WaitUnscaled(tapPause);
+        }
+    }
+
     public void ShowDrag(
         RectTransform from,
         RectTransform to

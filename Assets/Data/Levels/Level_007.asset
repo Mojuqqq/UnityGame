@@ -22,7 +22,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2085f7f4b4d5ac54abff9b5498957e41, type: 2}
   rowTargets: 02000000040000000300000003000000i
   columnTargets: 02000000040000000300000003000000i
-  blockedCells: []
+  blockedCells:
+  - {x: 0, y: 0}
+  - {x: 0, y: 3}
   solution:
   - pieceIndex: 0
     origin: {x: 0, y: 0}

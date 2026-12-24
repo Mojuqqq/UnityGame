@@ -23,7 +23,8 @@ MonoBehaviour:
   rowTargets: 03000000020000000300000004000000i
   columnTargets: 02000000040000000200000004000000i
   blockedCells:
-  - {x: 0, y: 0}
+  - {x: 2, y: 1}
+  - {x: 2, y: 2}
   solution:
   - pieceIndex: 0
     origin: {x: 0, y: 2}

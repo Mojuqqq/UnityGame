@@ -178,6 +178,7 @@ public class PieceSpawner : MonoBehaviour
             handler.BeginButtonReturn(flightDuration);
 
         HapticManager.Vibrate();
+        TutorialEvents.ReportPiecesReset(all, selected.Count);
         return true;
     }
 

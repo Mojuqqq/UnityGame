@@ -20,8 +20,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5317e700113cbf34b993703a603cbf57, type: 2}
   - {fileID: 11400000, guid: ba4c3c151b49a3343997e4ba1d028767, type: 2}
   - {fileID: 11400000, guid: ba4c3c151b49a3343997e4ba1d028767, type: 2}
-  rowTargets: 03000000040000000200000003000000i
-  columnTargets: 04000000040000000300000001000000i
+  rowTargets: 03000000040000000400000001000000i
+  columnTargets: 03000000030000000400000002000000i
   blockedCells: []
   solution:
   - pieceIndex: 0
@@ -31,5 +31,5 @@ MonoBehaviour:
     origin: {x: 1, y: 0}
     rotationSteps: 2
   - pieceIndex: 2
-    origin: {x: 0, y: 2}
-    rotationSteps: 2
+    origin: {x: 1, y: 2}
+    rotationSteps: 0

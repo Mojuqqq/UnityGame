@@ -19,6 +19,8 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
     [SerializeField, Min(0.01f)] private float singleReturnDuration = 0.20f;
     [SerializeField, Min(0.01f)] private float allReturnDuration = 0.32f;
 
+    public float HoldDuration => holdDuration;
+
     private bool armed;
     private bool held;
     private int activePointer;

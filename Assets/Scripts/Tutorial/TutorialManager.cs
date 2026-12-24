@@ -3,1794 +3,521 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-
-public class TutorialManager :
-    MonoBehaviour
+/// <summary>Scene-authored tutorial UI and interactive, persistent lessons.</summary>
+public class TutorialManager : MonoBehaviour
 {
-    // =====================================================
-    // GAMEPLAY
-    // =====================================================
-
     [Header("Gameplay")]
-
-    [SerializeField]
-    private LevelManager levelManager;
-
-
-    [SerializeField]
-    private GridManager gridManager;
-
-
-    // =====================================================
-    // TARGETS
-    // =====================================================
-
+    [SerializeField] private LevelManager levelManager;
+    [SerializeField] private GridManager gridManager;
+    [SerializeField] private PieceSpawner pieceSpawner;
     [Header("Tutorial Targets")]
-
-    [SerializeField]
-    private RectTransform piecesContainer;
-
-
-    [SerializeField]
-    private RectTransform topHintsContainer;
-
-
-    [SerializeField]
-    private RectTransform rowHintsContainer;
-
-
-    [SerializeField]
-    private RectTransform gridContainer;
-
-
-    [SerializeField]
-    private RectTransform hintButtons;
-
-
-
-    // =====================================================
-// INTERACTION
-// =====================================================
-
-[Header("Gameplay Interaction")]
-
-[SerializeField]
-private CanvasGroup headerGroup;
-
-
-[SerializeField]
-private CanvasGroup boardGroup;
-
-
-[SerializeField]
-private CanvasGroup hintButtonsGroup;
-
-
-[SerializeField]
-private CanvasGroup piecePanelGroup;
-
-
-    // =====================================================
-    // UI
-    // =====================================================
-
+    [SerializeField] private RectTransform piecesContainer;
+    [SerializeField] private RectTransform topHintsContainer;
+    [SerializeField] private RectTransform rowHintsContainer;
+    [SerializeField] private RectTransform gridContainer;
+    [SerializeField] private RectTransform hintButtons;
+    [SerializeField] private ResetPiecesButton resetButton;
+    [Header("Gameplay Interaction")]
+    [SerializeField] private CanvasGroup headerGroup;
+    [SerializeField] private CanvasGroup boardGroup;
+    [SerializeField] private CanvasGroup hintButtonsGroup;
+    [SerializeField] private CanvasGroup piecePanelGroup;
+    [SerializeField] private CanvasGroup dragLayerGroup;
     [Header("Tutorial UI")]
-
-    [SerializeField]
-    private GameObject tutorialRoot;
-
-
-    [SerializeField]
-    private RectTransform tutorialRootRect;
-
-
-    [SerializeField]
-    private RectTransform focusFrame;
-
-    [SerializeField]
-private TutorialPointerAnimator
-    pointerAnimator;
-
-    [SerializeField]
-private RectTransform dimmerTop;
-
-
-[SerializeField]
-private RectTransform dimmerBottom;
-
-
-[SerializeField]
-private RectTransform dimmerLeft;
-
-
-[SerializeField]
-private RectTransform dimmerRight;
-
-
-    [SerializeField]
-    private RectTransform messagePanel;
-
-
-    [SerializeField]
-    private TMP_Text titleText;
-
-
-    [SerializeField]
-    private TMP_Text bodyText;
-
-
-    [SerializeField]
-    private Button continueButton;
-
-
-    [SerializeField]
-    private TMP_Text continueButtonText;
-
-
-    // =====================================================
-    // VISUAL SETTINGS
-    // =====================================================
-
+    [SerializeField] private GameObject tutorialRoot;
+    [SerializeField] private RectTransform tutorialRootRect;
+    [SerializeField] private RectTransform focusFrame;
+    [SerializeField] private TutorialPointerAnimator pointerAnimator;
+    [SerializeField] private RectTransform dimmerTop, dimmerBottom, dimmerLeft, dimmerRight;
+    [SerializeField] private RectTransform messagePanel;
+    [SerializeField] private TMP_Text titleText, bodyText, stepText;
+    [SerializeField] private Button continueButton;
+    [SerializeField] private TMP_Text continueButtonText;
     [Header("Focus Padding")]
-
-[SerializeField]
-private Vector2 dragFocusPadding =
-    new Vector2(
-        70f,
-        70f
-    );
-
-
-[SerializeField]
-private Vector2 hintsFocusPadding =
-    new Vector2(
-        30f,
-        24f
-    );
-
-
-[SerializeField]
-private Vector2 rotationFocusPadding =
-    new Vector2(
-        70f,
-        70f
-    );
-
-
-[SerializeField]
-private Vector2 blockedFocusPadding =
-    new Vector2(
-        18f,
-        18f
-    );
-
-
-[SerializeField]
-private Vector2 hintButtonsFocusPadding =
-    new Vector2(
-        40f,
-        30f
-    );
-
-
-[Header("Message Position")]
-
-[SerializeField]
-[Min(0f)]
-private float messageTargetGap =
-    40f;
-
-
-[SerializeField]
-[Min(0f)]
-private float messageEdgePadding =
-    45f;
-
-
-    // =====================================================
-    // STATE
-    // =====================================================
-
-    private TutorialStep
-        currentStep;
-
-
+    [SerializeField] private Vector2 dragFocusPadding = new Vector2(54, 54);
+    [SerializeField] private Vector2 hintsFocusPadding = new Vector2(24, 24);
+    [SerializeField] private Vector2 rotationFocusPadding = new Vector2(54, 54);
+    [SerializeField] private Vector2 blockedFocusPadding = new Vector2(18, 18);
+    [SerializeField] private Vector2 hintButtonsFocusPadding = new Vector2(24, 24);
+    [SerializeField] private Vector2 resetFocusPadding = new Vector2(22, 22);
+    [Header("Message Layout")]
+    [SerializeField, Min(0)] private float messageTargetGap = 28;
+    [SerializeField, Min(0)] private float messageEdgePadding = 36;
+    [SerializeField, Min(100)] private float messageMaxWidth = 880;
+    [SerializeField, Min(100)] private float messageActionHeight = 252;
+    [SerializeField, Min(100)] private float messageContinueHeight = 342;
+    private TutorialStep currentStep;
     private bool tutorialActive;
-
-
-    // Для Level 2:
-    // 0 = columns
-    // 1 = rows
     private int hintsSubStep;
-
-
-    // =====================================================
-    // UNITY
-    // =====================================================
+    private bool preparingReset;
+    private bool waitingForReturn;
+    private bool resetReady;
+    private bool dragging;
+    private RectTransform currentTarget;
+    private Vector2 lastRootSize;
+    private Coroutine resetRoutine;
 
     private void OnEnable()
-{
-    TutorialEvents.PieceDragStarted +=
-        HandlePieceDragStarted;
-
-
-    TutorialEvents.PieceDragCancelled +=
-        HandlePieceDragCancelled;
-
-
-    TutorialEvents.PiecePlaced +=
-        HandlePiecePlaced;
-
-
-    TutorialEvents.PieceRotated +=
-        HandlePieceRotated;
-}
-
+    {
+        TutorialEvents.PieceDragStarted += HandlePieceDragStarted;
+        TutorialEvents.PieceDragCancelled += HandlePieceDragCancelled;
+        TutorialEvents.PiecePlaced += HandlePiecePlaced;
+        TutorialEvents.PieceRotated += HandlePieceRotated;
+        TutorialEvents.PiecesReset += HandlePiecesReset;
+    }
 
     private void OnDisable()
-{
-    TutorialEvents.PieceDragStarted -=
-        HandlePieceDragStarted;
-
-
-    TutorialEvents.PieceDragCancelled -=
-        HandlePieceDragCancelled;
-
-
-    TutorialEvents.PiecePlaced -=
-        HandlePiecePlaced;
-
-
-    TutorialEvents.PieceRotated -=
-        HandlePieceRotated;
-}
-
+    {
+        TutorialEvents.PieceDragStarted -= HandlePieceDragStarted;
+        TutorialEvents.PieceDragCancelled -= HandlePieceDragCancelled;
+        TutorialEvents.PiecePlaced -= HandlePiecePlaced;
+        TutorialEvents.PieceRotated -= HandlePieceRotated;
+        TutorialEvents.PiecesReset -= HandlePiecesReset;
+        if (resetRoutine != null) StopCoroutine(resetRoutine);
+        resetRoutine = null;
+        HideTutorial();
+    }
 
     private IEnumerator Start()
     {
         HideTutorial();
-
-
-        // LevelManager создаёт Grid,
-        // Pieces и Hints в своём Start().
-        // Ждём один кадр,
-        // чтобы UI уже существовал.
         yield return null;
-
-
-        yield return
-            new WaitUntil(
-                () =>
-                    levelManager != null
-                    &&
-                    levelManager.CurrentLevel != null
-            );
-
-
+        yield return new WaitUntil(() => levelManager != null && levelManager.CurrentLevel != null);
         Canvas.ForceUpdateCanvases();
-
-
         TryStartTutorialForCurrentLevel();
     }
 
-
-    // =====================================================
-    // START BY LEVEL
-    // =====================================================
-
     private void TryStartTutorialForCurrentLevel()
     {
-        if (
-            TutorialProgress
-                .IsTutorialCompleted()
-        )
+        if (TutorialProgress.IsTutorialCompleted()) return;
+        switch (levelManager.CurrentLevel.LevelNumber)
         {
-            HideTutorial();
-
-            return;
-        }
-
-
-        if (
-            levelManager == null ||
-            levelManager.CurrentLevel == null
-        )
-        {
-            return;
-        }
-
-
-        int levelNumber =
-            levelManager
-                .CurrentLevel
-                .LevelNumber;
-
-
-        switch (levelNumber)
-        {
-            // ---------------------------------------------
-            // LEVEL 1
-            // DRAG
-            // ---------------------------------------------
-
             case 1:
-
-                if (
-                    !TutorialProgress
-                        .IsStepCompleted(
-                            TutorialStep
-                                .DragPiece
-                        )
-                )
-                {
-                    BeginDragTutorial();
-                }
-
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.DragPiece)) BeginDragTutorial();
                 break;
-
-
-            // ---------------------------------------------
-            // LEVEL 2
-            // HINTS
-            // ---------------------------------------------
-
             case 2:
-
-                if (
-                    !TutorialProgress
-                        .IsStepCompleted(
-                            TutorialStep
-                                .ReadHints
-                        )
-                )
-                {
-                    BeginHintsTutorial(
-                        0
-                    );
-                }
-
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.ReadHints)) BeginHintsTutorial(0);
                 break;
-
-
-            // ---------------------------------------------
-            // LEVEL 3
-            // ROTATION
-            // ---------------------------------------------
-
             case 3:
-
-                if (
-                    !TutorialProgress
-                        .IsStepCompleted(
-                            TutorialStep
-                                .RotatePiece
-                        )
-                )
-                {
-                    BeginRotationTutorial();
-                }
-
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.RotatePiece)) BeginRotationTutorial();
                 break;
-
-
-            // ---------------------------------------------
-            // LEVEL 6
-            // BLOCKED CELL
-            // ---------------------------------------------
-
+            case 5:
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.ResetOne)) BeginResetTutorial(false);
+                break;
             case 6:
-
-                if (
-                    !TutorialProgress
-                        .IsStepCompleted(
-                            TutorialStep
-                                .BlockedCell
-                        )
-                )
-                {
-                    BeginBlockedCellTutorial();
-                }
-
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.BlockedCell)) BeginBlockedCellTutorial();
                 break;
-
-
-            // ---------------------------------------------
-            // LEVEL 7
-            // GAMEPLAY HINT BUTTONS
-            // ---------------------------------------------
-
             case 7:
-
-                if (
-                    !TutorialProgress
-                        .IsStepCompleted(
-                            TutorialStep
-                                .HintButtons
-                        )
-                )
-                {
-                    BeginHintButtonsTutorial();
-                }
-
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.HintButtons)) BeginHintButtonsTutorial();
+                break;
+            case 8:
+                if (!TutorialProgress.IsStepCompleted(TutorialStep.ResetAll)) BeginResetTutorial(true);
                 break;
         }
     }
 
-
-    // =====================================================
-    // LEVEL 1
-    // =====================================================
-
-   private void BeginDragTutorial()
-{
-
-    SetTutorialInteraction(
-    false,  // Header
-    true,   // Board
-    false,  // Hint buttons
-    true    // Pieces
-);
-
-    currentStep =
-        TutorialStep.DragPiece;
-
-
-    RectTransform piece =
-        GetFirstPiece();
-
-
-    RectTransform destination =
-        GetFirstSolutionTargetCell();
-
-
-    ShowTutorial(
-        "ПЕРЕМЕЩЕНИЕ",
-        "Перетащи фигуру с нижней панели " +
-        "на игровое поле.",
-        piece,
-        false,
-        ""
-    );
-
-
-    if (pointerAnimator != null)
+    private void BeginDragTutorial()
     {
-        pointerAnimator.ShowDrag(
-            piece,
-            destination
-        );
-    }
-}
-
-
-    // =====================================================
-    // LEVEL 2
-    // =====================================================
-
-   private void BeginHintsTutorial(
-    int subStep
-)
-{   
-
-    SetTutorialInteraction(
-    false,
-    false,
-    false,
-    false
-);
-
-    if (pointerAnimator != null)
-    {
-        pointerAnimator.HidePointer();
+        currentStep = TutorialStep.DragPiece;
+        SetTutorialInteraction(false, true, false, true);
+        RectTransform piece = GetFirstPiece();
+        ShowTutorial("Перемещение", "Перетащи фигуру с нижней панели на игровое поле.", piece);
+        if (pointerAnimator != null) pointerAnimator.ShowDrag(piece, GetFirstSolutionTargetCell());
     }
 
-
-    currentStep =
-        TutorialStep.ReadHints;
-
-
-    hintsSubStep =
-        subStep;
-
-
-    if (hintsSubStep == 0)
+    private void BeginHintsTutorial(int subStep)
     {
-        ShowTutorial(
-            "ПОДСКАЗКИ",
-            "Подсказки над полем показывают, " +
-            "сколько клеток должно быть занято " +
-            "в каждой колонке.",
-            topHintsContainer,
-            true,
-            "ДАЛЕЕ"
-        );
-
-        return;
+        currentStep = TutorialStep.ReadHints;
+        hintsSubStep = subStep;
+        SetTutorialInteraction(false, false, false, false);
+        if (subStep == 0)
+            ShowTutorial("Подсказки сверху", "Они показывают, сколько клеток должно быть занято в каждом столбце.", topHintsContainer, "Далее");
+        else
+            ShowTutorial("Подсказки сбоку", "Они показывают, сколько клеток должно быть занято в каждой строке.", rowHintsContainer, "Понятно");
     }
 
-
-    ShowTutorial(
-        "ПОДСКАЗКИ",
-        "Подсказки сбоку показывают, " +
-        "сколько клеток должно быть занято " +
-        "в каждой строке.",
-        rowHintsContainer,
-        true,
-        "ПОНЯТНО"
-    );
-}
-
-    // =====================================================
-    // LEVEL 3
-    // =====================================================
-
-   private void BeginRotationTutorial()
-{
-
-    SetTutorialInteraction(
-    false,  // Header
-    false,  // Board
-    false,  // Hints
-    true    // PiecePanel
-);
-
-    currentStep =
-        TutorialStep.RotatePiece;
-
-
-    RectTransform piece =
-        GetFirstPiece();
-
-
-    ShowTutorial(
-        "ПОВОРОТ",
-        "Нажми на фигуру в нижней панели, " +
-        "чтобы повернуть её на 90°.",
-        piece,
-        false,
-        ""
-    );
-
-
-    if (pointerAnimator != null)
+    private void BeginRotationTutorial()
     {
-        pointerAnimator.ShowTap(
-            piece
-        );
+        currentStep = TutorialStep.RotatePiece;
+        SetTutorialInteraction(false, false, false, true);
+        RectTransform piece = GetFirstPiece();
+        ShowTutorial("Поворот фигуры", "Коснись фигуры на нижней панели — она повернётся на 90°.", piece);
+        if (pointerAnimator != null) pointerAnimator.ShowTap(piece);
     }
-}
-
-
-    // =====================================================
-    // LEVEL 6
-    // =====================================================
 
     private void BeginBlockedCellTutorial()
-{
-
-    SetTutorialInteraction(
-    false,
-    false,
-    false,
-    false
-);
-
-    if (pointerAnimator != null)
     {
-        pointerAnimator.HidePointer();
+        currentStep = TutorialStep.BlockedCell;
+        SetTutorialInteraction(false, false, false, false);
+        ShowTutorial("Закрытая клетка", "На клетку с крестиком нельзя ставить фигуры. Обойди её при поиске решения.", GetFirstBlockedCell(), "Понятно");
     }
-
-
-    currentStep =
-        TutorialStep.BlockedCell;
-
-
-    RectTransform blockedCell =
-        GetFirstBlockedCell();
-
-
-    ShowTutorial(
-        "ЗАБЛОКИРОВАННАЯ КЛЕТКА",
-        "На эту клетку нельзя ставить фигуры. " +
-        "Учитывай препятствия при поиске решения.",
-        blockedCell,
-        true,
-        "ПОНЯТНО"
-    );
-}
-
-
-    // =====================================================
-    // LEVEL 7
-    // =====================================================
 
     private void BeginHintButtonsTutorial()
-{
-
-    SetTutorialInteraction(
-    false,
-    false,
-    false,
-    false
-);
-
-    if (pointerAnimator != null)
     {
-        pointerAnimator.HidePointer();
+        currentStep = TutorialStep.HintButtons;
+        SetTutorialInteraction(false, false, false, false);
+        ShowTutorial("Нужна помощь?", "Первая подсказка покажет положение фигуры. Вторая отметит клетки, которые должны остаться пустыми.", hintButtons, "Понятно");
     }
 
+    private bool IsResetLesson => currentStep == TutorialStep.ResetOne || currentStep == TutorialStep.ResetAll;
+    private int ResetTargetCount => currentStep == TutorialStep.ResetAll ? 2 : 1;
 
-    currentStep =
-        TutorialStep.HintButtons;
+    private int CountPlaced()
+    {
+        int count = 0;
+        if (pieceSpawner == null) return count;
+        foreach (PieceView piece in pieceSpawner.SpawnedPieces)
+        {
+            if (piece == null) continue;
+            PieceDragHandler handler = piece.GetComponent<PieceDragHandler>();
+            if (handler != null && handler.IsPlaced) count++;
+        }
+        return count;
+    }
 
+    private void BeginResetTutorial(bool all)
+    {
+        // A lesson must never prevent progress if its scene references are missing
+        // or its level has been redesigned to contain too few pieces.
+        if (pieceSpawner == null || resetButton == null ||
+            pieceSpawner.SpawnedPieces.Count <= (all ? 2 : 1))
+        {
+            Debug.LogWarning("Tutorial: reset lesson requires a ResetPiecesButton and enough pieces.");
+            return;
+        }
+        currentStep = all ? TutorialStep.ResetAll : TutorialStep.ResetOne;
+        BeginResetPreparation();
+    }
 
-    ShowTutorial(
-        "ПОДСКАЗКИ",
-        "Если застряла, можно воспользоваться " +
-        "подсказкой. Первая показывает положение " +
-        "одной фигуры, вторая отмечает клетки, " +
-        "которые должны остаться пустыми.",
-        hintButtons,
-        true,
-        "ПОНЯТНО"
-    );
-}
+    private void BeginResetPreparation()
+    {
+        preparingReset = true;
+        waitingForReturn = false;
+        resetReady = false;
+        SetTutorialInteraction(false, true, false, true);
+        int count = CountPlaced();
+        bool all = currentStep == TutorialStep.ResetAll;
+        ShowTutorial(all ? "Полный сброс" : "Отмена хода",
+            all ? "Перенеси на поле любые две фигуры. (" + count + "/2)"
+                : "Перенеси на поле любую одну фигуру.",
+            piecesContainer);
+        if (count >= ResetTargetCount) BeginResetAction();
+    }
 
-    // =====================================================
-    // CONTINUE BUTTON
-    // =====================================================
+    private void BeginResetAction()
+    {
+        preparingReset = false;
+        waitingForReturn = false;
+        resetReady = false;
+        dragging = false;
+        // Lock everything except the real reset button. Dimmers also intercept
+        // input to pieces in DragLayer and to the two neighbouring paid hints.
+        SetTutorialInteraction(false, false, true, false);
+        bool all = currentStep == TutorialStep.ResetAll;
+        ShowTutorial(all ? "Верни все фигуры" : "Верни последнюю фигуру",
+            all ? "Удерживай кнопку сброса, пока заполнится полоска. Все фигуры вернутся вниз."
+                : "Коротко нажми кнопку сброса. Последняя фигура вернётся на нижнюю панель.",
+            (RectTransform)resetButton.transform);
+        resetReady = true;
+        if (pointerAnimator != null)
+        {
+            if (all) pointerAnimator.ShowHold(currentTarget, resetButton.HoldDuration);
+            else pointerAnimator.ShowTap(currentTarget);
+        }
+    }
 
     public void ContinueTutorial()
     {
-        if (!tutorialActive)
+        if (!tutorialActive) return;
+        if (currentStep == TutorialStep.ReadHints && hintsSubStep == 0)
         {
+            BeginHintsTutorial(1);
             return;
         }
+        if (currentStep == TutorialStep.ReadHints ||
+            currentStep == TutorialStep.BlockedCell ||
+            currentStep == TutorialStep.HintButtons)
+            CompleteCurrentStep();
+    }
 
-
-        switch (currentStep)
+    private void HandlePieceDragStarted()
+    {
+        if (!tutorialActive) return;
+        if (currentStep == TutorialStep.DragPiece || preparingReset)
         {
-            // ---------------------------------------------
-            // LEVEL 2
-            // ---------------------------------------------
-
-            case TutorialStep.ReadHints:
-
-                if (hintsSubStep == 0)
-                {
-                    BeginHintsTutorial(
-                        1
-                    );
-
-                    return;
-                }
-
-
-                CompleteCurrentStep();
-
-                return;
-
-
-            // ---------------------------------------------
-            // BLOCKED
-            // ---------------------------------------------
-
-            case TutorialStep.BlockedCell:
-
-                CompleteCurrentStep();
-
-                return;
-
-
-            // ---------------------------------------------
-            // HINT BUTTONS
-            // ---------------------------------------------
-
-            case TutorialStep.HintButtons:
-
-                CompleteCurrentStep();
-
-                return;
+            dragging = true;
+            if (pointerAnimator != null) pointerAnimator.HidePointer();
+            RefreshGeometry();
         }
     }
 
-
-    // =====================================================
-    // GAMEPLAY EVENTS
-    // =====================================================
-
-    private void HandlePieceDragStarted()
-{
-    if (
-        !tutorialActive ||
-        currentStep !=
-            TutorialStep.DragPiece
-    )
+    private void HandlePieceDragCancelled()
     {
-        return;
+        if (!tutorialActive) return;
+        dragging = false;
+        if (currentStep == TutorialStep.DragPiece)
+        {
+            currentTarget = GetFirstPiece();
+            RefreshGeometry();
+            if (pointerAnimator != null) pointerAnimator.ShowDrag(currentTarget, GetFirstSolutionTargetCell());
+        }
+        else if (preparingReset) BeginResetPreparation();
     }
-
-
-    if (pointerAnimator != null)
-    {
-        pointerAnimator.HidePointer();
-    }
-}
-
-
-private void HandlePieceDragCancelled()
-{
-    if (
-        !tutorialActive ||
-        currentStep !=
-            TutorialStep.DragPiece
-    )
-    {
-        return;
-    }
-
-
-    if (pointerAnimator == null)
-    {
-        return;
-    }
-
-
-    RectTransform piece =
-        GetFirstPiece();
-
-
-    RectTransform destination =
-        GetFirstSolutionTargetCell();
-
-
-    if (
-        piece == null ||
-        destination == null
-    )
-    {
-        return;
-    }
-
-
-    pointerAnimator.ShowDrag(
-        piece,
-        destination
-    );
-}
-
 
     private void HandlePiecePlaced()
     {
-        if (
-            !tutorialActive ||
-            currentStep !=
-                TutorialStep.DragPiece
-        )
-        {
-            return;
-        }
-
-
-        CompleteCurrentStep();
+        if (!tutorialActive) return;
+        dragging = false;
+        if (currentStep == TutorialStep.DragPiece) CompleteCurrentStep();
+        else if (preparingReset) BeginResetPreparation();
+        else if (currentStep == TutorialStep.RotatePiece)
+            CompleteCurrentStep(); // Do not cover victory if a player solves by dragging.
     }
-
 
     private void HandlePieceRotated()
     {
-        if (
-            !tutorialActive ||
-            currentStep !=
-                TutorialStep.RotatePiece
-        )
-        {
-            return;
-        }
-
-
-        CompleteCurrentStep();
+        if (tutorialActive && currentStep == TutorialStep.RotatePiece) CompleteCurrentStep();
     }
 
+    private void HandlePiecesReset(bool all, int count)
+    {
+        if (!tutorialActive || !IsResetLesson || preparingReset || !resetReady || waitingForReturn) return;
+        resetReady = false;
+        waitingForReturn = true;
+        SetTutorialInteraction(false, false, false, false);
+        if (pointerAnimator != null) pointerAnimator.HidePointer();
+        bool correct = currentStep == TutorialStep.ResetAll ? all && count >= 2 : !all && count == 1;
+        if (correct)
+            ShowTutorial("Готово!", currentStep == TutorialStep.ResetAll
+                ? "Все фигуры возвращаются на нижнюю панель."
+                : "Последняя фигура возвращается на нижнюю панель.", piecesContainer);
+        else
+            ShowTutorial("Попробуй ещё раз", currentStep == TutorialStep.ResetAll
+                ? "Для полного сброса удерживай кнопку до заполнения полоски."
+                : "Для отмены одного хода нужно короткое нажатие.", piecesContainer);
+        resetRoutine = StartCoroutine(FinishResetAfterAnimation(correct));
+    }
 
-    // =====================================================
-    // COMPLETE
-    // =====================================================
+    private IEnumerator FinishResetAfterAnimation(bool correct)
+    {
+        yield return null;
+        while (pieceSpawner != null && pieceSpawner.IsPanelReflowing) yield return null;
+        if (correct) yield return new WaitForSecondsRealtime(.35f);
+        resetRoutine = null;
+        waitingForReturn = false;
+        if (!tutorialActive) yield break;
+        if (correct) CompleteCurrentStep();
+        // Wrong gesture: let the player restore the required number of placed
+        // pieces and retry. A long hold cannot accidentally pass the tap lesson.
+        else BeginResetPreparation();
+    }
 
     private void CompleteCurrentStep()
     {
-        TutorialProgress
-            .MarkStepCompleted(
-                currentStep
-            );
-
-
+        TutorialProgress.MarkStepCompleted(currentStep);
         HideTutorial();
     }
 
-
-    // =====================================================
-    // SHOW
-    // =====================================================
-
-    private void ShowTutorial(
-        string title,
-        string body,
-        RectTransform target,
-        bool showContinue,
-        string buttonText
-    )
+    private int LessonNumber()
     {
-        tutorialActive =
-            true;
-
-
-        if (tutorialRoot != null)
+        switch (currentStep)
         {
-            tutorialRoot.SetActive(
-                true
-            );
+            case TutorialStep.DragPiece: return 1;
+            case TutorialStep.ReadHints: return 2;
+            case TutorialStep.RotatePiece: return 3;
+            case TutorialStep.ResetOne: return 4;
+            case TutorialStep.BlockedCell: return 5;
+            case TutorialStep.HintButtons: return 6;
+            case TutorialStep.ResetAll: return 7;
+            default: return 1;
+        }
+    }
+
+    private void ShowTutorial(string title, string body, RectTransform target, string buttonText = null)
+    {
+        tutorialActive = true;
+        currentTarget = target;
+        if (tutorialRoot != null) tutorialRoot.SetActive(true);
+        if (pointerAnimator != null) pointerAnimator.HidePointer();
+        if (titleText != null) titleText.text = title;
+        if (bodyText != null) bodyText.text = body;
+        if (stepText != null) stepText.text = "ОБУЧЕНИЕ   " + LessonNumber() + " / 7";
+        if (continueButton != null) continueButton.gameObject.SetActive(!string.IsNullOrEmpty(buttonText));
+        if (continueButtonText != null && buttonText != null) continueButtonText.text = buttonText;
+        Canvas.ForceUpdateCanvases();
+        RefreshGeometry();
+    }
+
+    private void HideTutorial()
+    {
+        tutorialActive = false;
+        preparingReset = false;
+        resetReady = false;
+        dragging = false;
+        if (pointerAnimator != null) pointerAnimator.HidePointer();
+        // WinConditionManager already locked everything before the final
+        // PiecePlaced event; do not re-enable gameplay during victory.
+        if (pieceSpawner == null || !pieceSpawner.GameplayLocked)
+            SetTutorialInteraction(true, true, true, true);
+        if (tutorialRoot != null) tutorialRoot.SetActive(false);
+    }
+
+    private void LateUpdate()
+    {
+        if (tutorialActive && tutorialRootRect != null && lastRootSize != tutorialRootRect.rect.size)
+            RefreshGeometry();
+    }
+
+    private Rect BoundsOf(RectTransform target)
+    {
+        if (target == null || tutorialRootRect == null) return new Rect();
+        Vector3[] corners = new Vector3[4];
+        target.GetWorldCorners(corners);
+        Vector2 min = tutorialRootRect.InverseTransformPoint(corners[0]);
+        Vector2 max = min;
+        for (int i = 1; i < 4; i++)
+        {
+            Vector2 local = tutorialRootRect.InverseTransformPoint(corners[i]);
+            min = Vector2.Min(min, local);
+            max = Vector2.Max(max, local);
+        }
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    private Vector2 FocusPadding()
+    {
+        switch (currentStep)
+        {
+            case TutorialStep.DragPiece: return dragFocusPadding;
+            case TutorialStep.ReadHints: return hintsFocusPadding;
+            case TutorialStep.RotatePiece: return rotationFocusPadding;
+            case TutorialStep.BlockedCell: return blockedFocusPadding;
+            case TutorialStep.HintButtons: return hintButtonsFocusPadding;
+            default: return resetFocusPadding;
+        }
+    }
+
+    private void RefreshGeometry()
+    {
+        if (tutorialRootRect == null || messagePanel == null) return;
+        Rect root = tutorialRootRect.rect;
+        lastRootSize = root.size;
+        Rect hole = BoundsOf(currentTarget);
+        Vector2 pad = FocusPadding() * .5f;
+        hole = Rect.MinMaxRect(
+            Mathf.Clamp(hole.xMin - pad.x, root.xMin, root.xMax),
+            Mathf.Clamp(hole.yMin - pad.y, root.yMin, root.yMax),
+            Mathf.Clamp(hole.xMax + pad.x, root.xMin, root.xMax),
+            Mathf.Clamp(hole.yMax + pad.y, root.yMin, root.yMax));
+
+        bool handsOn = preparingReset || waitingForReturn || currentStep == TutorialStep.DragPiece;
+        bool showFocus = currentTarget != null && !dragging && !waitingForReturn;
+        if (focusFrame != null)
+        {
+            focusFrame.gameObject.SetActive(showFocus);
+            if (showFocus) SetRect(focusFrame, hole);
         }
 
+        // Preparing/dragging must keep the board visible and touchable.
+        // Other lessons use four raycast blockers around the focus opening.
+        bool dim = !handsOn;
+        SetDimmer(dimmerTop, Rect.MinMaxRect(root.xMin, hole.yMax, root.xMax, root.yMax), dim);
+        SetDimmer(dimmerBottom, Rect.MinMaxRect(root.xMin, root.yMin, root.xMax, hole.yMin), dim);
+        SetDimmer(dimmerLeft, Rect.MinMaxRect(root.xMin, hole.yMin, hole.xMin, hole.yMax), dim);
+        SetDimmer(dimmerRight, Rect.MinMaxRect(hole.xMax, hole.yMin, root.xMax, hole.yMax), dim);
 
-        if (titleText != null)
-        {
-            titleText.text =
-                title;
-        }
-
-
+        float width = Mathf.Min(messageMaxWidth, root.width - messageEdgePadding * 2);
+        bool hasButton = continueButton != null && continueButton.gameObject.activeSelf;
+        float height = hasButton ? messageContinueHeight : messageActionHeight;
+        // While the player places a piece, keep the card in the header area,
+        // not in the path from the piece panel to the grid.
+        Rect avoid = handsOn ? BoundsOf(gridContainer) : hole;
+        if (handsOn && topHintsContainer != null)
+            avoid.yMax = Mathf.Max(avoid.yMax, BoundsOf(topHintsContainer).yMax);
+        float above = root.yMax - messageEdgePadding - avoid.yMax - messageTargetGap;
+        float below = avoid.yMin - root.yMin - messageEdgePadding - messageTargetGap;
+        bool placeAbove = handsOn || above >= below;
+        float room = placeAbove ? above : below;
+        // Compact on short displays; TMP auto sizing remains enabled in scene.
+        // Non-interactive text can overlap only if no sufficient region exists.
+        if (handsOn && room < height)
+            height = Mathf.Max(232, Mathf.Min(height, room));
+        height = Mathf.Min(height, root.height - messageEdgePadding * 2);
+        float y = placeAbove ? avoid.yMax + messageTargetGap + height * .5f
+                             : avoid.yMin - messageTargetGap - height * .5f;
+        y = Mathf.Clamp(y, root.yMin + messageEdgePadding + height * .5f,
+                           root.yMax - messageEdgePadding - height * .5f);
+        SetRect(messagePanel, new Rect(root.center.x - width * .5f, y - height * .5f, width, height));
+        // The body extends into the button's space for action-only steps.
         if (bodyText != null)
         {
-            bodyText.text =
-                body;
+            RectTransform body = bodyText.rectTransform;
+            body.offsetMin = new Vector2(body.offsetMin.x, hasButton ? 118 : 28);
         }
-
-
-        if (continueButton != null)
-        {
-            continueButton
-                .gameObject
-                .SetActive(
-                    showContinue
-                );
-        }
-
-
-        if (
-            continueButtonText != null &&
-            showContinue
-        )
-        {
-            continueButtonText.text =
-                buttonText;
-        }
-
-
-        Canvas.ForceUpdateCanvases();
-
-
-        FocusTarget(
-            target
-        );
     }
 
-
-    // =====================================================
-    // HIDE
-    // =====================================================
-
-   private void HideTutorial()
-{
-    tutorialActive =
-        false;
-
-
-    if (pointerAnimator != null)
+    private static void SetRect(RectTransform target, Rect rect)
     {
-        pointerAnimator.HidePointer();
+        if (target == null) return;
+        target.anchorMin = target.anchorMax = target.pivot = new Vector2(.5f, .5f);
+        target.anchoredPosition = rect.center;
+        target.sizeDelta = rect.size;
     }
 
-
-    RestoreGameplayInteraction();
-
-
-    if (tutorialRoot != null)
+    private static void SetDimmer(RectTransform target, Rect rect, bool visible)
     {
-        tutorialRoot.SetActive(
-            false
-        );
+        if (target == null) return;
+        target.gameObject.SetActive(visible && rect.width > 0 && rect.height > 0);
+        if (target.gameObject.activeSelf) SetRect(target, rect);
     }
-}
-
-    // =====================================================
-    // FOCUS
-    // =====================================================
-
-    private Vector2 GetCurrentFocusPadding()
-{
-    switch (currentStep)
-    {
-        case TutorialStep.DragPiece:
-
-            return
-                dragFocusPadding;
-
-
-        case TutorialStep.ReadHints:
-
-            return
-                hintsFocusPadding;
-
-
-        case TutorialStep.RotatePiece:
-
-            return
-                rotationFocusPadding;
-
-
-        case TutorialStep.BlockedCell:
-
-            return
-                blockedFocusPadding;
-
-
-        case TutorialStep.HintButtons:
-
-            return
-                hintButtonsFocusPadding;
-    }
-
-
-    return
-        new Vector2(
-            30f,
-            30f
-        );
-}
-
-    private void FocusTarget(
-        RectTransform target
-    )
-    {
-        if (
-            focusFrame == null ||
-            tutorialRootRect == null
-        )
-        {
-            return;
-        }
-
-
-        if (target == null)
-        {
-            focusFrame
-                .gameObject
-                .SetActive(
-                    false
-                );
-
-            return;
-        }
-
-
-        focusFrame
-            .gameObject
-            .SetActive(
-                true
-            );
-
-
-        Vector3[] corners =
-            new Vector3[4];
-
-
-        target.GetWorldCorners(
-            corners
-        );
-
-
-        Vector3 bottomLeft =
-            tutorialRootRect
-                .InverseTransformPoint(
-                    corners[0]
-                );
-
-
-        Vector3 topRight =
-            tutorialRootRect
-                .InverseTransformPoint(
-                    corners[2]
-                );
-
-
-        Vector2 size =
-            new Vector2(
-                topRight.x -
-                bottomLeft.x,
-
-                topRight.y -
-                bottomLeft.y
-            );
-
-
-        Vector2 center =
-            new Vector2(
-                (
-                    bottomLeft.x +
-                    topRight.x
-                )
-                *
-                0.5f,
-
-                (
-                    bottomLeft.y +
-                    topRight.y
-                )
-                *
-                0.5f
-            );
-
-
-        focusFrame.anchorMin =
-            new Vector2(
-                0.5f,
-                0.5f
-            );
-
-
-        focusFrame.anchorMax =
-            new Vector2(
-                0.5f,
-                0.5f
-            );
-
-
-        focusFrame.pivot =
-            new Vector2(
-                0.5f,
-                0.5f
-            );
-
-    Vector2 padding =
-    GetCurrentFocusPadding();
-
-
-Vector2 holeSize =
-    size +
-    padding;
-
-
-focusFrame.anchoredPosition =
-    center;
-
-
-focusFrame.sizeDelta =
-    holeSize;
-
-
-UpdateDimmerHole(
-    center,
-    holeSize
-);
-
-
-PositionMessagePanel(
-    center,
-    holeSize
-);
-
-    }
-
-
-
-    private void UpdateDimmerHole(
-    Vector2 holeCenter,
-    Vector2 holeSize
-)
-{
-    if (
-        tutorialRootRect == null ||
-        dimmerTop == null ||
-        dimmerBottom == null ||
-        dimmerLeft == null ||
-        dimmerRight == null
-    )
-    {
-        return;
-    }
-
-
-    float rootWidth =
-        tutorialRootRect.rect.width;
-
-
-    Rect rootRect =
-    tutorialRootRect.rect;
-
-
-float rootLeft =
-    rootRect.xMin;
-
-
-float rootRight =
-    rootRect.xMax;
-
-
-float rootBottom =
-    rootRect.yMin;
-
-
-float rootTop =
-    rootRect.yMax;
-
-
-    float holeLeft =
-        holeCenter.x -
-        holeSize.x * 0.5f;
-
-
-    float holeRight =
-        holeCenter.x +
-        holeSize.x * 0.5f;
-
-
-    float holeBottom =
-        holeCenter.y -
-        holeSize.y * 0.5f;
-
-
-    float holeTop =
-        holeCenter.y +
-        holeSize.y * 0.5f;
-
-
-    // Не даём отверстию выходить
-    // за пределы экрана.
-    holeLeft =
-        Mathf.Clamp(
-            holeLeft,
-            rootLeft,
-            rootRight
-        );
-
-
-    holeRight =
-        Mathf.Clamp(
-            holeRight,
-            rootLeft,
-            rootRight
-        );
-
-
-    holeBottom =
-        Mathf.Clamp(
-            holeBottom,
-            rootBottom,
-            rootTop
-        );
-
-
-    holeTop =
-        Mathf.Clamp(
-            holeTop,
-            rootBottom,
-            rootTop
-        );
-
-
-    // =================================================
-    // TOP
-    // =================================================
-
-    SetDimmerRect(
-        dimmerTop,
-
-        rootLeft,
-        holeTop,
-
-        rootRight,
-        rootTop
-    );
-
-
-    // =================================================
-    // BOTTOM
-    // =================================================
-
-    SetDimmerRect(
-        dimmerBottom,
-
-        rootLeft,
-        rootBottom,
-
-        rootRight,
-        holeBottom
-    );
-
-
-    // =================================================
-    // LEFT
-    // =================================================
-
-    SetDimmerRect(
-        dimmerLeft,
-
-        rootLeft,
-        holeBottom,
-
-        holeLeft,
-        holeTop
-    );
-
-
-    // =================================================
-    // RIGHT
-    // =================================================
-
-    SetDimmerRect(
-        dimmerRight,
-
-        holeRight,
-        holeBottom,
-
-        rootRight,
-        holeTop
-    );
-}
-
-
-private void SetDimmerRect(
-    RectTransform rect,
-    float left,
-    float bottom,
-    float right,
-    float top
-)
-{
-    if (rect == null)
-    {
-        return;
-    }
-
-
-    float width =
-        Mathf.Max(
-            0f,
-            right - left
-        );
-
-
-    float height =
-        Mathf.Max(
-            0f,
-            top - bottom
-        );
-
-
-    rect.anchorMin =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    rect.anchorMax =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    rect.pivot =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    rect.sizeDelta =
-        new Vector2(
-            width,
-            height
-        );
-
-
-    rect.anchoredPosition =
-        new Vector2(
-            (
-                left +
-                right
-            )
-            *
-            0.5f,
-
-            (
-                bottom +
-                top
-            )
-            *
-            0.5f
-        );
-}
-
-    // =====================================================
-    // MESSAGE POSITION
-    // =====================================================
-
-    private void PositionMessagePanel(
-    Vector2 targetCenter,
-    Vector2 targetSize
-)
-{
-    if (
-        messagePanel == null ||
-        tutorialRootRect == null
-    )
-    {
-        return;
-    }
-
-
-    Canvas.ForceUpdateCanvases();
-
-
-    Rect rootRect =
-        tutorialRootRect.rect;
-
-
-    float panelHeight =
-        Mathf.Max(
-            1f,
-            messagePanel.rect.height
-        );
-
-
-    float panelWidth =
-        Mathf.Max(
-            1f,
-            messagePanel.rect.width
-        );
-
-
-    float targetTop =
-        targetCenter.y +
-        targetSize.y * 0.5f;
-
-
-    float targetBottom =
-        targetCenter.y -
-        targetSize.y * 0.5f;
-
-
-    // =================================================
-    // AVAILABLE SPACE
-    // =================================================
-
-    float spaceAbove =
-        rootRect.yMax
-        -
-        messageEdgePadding
-        -
-        targetTop
-        -
-        messageTargetGap;
-
-
-    float spaceBelow =
-        targetBottom
-        -
-        messageTargetGap
-        -
-        (
-            rootRect.yMin +
-            messageEdgePadding
-        );
-
-
-    bool fitsAbove =
-        spaceAbove >=
-        panelHeight;
-
-
-    bool fitsBelow =
-        spaceBelow >=
-        panelHeight;
-
-
-    bool placeAbove;
-
-
-    // Если помещается только сверху.
-    if (
-        fitsAbove &&
-        !fitsBelow
-    )
-    {
-        placeAbove =
-            true;
-    }
-
-    // Если помещается только снизу.
-    else if (
-        fitsBelow &&
-        !fitsAbove
-    )
-    {
-        placeAbove =
-            false;
-    }
-
-    // Если помещается с обеих сторон
-    // или не помещается полностью нигде —
-    // выбираем сторону, где больше места.
-    else
-    {
-        placeAbove =
-            spaceAbove >=
-            spaceBelow;
-    }
-
-
-    // =================================================
-    // TARGET POSITION
-    // =================================================
-
-    float wantedY;
-
-
-    if (placeAbove)
-    {
-        wantedY =
-            targetTop
-            +
-            messageTargetGap
-            +
-            panelHeight * 0.5f;
-    }
-    else
-    {
-        wantedY =
-            targetBottom
-            -
-            messageTargetGap
-            -
-            panelHeight * 0.5f;
-    }
-
-
-    // =================================================
-    // KEEP INSIDE SCREEN
-    // =================================================
-
-    float minY =
-        rootRect.yMin
-        +
-        messageEdgePadding
-        +
-        panelHeight * 0.5f;
-
-
-    float maxY =
-        rootRect.yMax
-        -
-        messageEdgePadding
-        -
-        panelHeight * 0.5f;
-
-
-    wantedY =
-        Mathf.Clamp(
-            wantedY,
-            minY,
-            maxY
-        );
-
-
-    // По X сообщение пока всегда центрируем.
-    float minX =
-        rootRect.xMin
-        +
-        messageEdgePadding
-        +
-        panelWidth * 0.5f;
-
-
-    float maxX =
-        rootRect.xMax
-        -
-        messageEdgePadding
-        -
-        panelWidth * 0.5f;
-
-
-    float wantedX =
-        Mathf.Clamp(
-            0f,
-            minX,
-            maxX
-        );
-
-
-    // =================================================
-    // APPLY
-    // =================================================
-
-    messagePanel.anchorMin =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    messagePanel.anchorMax =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    messagePanel.pivot =
-        new Vector2(
-            0.5f,
-            0.5f
-        );
-
-
-    messagePanel.anchoredPosition =
-        new Vector2(
-            wantedX,
-            wantedY
-        );
-}
-
-
-    // =====================================================
-    // DYNAMIC TARGETS
-    // =====================================================
 
     private RectTransform GetFirstPiece()
     {
-        if (
-            piecesContainer == null ||
-            piecesContainer.childCount == 0
-        )
-        {
-            return
-                piecesContainer;
-        }
-
-
-        return
-            piecesContainer
-                .GetChild(0)
-                as RectTransform;
+        return piecesContainer != null && piecesContainer.childCount > 0
+            ? piecesContainer.GetChild(0) as RectTransform : piecesContainer;
     }
-
 
     private RectTransform GetFirstBlockedCell()
     {
-        if (
-            levelManager == null ||
-            levelManager.CurrentLevel == null ||
-            gridManager == null
-        )
-        {
-            return
-                gridContainer;
-        }
-
-
-        Vector2Int[] blocked =
-            levelManager
-                .CurrentLevel
-                .BlockedCells;
-
-
-        if (
-            blocked == null ||
-            blocked.Length == 0
-        )
-        {
-            return
-                gridContainer;
-        }
-
-
-        Vector2Int coordinate =
-            blocked[0];
-
-
-        GridCell cell =
-            gridManager.GetCell(
-                coordinate.x,
-                coordinate.y
-            );
-
-
-        if (cell == null)
-        {
-            return
-                gridContainer;
-        }
-
-
-        return
-            cell.GetComponent<
-                RectTransform
-            >();
+        if (levelManager == null || levelManager.CurrentLevel == null || gridManager == null) return gridContainer;
+        Vector2Int[] blocked = levelManager.CurrentLevel.BlockedCells;
+        if (blocked == null || blocked.Length == 0) return gridContainer;
+        GridCell cell = gridManager.GetCell(blocked[0].x, blocked[0].y);
+        return cell != null ? cell.GetComponent<RectTransform>() : gridContainer;
     }
 
-
-private RectTransform
-    GetFirstSolutionTargetCell()
-{
-    if (
-        levelManager == null ||
-        levelManager.CurrentLevel == null ||
-        gridManager == null
-    )
+    private RectTransform GetFirstSolutionTargetCell()
     {
-        return
-            gridContainer;
+        if (levelManager == null || levelManager.CurrentLevel == null || gridManager == null) return gridContainer;
+        LevelData level = levelManager.CurrentLevel;
+        LevelSolutionEntry entry = level.GetSolutionEntryByPieceIndex(0);
+        if (entry == null) return gridContainer;
+        Vector2Int[] cells = level.GetSolutionCells(entry);
+        if (cells == null || cells.Length == 0) return gridContainer;
+        GridCell cell = gridManager.GetCell(cells[0].x, cells[0].y);
+        return cell != null ? cell.GetComponent<RectTransform>() : gridContainer;
     }
 
-
-    LevelData level =
-        levelManager
-            .CurrentLevel;
-
-
-    if (
-        level.Pieces == null ||
-        level.Pieces.Length == 0
-    )
+    private void SetTutorialInteraction(bool allowHeader, bool allowBoard, bool allowHintButtons, bool allowPieces)
     {
-        return
-            gridContainer;
+        SetGroup(headerGroup, allowHeader);
+        SetGroup(boardGroup, allowBoard);
+        SetGroup(hintButtonsGroup, allowHintButtons);
+        SetGroup(piecePanelGroup, allowPieces);
+        SetGroup(dragLayerGroup, allowPieces || allowBoard);
     }
 
-
-    LevelSolutionEntry entry =
-        level
-            .GetSolutionEntryByPieceIndex(
-                0
-            );
-
-
-    if (entry == null)
+    private static void SetGroup(CanvasGroup group, bool allowed)
     {
-        return
-            gridContainer;
+        if (group == null) return;
+        group.interactable = allowed;
+        group.blocksRaycasts = allowed;
     }
 
-
-    Vector2Int[] solutionCells =
-        level.GetSolutionCells(
-            entry
-        );
-
-
-    if (
-        solutionCells == null ||
-        solutionCells.Length == 0
-    )
-    {
-        return
-            gridContainer;
-    }
-
-
-    // Берём первую клетку,
-    // которую должна занять первая фигура.
-    Vector2Int coordinate =
-        solutionCells[0];
-
-
-    GridCell cell =
-        gridManager.GetCell(
-            coordinate.x,
-            coordinate.y
-        );
-
-
-    if (cell == null)
-    {
-        return
-            gridContainer;
-    }
-
-
-    return
-        cell.GetComponent<
-            RectTransform
-        >();
-}
-
-
-
-// =====================================================
-// INTERACTION CONTROL
-// =====================================================
-
-private void SetTutorialInteraction(
-    bool allowHeader,
-    bool allowBoard,
-    bool allowHintButtons,
-    bool allowPieces
-)
-{
-    SetGroupInteraction(
-        headerGroup,
-        allowHeader
-    );
-
-
-    SetGroupInteraction(
-        boardGroup,
-        allowBoard
-    );
-
-
-    SetGroupInteraction(
-        hintButtonsGroup,
-        allowHintButtons
-    );
-
-
-    SetGroupInteraction(
-        piecePanelGroup,
-        allowPieces
-    );
-}
-
-
-private void SetGroupInteraction(
-    CanvasGroup group,
-    bool allowed
-)
-{
-    if (group == null)
-    {
-        return;
-    }
-
-
-    // Alpha не трогаем:
-    // заблокированный UI остаётся видимым.
-    group.interactable =
-        allowed;
-
-
-    group.blocksRaycasts =
-        allowed;
-}
-
-
-private void RestoreGameplayInteraction()
-{
-    SetTutorialInteraction(
-        true,   // Header
-        true,   // Board
-        true,   // Hint buttons
-        true    // Pieces
-    );
-}
-
-    // =====================================================
-    // TESTING
-    // =====================================================
-
-    [ContextMenu(
-        "Reset Tutorial For Testing"
-    )]
+    [ContextMenu("Reset Tutorial For Testing")]
     private void ResetTutorialForTesting()
     {
-        TutorialProgress
-            .ResetForTesting();
-
-
-        Debug.Log(
-            "Tutorial progress reset."
-        );
+        TutorialProgress.ResetForTesting();
+        Debug.Log("Tutorial progress reset. Reload the level to start its lesson.");
     }
 }

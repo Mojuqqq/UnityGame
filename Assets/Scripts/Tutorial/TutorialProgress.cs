@@ -6,12 +6,21 @@ public enum TutorialStep
     ReadHints,
     RotatePiece,
     BlockedCell,
-    HintButtons
+    HintButtons,
+    ResetOne,
+    ResetAll
 }
 
 public static class TutorialProgress
 {
-    public static bool IsTutorialCompleted() => PlayerSaveService.Data.tutorialCompleted;
+    public static bool IsTutorialCompleted()
+    {
+        // Previous versions had five lessons. Keep their IDs and recognize
+        // the two new lessons without deleting the player's saved progress.
+        foreach (TutorialStep step in Enum.GetValues(typeof(TutorialStep)))
+            if (!IsStepCompleted(step)) return false;
+        return true;
+    }
     public static bool IsStepCompleted(TutorialStep step) => PlayerSaveService.Data.tutorialSteps.Contains((int)step);
 
     public static void MarkStepCompleted(TutorialStep step)
@@ -23,7 +32,7 @@ public static class TutorialProgress
             bool all = true;
             foreach (TutorialStep value in Enum.GetValues(typeof(TutorialStep)))
                 if (!d.tutorialSteps.Contains((int)value)) { all = false; break; }
-            if (all) d.tutorialCompleted = true;
+            d.tutorialCompleted = all;
         });
     }
 

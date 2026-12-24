@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e77b698a2e72c4fa9fbb4371c26fb7, type: 3}
+  m_Name: TutorialFocus_Dark
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImageStyle
+  appearance:
+    cornerRadius: 26
+    individualCorners: 0
+    cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+    fillColor: {r: 1, g: 1, b: 1, a: 0}
+    useGradient: 0
+    gradientTop: {r: 1, g: 1, b: 1, a: 0}
+    gradientBottom: {r: 1, g: 1, b: 1, a: 0}
+    fillGradientAngle: 90
+    borderWidth: 4
+    borderColor: {r: 0.34509804, g: 0.86666667, b: 0.77254902, a: 1}
+    borderOpacity: 100
+    borderSoftness: 0
+    borderGradient: 0
+    borderGradientStart: {r: 0.34509804, g: 0.86666667, b: 0.77254902, a: 1}
+    borderGradientEnd: {r: 0.34509804, g: 0.86666667, b: 0.77254902, a: 1}
+    borderGradientAngle: 90
+    borderVisibility: 100
+    borderRevealAngle: 0
+    borderRevealFeather: 0
+    edgeFeather: 1.5
+    cornerSegments: 16
+    shadows: []
+  overrideTextColor: 0
+  textColor: {r: 1, g: 1, b: 1, a: 1}
