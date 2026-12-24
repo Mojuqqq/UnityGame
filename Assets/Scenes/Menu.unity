@@ -1042,7 +1042,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 959706226}
         m_TargetAssemblyTypeName: LevelSelectManager, Assembly-CSharp
         m_MethodName: ClosePopups
         m_Mode: 1
@@ -3559,7 +3559,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 959706226}
         m_TargetAssemblyTypeName: LevelSelectManager, Assembly-CSharp
         m_MethodName: ClosePopups
         m_Mode: 1
@@ -8591,7 +8591,7 @@ MonoBehaviour:
   levelLabel: {fileID: 884014065}
   progressText: {fileID: 0}
   playButton: {fileID: 256359683}
-  playButtonText: {fileID: 0}
+  playButtonText: {fileID: 459513073}
   taskDatabase: {fileID: 11400000, guid: e8258397266365b47ba04fef88e082dd, type: 2}
   taskItemPrefab: {fileID: 7221875874107577018, guid: 575f7af8cb37d4f45a77b54099719852, type: 3}
   achievementsPopup: {fileID: 1634709065}
@@ -10261,7 +10261,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 959706226}
         m_TargetAssemblyTypeName: LevelSelectManager, Assembly-CSharp
         m_MethodName: ClosePopups
         m_Mode: 1
@@ -14242,7 +14242,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 959706226}
         m_TargetAssemblyTypeName: LevelSelectManager, Assembly-CSharp
         m_MethodName: ClosePopups
         m_Mode: 1

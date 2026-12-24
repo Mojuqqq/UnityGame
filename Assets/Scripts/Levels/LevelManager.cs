@@ -311,6 +311,7 @@ hintManager.Initialize(
     currentLevel
 );
 
+        pieceSpawner.SetTutorialLevel(currentLevel.LevelNumber);
         pieceSpawner.BuildPieces(
             currentLevel.Pieces
         );

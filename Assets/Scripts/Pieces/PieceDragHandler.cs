@@ -515,6 +515,9 @@ private float gridDropLift = 8f;
     PointerEventData eventData
 )
 {
+    if (pieceSpawner == null || !pieceSpawner.RotationUnlocked)
+        return;
+
     if (
         draggedSincePointerDown ||
         isDragging ||
@@ -1769,6 +1772,8 @@ private IEnumerator CompleteDropAfterRotation(
 
     private void RotatePiece()
 {
+    if (pieceSpawner == null || !pieceSpawner.RotationUnlocked)
+        return;
 
     if (
     pieceSpawner != null &&

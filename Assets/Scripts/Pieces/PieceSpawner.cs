@@ -46,6 +46,16 @@ public class PieceSpawner : MonoBehaviour
     private bool slotsMoving;
     private bool panelWasRotating;
 
+    private int tutorialLevelNumber;
+    public bool RotationUnlocked => TutorialFeatureUnlocks.CanRotate(tutorialLevelNumber);
+    public bool SingleResetUnlocked => TutorialFeatureUnlocks.CanResetOne(tutorialLevelNumber);
+    public bool FullResetUnlocked => TutorialFeatureUnlocks.CanResetAll(tutorialLevelNumber);
+
+    public void SetTutorialLevel(int levelNumber)
+    {
+        tutorialLevelNumber = levelNumber;
+    }
+
     public bool GameplayLocked { get; private set; }
     public IReadOnlyList<PieceView> SpawnedPieces => spawnedPieces;
     public bool IsPanelReflowing => panelWasRotating || HasPanelRotation() || slotsMoving || returningPieces.Count > 0;
@@ -124,7 +134,8 @@ public class PieceSpawner : MonoBehaviour
     // Undo is only available for settled, genuinely placed pieces.
     public bool CanResetPlacedPieces()
     {
-        if (gridManager == null || piecesContainer == null || !CanStartPanelRotation())
+        if (!SingleResetUnlocked || gridManager == null || piecesContainer == null ||
+            !CanStartPanelRotation())
             return false;
 
         foreach (PieceView piece in spawnedPieces)
@@ -140,7 +151,7 @@ public class PieceSpawner : MonoBehaviour
 
     public bool TryResetPlacedPieces(bool all, float flightDuration)
     {
-        if (!CanResetPlacedPieces())
+        if (!CanResetPlacedPieces() || (all && !FullResetUnlocked))
             return false;
 
         var selected = new List<PieceDragHandler>();

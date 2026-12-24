@@ -98,19 +98,19 @@ public class TutorialManager : MonoBehaviour
             case 2:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.ReadHints)) BeginHintsTutorial(0);
                 break;
-            case 3:
+            case TutorialFeatureUnlocks.RotationLevel:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.RotatePiece)) BeginRotationTutorial();
                 break;
-            case 5:
+            case TutorialFeatureUnlocks.SingleResetLevel:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.ResetOne)) BeginResetTutorial(false);
                 break;
             case 6:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.BlockedCell)) BeginBlockedCellTutorial();
                 break;
-            case 7:
+            case TutorialFeatureUnlocks.HintButtonsLevel:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.HintButtons)) BeginHintButtonsTutorial();
                 break;
-            case 8:
+            case TutorialFeatureUnlocks.FullResetLevel:
                 if (!TutorialProgress.IsStepCompleted(TutorialStep.ResetAll)) BeginResetTutorial(true);
                 break;
         }

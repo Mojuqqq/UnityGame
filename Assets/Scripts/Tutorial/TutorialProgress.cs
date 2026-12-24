@@ -13,6 +13,8 @@ public enum TutorialStep
 
 public static class TutorialProgress
 {
+    public static event Action Changed;
+
     public static bool IsTutorialCompleted()
     {
         // Previous versions had five lessons. Keep their IDs and recognize
@@ -34,6 +36,7 @@ public static class TutorialProgress
                 if (!d.tutorialSteps.Contains((int)value)) { all = false; break; }
             d.tutorialCompleted = all;
         });
+        Changed?.Invoke();
     }
 
     public static void ResetForTesting()
@@ -43,5 +46,24 @@ public static class TutorialProgress
             d.tutorialCompleted = false;
             d.tutorialSteps.Clear();
         });
+        Changed?.Invoke();
     }
+}
+
+/// <summary>Gameplay mechanics become available at their respective tutorial lessons.
+/// Later levels stay playable for existing saves; replaying early levels preserves their rules.</summary>
+public static class TutorialFeatureUnlocks
+{
+    public const int RotationLevel = 3;
+    public const int SingleResetLevel = 5;
+    public const int HintButtonsLevel = 7;
+    public const int FullResetLevel = 8;
+
+    public static bool CanRotate(int levelNumber) => levelNumber >= RotationLevel;
+    public static bool CanResetOne(int levelNumber) => levelNumber >= SingleResetLevel;
+    public static bool CanResetAll(int levelNumber) => levelNumber >= FullResetLevel;
+    public static bool CanUseHints(int levelNumber) =>
+        levelNumber > HintButtonsLevel ||
+        (levelNumber == HintButtonsLevel &&
+         TutorialProgress.IsStepCompleted(TutorialStep.HintButtons));
 }

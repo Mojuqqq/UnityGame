@@ -15,11 +15,18 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
     [SerializeField] private RectTransform holdProgress;
 
     [Header("Timing (unscaled seconds)")]
-    [SerializeField, Range(1f, 1.5f)] private float holdDuration = 1.25f;
+    [SerializeField, Range(0.5f, 0.6f)] private float holdDuration = 0.55f;
     [SerializeField, Min(0.01f)] private float singleReturnDuration = 0.20f;
     [SerializeField, Min(0.01f)] private float allReturnDuration = 0.32f;
 
-    public float HoldDuration => holdDuration;
+    // Migrate serialized values from older scenes (1–1.5 seconds).
+    public float HoldDuration => holdDuration >= 0.5f && holdDuration <= 0.6f
+        ? holdDuration : 0.55f;
+
+    private void OnValidate()
+    {
+        holdDuration = HoldDuration;
+    }
 
     private bool armed;
     private bool held;
@@ -31,6 +38,7 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
 
     private void Awake()
     {
+        holdDuration = HoldDuration;
         if (button == null)
             button = GetComponent<Button>();
     }
@@ -57,8 +65,18 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
             return;
         }
 
-        float progress = Mathf.Clamp01((Time.unscaledTime - holdStarted) /
-            Mathf.Max(0.01f, holdDuration));
+        float elapsed = Time.unscaledTime - holdStarted;
+        if (!pieceSpawner.FullResetUnlocked)
+        {
+            // Before the hold lesson a long press is neither a full reset
+            // nor a short tap. Do not show a progress bar for a locked action.
+            HideProgress();
+            if (elapsed >= HoldDuration)
+                CancelPress();
+            return;
+        }
+
+        float progress = Mathf.Clamp01(elapsed / HoldDuration);
         ShowProgress(progress);
         if (progress >= 1f)
             TriggerReturn(true);
@@ -93,7 +111,10 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
         held = true;
         activePointer = eventData.pointerId;
         holdStarted = Time.unscaledTime;
-        ShowProgress(0f);
+        if (pieceSpawner.FullResetUnlocked)
+            ShowProgress(0f);
+        else
+            HideProgress();
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -103,9 +124,12 @@ public sealed class ResetPiecesButton : MonoBehaviour, IPointerDownHandler,
             return;
 
         // Also check here in case the release arrived before this frame's Update.
-        if (Time.unscaledTime - holdStarted >= holdDuration)
+        if (Time.unscaledTime - holdStarted >= HoldDuration)
         {
-            TriggerReturn(true);
+            if (pieceSpawner != null && pieceSpawner.FullResetUnlocked)
+                TriggerReturn(true);
+            else
+                CancelPress();
             return;
         }
 

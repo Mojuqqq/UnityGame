@@ -49,6 +49,27 @@ private TMP_Text emptyCellsCountText;
 
     private LevelData currentLevel;
 
+    private bool HintsUnlocked => currentLevel != null &&
+        TutorialFeatureUnlocks.CanUseHints(currentLevel.LevelNumber);
+
+    private void OnEnable()
+    {
+        TutorialProgress.Changed += OnTutorialProgressChanged;
+        if (currentLevel != null)
+            RefreshUI();
+    }
+
+    private void OnDisable()
+    {
+        TutorialProgress.Changed -= OnTutorialProgressChanged;
+    }
+
+    private void OnTutorialProgressChanged()
+    {
+        if (currentLevel != null)
+            RefreshUI();
+    }
+
 
     private readonly HashSet<int>
         revealedPieceIndices =
@@ -95,7 +116,7 @@ private TMP_Text emptyCellsCountText;
 
     public void RevealRandomPiece()
     {
-        if (currentLevel == null)
+        if (!HintsUnlocked)
         {
             return;
         }
@@ -313,7 +334,7 @@ private TMP_Text emptyCellsCountText;
 
     public void RevealRandomEmptyCells()
     {
-        if (currentLevel == null)
+        if (!HintsUnlocked)
         {
             return;
         }
@@ -643,7 +664,7 @@ private TMP_Text emptyCellsCountText;
     if (revealPieceButton != null)
     {
         revealPieceButton.interactable =
-            pieceHints > 0
+            HintsUnlocked && pieceHints > 0
             &&
             GetPieceHintCandidates()
                 .Count > 0;
@@ -653,7 +674,7 @@ private TMP_Text emptyCellsCountText;
     if (revealEmptyCellsButton != null)
     {
         revealEmptyCellsButton.interactable =
-            emptyHints > 0
+            HintsUnlocked && emptyHints > 0
             &&
             GetEmptyCellCandidates()
                 .Count > 0;
