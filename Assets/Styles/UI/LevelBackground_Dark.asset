@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96e77b698a2e72c4fa9fbb4371c26fb7, type: 3}
+  m_Name: LevelBackground_Dark
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImageStyle
+  appearance:
+    fillGradientMode: 0
+    cornerRadius: 0
+    individualCorners: 0
+    cornerRadii: {x: 24, y: 24, z: 24, w: 24}
+    fillColor: {r: 0.070588, g: 0.137255, b: 0.192157, a: 1}
+    useGradient: 1
+    gradientTop: {r: 0.070588, g: 0.137255, b: 0.192157, a: 1}
+    gradientBottom: {r: 0.062745, g: 0.113725, b: 0.160784, a: 1}
+    fillGradientAngle: 90
+    borderWidth: 0
+    borderColor: {r: 0.4392157, g: 0.9098039, b: 0.8509804, a: 1}
+    borderOpacity: 100
+    borderSoftness: 0
+    borderGradient: 0
+    borderGradientStart: {r: 1, g: 1, b: 1, a: 1}
+    borderGradientEnd: {r: 1, g: 1, b: 1, a: 1}
+    borderGradientAngle: 90
+    borderVisibility: 100
+    borderRevealAngle: 0
+    borderRevealFeather: 0
+    edgeFeather: 1.5
+    cornerSegments: 8
+    shadows: []
+  overrideTextColor: 0
+  textColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}

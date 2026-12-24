@@ -67,7 +67,83 @@ public sealed class RoundedImage : Image
     [SerializeField, Tooltip("TextMeshPro elements recolored when an assigned style overrides text color.")]
     private TMP_Text[] linkedTexts = new TMP_Text[0];
 
+    [SerializeField, Tooltip("Apply only palette colors on enable and when the theme changes; retain authored geometry and live progress.")]
+    private bool automaticThemePalette;
+    private Appearance authoredDarkPalette;
+    private Color[] authoredLinkedTextColors;
+
     public TMP_Text[] LinkedTexts => linkedTexts;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (!Application.isPlaying || !automaticThemePalette) return;
+        if (authoredDarkPalette == null)
+        {
+            authoredDarkPalette = CaptureAppearance();
+            if (linkedTexts != null)
+            {
+                authoredLinkedTextColors = new Color[linkedTexts.Length];
+                for (int i = 0; i < linkedTexts.Length; i++)
+                    if (linkedTexts[i] != null) authoredLinkedTextColors[i] = linkedTexts[i].color;
+            }
+        }
+        GameSettings.ThemeChanged += RefreshThemePalette;
+        RefreshThemePalette();
+    }
+
+    public void RefreshThemePalette()
+    {
+        if (!automaticThemePalette || authoredDarkPalette == null) return;
+        Appearance palette = GameSettings.LightTheme && lightStyle != null && lightStyle.appearance != null
+            ? lightStyle.appearance : authoredDarkPalette;
+        // Only recolor. Do not change corner radii, shadow geometry, gradient mode or fillAmount.
+        fillColor = palette.fillColor;
+        gradientTop = palette.gradientTop;
+        gradientBottom = palette.gradientBottom;
+        borderColor = palette.borderColor;
+        borderGradientStart = palette.borderGradientStart;
+        borderGradientEnd = palette.borderGradientEnd;
+        if (shadows != null)
+        {
+            for (int i = 0; i < shadows.Length; i++)
+            {
+                if (shadows[i] == null) continue;
+                ShadowLayer source = palette.shadows != null && i < palette.shadows.Length
+                    ? palette.shadows[i] : null;
+                if (source != null)
+                {
+                    shadows[i].color = source.color;
+                    shadows[i].opacity = source.opacity;
+                }
+                else if (GameSettings.LightTheme && authoredDarkPalette.shadows != null &&
+                    i < authoredDarkPalette.shadows.Length && authoredDarkPalette.shadows[i] != null)
+                {
+                    ShadowLayer original = authoredDarkPalette.shadows[i];
+                    Color replacement = original.kind == ShadowKind.Outer
+                        ? (Color)new Color32(132, 100, 81, 255) : Color.white;
+                    replacement.a = original.color.a;
+                    shadows[i].color = replacement;
+                    shadows[i].opacity = original.kind == ShadowKind.Outer
+                        ? Mathf.Min(original.opacity, 25f) : Mathf.Min(original.opacity, 65f);
+                }
+            }
+        }
+        // Explicit ThemeGraphic bindings win. Other Linked Texts use the style's
+        // text override (or the original authored text color) automatically.
+        if (linkedTexts != null && authoredLinkedTextColors != null)
+        {
+            RoundedImageStyle textStyle = GameSettings.LightTheme ? lightStyle : darkStyle;
+            for (int i = 0; i < linkedTexts.Length && i < authoredLinkedTextColors.Length; i++)
+            {
+                TMP_Text text = linkedTexts[i];
+                if (text == null || text.GetComponent<ThemeGraphic>() != null) continue;
+                text.color = textStyle != null && textStyle.overrideTextColor
+                    ? textStyle.textColor : authoredLinkedTextColors[i];
+            }
+        }
+        RefreshAppearance();
+    }
 
     public const int MaxShadowLayers = 6;
     private const string ShaderResource = "RoundedImageAdvanced";
@@ -226,6 +302,7 @@ public sealed class RoundedImage : Image
 
     protected override void OnDisable()
     {
+        GameSettings.ThemeChanged -= RefreshThemePalette;
         base.OnDisable(); // releases uGUI's stencil material before we destroy its base material
         ReleaseAdvancedMaterial();
     }
@@ -730,6 +807,7 @@ public sealed class RoundedImageEditor : Editor
         {
             Field("darkStyle", "Dark Style"); Field("lightStyle", "Light Style");
             var texts = serializedObject.FindProperty("linkedTexts");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("automaticThemePalette"));
             EditorGUILayout.PropertyField(texts, new GUIContent("Linked Texts"), true);
         }
         if (serializedObject.ApplyModifiedProperties())

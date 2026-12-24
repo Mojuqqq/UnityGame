@@ -95,8 +95,10 @@ public sealed class ThemeRadioSlider : Selectable, IDragHandler, IInitializePote
             float travel = Mathf.Max(0f, lastTrackWidth - thumb.rect.width - 2f * thumbPadding);
             thumb.anchoredPosition = new Vector2((position - .5f) * travel, 0f);
         }
-        if (darkLabel != null) darkLabel.color = Color.Lerp(activeLabelColor, inactiveLabelColor, position);
-        if (lightLabel != null) lightLabel.color = Color.Lerp(inactiveLabelColor, activeLabelColor, position);
+        Color active = ThemeColors.Pick(activeLabelColor, ThemeColors.LightTealInk);
+        Color inactive = ThemeColors.Pick(inactiveLabelColor, new Color32(88, 105, 118, 255));
+        if (darkLabel != null) darkLabel.color = Color.Lerp(active, inactive, position);
+        if (lightLabel != null) lightLabel.color = Color.Lerp(inactive, active, position);
     }
 
     private bool TryGetPosition(PointerEventData eventData, out float value)

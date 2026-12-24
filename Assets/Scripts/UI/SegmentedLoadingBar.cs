@@ -43,9 +43,24 @@ public sealed class SegmentedLoadingBar : Image
         set => fillAmount = Mathf.Clamp01(value);
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (Application.isPlaying) GameSettings.ThemeChanged += SetVerticesDirty;
+    }
+
+    protected override void OnDisable()
+    {
+        GameSettings.ThemeChanged -= SetVerticesDirty;
+        base.OnDisable();
+    }
+
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();
+        bool light = Application.isPlaying && GameSettings.LightTheme;
+        Color trackTop = light ? (Color)new Color32(214, 200, 187, 255) : emptyTop;
+        Color trackBottom = light ? (Color)new Color32(190, 176, 164, 255) : emptyBottom;
         Rect rect = GetPixelAdjustedRect();
         if (rect.width <= 0.001f || rect.height <= 0.001f) return;
 
@@ -80,7 +95,7 @@ public sealed class SegmentedLoadingBar : Image
             }
             else
             {
-                AddPolygon(vh, perimeter, rect, shear, emptyBottom, emptyTop);
+                AddPolygon(vh, perimeter, rect, shear, trackBottom, trackTop);
                 if (amount > 0f)
                 {
                     float cut = reverse ? segment.xMax - segment.width * amount

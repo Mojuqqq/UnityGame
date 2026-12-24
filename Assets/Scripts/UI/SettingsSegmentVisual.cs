@@ -17,17 +17,21 @@ public sealed class SettingsSegmentVisual : MonoBehaviour
     {
         toggle = GetComponent<Toggle>();
         toggle.onValueChanged.AddListener(Refresh);
+        GameSettings.ThemeChanged += RefreshTheme;
         Refresh(toggle.isOn);
     }
 
     private void OnDisable()
     {
+        GameSettings.ThemeChanged -= RefreshTheme;
         if (toggle != null) toggle.onValueChanged.RemoveListener(Refresh);
     }
 
+    private void RefreshTheme() { if (toggle != null) Refresh(toggle.isOn); }
+
     private void Refresh(bool selected)
     {
-        if (label != null) label.color = selected ? selectedColor : unselectedColor;
+        if (label != null) label.color = selected ? selectedColor : ThemeColors.Pick(unselectedColor, ThemeColors.Ink);
     }
 
 #if UNITY_EDITOR

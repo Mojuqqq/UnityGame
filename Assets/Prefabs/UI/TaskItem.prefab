@@ -134,8 +134,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: e4b9116f968384240afa538dfb5cfc9b, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: 48152ff945025802a8142b654d197794, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &750969887911660058
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,6 +149,7 @@ GameObject:
   - component: {fileID: 8036030410642328645}
   - component: {fileID: 3041475422209769315}
   - component: {fileID: 4685964453065633063}
+  - component: {fileID: 8500000000000000001}
   m_Layer: 5
   m_Name: DividerLeft
   m_TagString: Untagged
@@ -246,6 +248,7 @@ GameObject:
   - component: {fileID: 8365582001965817568}
   - component: {fileID: 4525937514657264493}
   - component: {fileID: 5955417293844060063}
+  - component: {fileID: 8500000000000000002}
   m_Layer: 5
   m_Name: DividerRight
   m_TagString: Untagged
@@ -343,6 +346,7 @@ GameObject:
   - component: {fileID: 2449458201537200296}
   - component: {fileID: 9163594363978418512}
   - component: {fileID: 2472637234661284116}
+  - component: {fileID: 8500000000000000003}
   m_Layer: 5
   m_Name: ProgressText
   m_TagString: Untagged
@@ -590,8 +594,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: ab8f63a64811e424ab46f81d5526c24e, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: f3a1bdb3890d58e3869f92733364344a, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &2710730048029911045
 GameObject:
   m_ObjectHideFlags: 0
@@ -922,6 +927,7 @@ GameObject:
   - component: {fileID: 7241633731668505579}
   - component: {fileID: 6404491279570604994}
   - component: {fileID: 8833827844946338316}
+  - component: {fileID: 8500000000000000004}
   m_Layer: 5
   m_Name: TaskIcon
   m_TagString: Untagged
@@ -943,8 +949,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5531658670219561324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.22, y: 0.22}
-  m_AnchorMax: {x: 0.78, y: 0.78}
+  m_AnchorMin: {x: 0.12, y: 0.12}
+  m_AnchorMax: {x: 0.88, y: 0.88}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -976,7 +982,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 8423e7b60acf4cf43b84d43116a71120, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -997,6 +1003,7 @@ GameObject:
   - component: {fileID: 2474962098537655521}
   - component: {fileID: 4688635605867524844}
   - component: {fileID: 2044659097959916180}
+  - component: {fileID: 8500000000000000005}
   m_Layer: 5
   m_Name: TaskTitle
   m_TagString: Untagged
@@ -1417,8 +1424,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: c1e061adccd13c446904a6cbff764b02, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: 28a9070d45b65cb4bbc35a72dab17b34, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &5216708983457418392
 GameObject:
   m_ObjectHideFlags: 0
@@ -1540,8 +1548,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: bbe9fb704ef01ce4fb953a61c39ea92a, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: 987400187e2f5b2d8edc42ba1890d67f, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &5287495783333641775
 GameObject:
   m_ObjectHideFlags: 0
@@ -1676,21 +1685,25 @@ MonoBehaviour:
   claimButton: {fileID: 4170851715287807516}
   claimButtonText: {fileID: 6414849254783491224}
   progressFill: {fileID: 4464214857268472125}
-  taskIcon: {fileID: 0}
-  piecesIcon: {fileID: 0}
-  levelsIcon: {fileID: 0}
-  hintsIcon: {fileID: 0}
+  taskIcon: {fileID: 8833827844946338316}
+  piecesIcon: {fileID: 21300000, guid: 8423e7b60acf4cf43b84d43116a71120, type: 3}
+  levelsIcon: {fileID: 810000000000000012, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
+  hintsIcon: {fileID: 810000000000000009, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
   normalBackground: {fileID: 7687548404545635278}
   readyBackground: {fileID: 5084857311165463210}
   readyButtonBackground: {fileID: 8593374320945591696}
   claimedButtonBackground: {fileID: 5216708983457418392}
   lockedButtonBackground: {fileID: 2401016348162218530}
-  statusIcon: {fileID: 0}
-  claimedIcon: {fileID: 0}
-  lockedIcon: {fileID: 0}
+  statusIcon: {fileID: 5195179407048956600}
+  claimedIcon: {fileID: 810000000000000010, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
+  lockedIcon: {fileID: 810000000000000011, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
   readyTextColor: {r: 0.07058824, g: 0.1764706, b: 0.19607843, a: 1}
   claimedTextColor: {r: 0.88235295, g: 0.9411765, b: 0.9254902, a: 1}
   lockedTextColor: {r: 0.87058824, g: 0.89411765, b: 0.9137255, a: 1}
+  lightLevelsIcon: {fileID: 810000000000000012, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightHintsIcon: {fileID: 810000000000000009, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightClaimedIcon: {fileID: 810000000000000010, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightLockedIcon: {fileID: 810000000000000011, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
 --- !u!114 &1035894705364734361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1773,15 +1786,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 810000000000000011, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1932,8 +1945,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: aef6af9eabd61e24fa107a2a0eb6feb5, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: f6c43171b3f75d24b5cdb228d11ac556, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7950638186303971941
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,9 +2047,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 11400000, guid: a94d789a03e8c2643a6ff76c00d0d3ed, type: 2}
-  lightStyle: {fileID: 11400000, guid: f268ee304fde4b04a8fc5dc8cf2d65f4, type: 2}
+  darkStyle: {fileID: 11400000, guid: bf3e25676ab453608a14ce99f36d3793, type: 2}
+  lightStyle: {fileID: 11400000, guid: cdbe5671c8be503dba87a5701e5fa98b, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &8534544142701308693
 GameObject:
   m_ObjectHideFlags: 0
@@ -2221,8 +2236,9 @@ MonoBehaviour:
     revealAngle: 0
     revealFeather: 0
   darkStyle: {fileID: 11400000, guid: 215be32834d042545bf718cd749aef25, type: 2}
-  lightStyle: {fileID: 0}
+  lightStyle: {fileID: 11400000, guid: cdecb075590c57a1b5df3741c79b2302, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &8904682545148306033
 GameObject:
   m_ObjectHideFlags: 0
@@ -2321,9 +2337,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: d04cb15a5d945b89acc4fe0581179a2f, type: 2}
+  lightStyle: {fileID: 11400000, guid: 8dcf22b7dbdc55fd80e1c18a99ef276a, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &8938199902296896885
 GameObject:
   m_ObjectHideFlags: 0
@@ -2399,6 +2416,7 @@ GameObject:
   - component: {fileID: 874675850661378788}
   - component: {fileID: 4866067333681450241}
   - component: {fileID: 5353650465435148428}
+  - component: {fileID: 8500000000000000006}
   m_Layer: 5
   m_Name: RewardText
   m_TagString: Untagged
@@ -2525,3 +2543,111 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8500000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750969887911660058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 4685964453065633063}
+  darkColor: {r: 0.39215687, g: 0.4745098, b: 0.54901963, a: 0.627451}
+  lightColor: {r: 0.6784314, g: 0.6196078, b: 0.5647059, a: 0.627451}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}
+--- !u!114 &8500000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904853932405524413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 5955417293844060063}
+  darkColor: {r: 0.39215687, g: 0.4745098, b: 0.54901963, a: 0.627451}
+  lightColor: {r: 0.6784314, g: 0.6196078, b: 0.5647059, a: 0.627451}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}
+--- !u!114 &8500000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2231931319631611028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 2472637234661284116}
+  darkColor: {r: 0.68235296, g: 0.74509805, b: 0.79607844, a: 1}
+  lightColor: {r: 0.345098, g: 0.4117647, b: 0.4627451, a: 1}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}
+--- !u!114 &8500000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3374872289025594078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 8833827844946338316}
+  darkColor: {r: 1, g: 1, b: 1, a: 1}
+  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}
+--- !u!114 &8500000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3413913234121588779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 2044659097959916180}
+  darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
+  lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}
+--- !u!114 &8500000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9002244671371910417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 5353650465435148428}
+  darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
+  lightColor: {r: 0.5019608, g: 0.3490196, b: 0.07843137, a: 1}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}

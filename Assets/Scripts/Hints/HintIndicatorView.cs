@@ -28,6 +28,19 @@ public class HintIndicatorView : MonoBehaviour
 
     private void Awake() => EnsureReferences();
 
+    private void OnEnable()
+    {
+        GameSettings.ThemeChanged += RefreshTheme;
+        RefreshTheme();
+    }
+
+    private void RefreshTheme()
+    {
+        EnsureReferences();
+        StopAnimations();
+        if (targetImage != null) targetImage.color = GetColor(state);
+    }
+
     public void SetState(HintIndicatorState value) => SetState(value, true);
 
     public void SetState(HintIndicatorState value, bool animate)
@@ -85,6 +98,15 @@ public class HintIndicatorView : MonoBehaviour
 
     private Color GetColor(HintIndicatorState value)
     {
+        if (GameSettings.LightTheme)
+        {
+            switch (value)
+            {
+                case HintIndicatorState.Filled: return new Color32(15, 132, 112, 255);
+                case HintIndicatorState.Overflow: return new Color32(184, 49, 67, 255);
+                default: return new Color32(82, 105, 122, 255);
+            }
+        }
         switch (value)
         {
             case HintIndicatorState.Filled: return filledColor;
@@ -104,6 +126,7 @@ public class HintIndicatorView : MonoBehaviour
 
     private void OnDisable()
     {
+        GameSettings.ThemeChanged -= RefreshTheme;
         StopAnimations();
         if (initialized && targetImage != null) targetImage.color = GetColor(state);
     }

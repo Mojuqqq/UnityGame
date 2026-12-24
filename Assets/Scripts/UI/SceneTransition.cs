@@ -15,6 +15,7 @@ public sealed class SceneTransition : MonoBehaviour
 
     private static SceneTransition instance;
     private CanvasGroup group;
+    private Image fadeImage;
     private GameObject overlay;
     private bool busy;
 
@@ -81,7 +82,8 @@ public sealed class SceneTransition : MonoBehaviour
         rect.offsetMax = Vector2.zero;
 
         var image = imageObject.GetComponent<Image>();
-        var color = fadeColor;
+        fadeImage = image;
+        var color = ThemeColors.Pick(fadeColor, new Color32(246, 239, 231, 255));
         color.a = 1f;
         image.color = color;
         image.raycastTarget = true;
@@ -124,6 +126,12 @@ public sealed class SceneTransition : MonoBehaviour
     private void Begin(string sceneName, AsyncOperation operation)
     {
         busy = true;
+        if (fadeImage != null)
+        {
+            Color color = ThemeColors.Pick(fadeColor, new Color32(246, 239, 231, 255));
+            color.a = 1f;
+            fadeImage.color = color;
+        }
         group.blocksRaycasts = true;
         group.interactable = true;
         if (EventSystem.current != null)

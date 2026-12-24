@@ -77,7 +77,7 @@ MonoBehaviour:
     storeProductId: com.puzzle.removeads
     title: "\u041E\u0422\u041A\u041B\u042E\u0427\u0418\u0422\u042C \u0420\u0415\u041A\u041B\u0410\u041C\u0423"
     description: "\u041D\u0410\u0412\u0421\u0415\u0413\u0414\u0410"
-    icon: {fileID: 0}
+    icon: {fileID: 810000000000000008, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
     fallbackPriceText: $3.99
     storeProductType: 1
     placement: 1

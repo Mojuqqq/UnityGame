@@ -17,6 +17,17 @@ public class MoneyShopItemView : MonoBehaviour
 
     public bool CatalogFullWidth { get; private set; }
 
+    private void OnEnable() { GameSettings.ThemeChanged += RefreshIconTheme; RefreshIconTheme(); }
+    private void OnDisable() => GameSettings.ThemeChanged -= RefreshIconTheme;
+
+    private void RefreshIconTheme()
+    {
+        if (icon == null || product == null) return;
+        // Coins retain their gold colour; hint and starter glyphs are pale blue.
+        bool coin = product.Id == "coins_1000" || product.Id == "coins_3000";
+        icon.color = coin ? Color.white : ThemeColors.IconTint;
+    }
+
     public void SetCatalogFullWidth(bool fullWidth)
     {
         CatalogFullWidth = fullWidth;
@@ -40,6 +51,7 @@ public class MoneyShopItemView : MonoBehaviour
             icon.sprite = product.Icon;
             icon.preserveAspect = true;
             icon.enabled = icon.sprite != null;
+            RefreshIconTheme();
         }
         if (titleText != null) titleText.text = product.Title;
         if (descriptionText != null) descriptionText.text = product.Description;

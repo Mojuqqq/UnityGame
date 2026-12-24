@@ -33,10 +33,10 @@ public static class GameSettings
 
     public static void SetLightTheme(bool light)
     {
-        if (LightTheme == light) return;
+        bool changed = LightTheme != light;
         PlayerPrefs.SetInt(LightThemeKey, light ? 1 : 0);
-        Save();
-        ThemeChanged?.Invoke();
+        Save(); // Commit immediately before the player navigates away or the app is terminated.
+        if (changed) ThemeChanged?.Invoke();
     }
 
     public static float SoundVolume => GetVolume(SoundVolumeKey, SoundKey);

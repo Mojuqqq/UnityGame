@@ -63,6 +63,7 @@ public sealed class SettingsLanguageDropdown : MonoBehaviour
         if (Application.isPlaying)
         {
             GameSettings.LanguageChanged += RefreshSelection;
+            GameSettings.ThemeChanged += RefreshSelection;
             Close();
         }
         RefreshSelection();
@@ -71,6 +72,7 @@ public sealed class SettingsLanguageDropdown : MonoBehaviour
     private void OnDisable()
     {
         GameSettings.LanguageChanged -= RefreshSelection;
+        GameSettings.ThemeChanged -= RefreshSelection;
         if (Application.isPlaying) Close();
     }
 
@@ -146,14 +148,19 @@ public sealed class SettingsLanguageDropdown : MonoBehaviour
         if (selectedLabel.font != selected.label.font) selectedLabel.font = selected.label.font;
         if (selectedLabel.fontStyle != selected.label.fontStyle) selectedLabel.fontStyle = selected.label.fontStyle;
         if (selectedLabel.text != selected.label.text) selectedLabel.text = selected.label.text;
-        if (selectedLabel.color != textColor) selectedLabel.color = textColor;
+        bool light = Application.isPlaying && GameSettings.LightTheme;
+        Color normalText = light ? ThemeColors.Ink : textColor;
+        Color activeText = light ? ThemeColors.LightTealInk : selectedText;
+        Color normalFill = light ? (Color)new Color32(248, 242, 234, 255) : itemFill;
+        Color activeFill = light ? (Color)new Color32(199, 239, 230, 255) : selectedFill;
+        if (selectedLabel.color != normalText) selectedLabel.color = normalText;
         foreach (LanguageOption option in languages)
         {
             if (option == null || option.label == null) continue;
             bool active = option == selected;
-            Color color = active ? selectedText : textColor;
+            Color color = active ? activeText : normalText;
             if (option.label.color != color) option.label.color = color;
-            Color fill = active ? selectedFill : itemFill;
+            Color fill = active ? activeFill : normalFill;
             if (option.background != null && option.background.FillColor != fill)
                 option.background.FillColor = fill;
         }

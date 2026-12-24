@@ -215,9 +215,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 8e41d7c2d1db5dd68885c227f0889536, type: 2}
+  lightStyle: {fileID: 11400000, guid: a97beeaf33b45ed0ae4a6d116d29493c, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &3989903659771981914
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,9 +333,10 @@ MonoBehaviour:
     visibility: 100
     revealAngle: 0
     revealFeather: 0
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: ac74ab4bc1e556c495a1957060876f37, type: 2}
+  lightStyle: {fileID: 11400000, guid: 8fb9d73d851653d69b75d4f4816eb336, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!114 &7293251455053345124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,9 +454,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 8e41d7c2d1db5dd68885c227f0889536, type: 2}
+  lightStyle: {fileID: 11400000, guid: a97beeaf33b45ed0ae4a6d116d29493c, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &5997541064028750652
 GameObject:
   m_ObjectHideFlags: 0
@@ -553,9 +556,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 8e41d7c2d1db5dd68885c227f0889536, type: 2}
+  lightStyle: {fileID: 11400000, guid: a97beeaf33b45ed0ae4a6d116d29493c, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7463895721745885701
 GameObject:
   m_ObjectHideFlags: 0
@@ -654,9 +658,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 8e41d7c2d1db5dd68885c227f0889536, type: 2}
+  lightStyle: {fileID: 11400000, guid: a97beeaf33b45ed0ae4a6d116d29493c, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &8141924100208770435
 GameObject:
   m_ObjectHideFlags: 0
@@ -770,9 +775,10 @@ MonoBehaviour:
     visibility: 100
     revealAngle: 0
     revealFeather: 0
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 117f8568985f5f9bb8b6e4592bc0ab57, type: 2}
+  lightStyle: {fileID: 11400000, guid: f6eac989f6e355a581cc7476c0780af7, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &8939585306184512642
 GameObject:
   m_ObjectHideFlags: 0
@@ -886,9 +892,10 @@ MonoBehaviour:
     visibility: 100
     revealAngle: 0
     revealFeather: 0
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 117f8568985f5f9bb8b6e4592bc0ab57, type: 2}
+  lightStyle: {fileID: 11400000, guid: f6eac989f6e355a581cc7476c0780af7, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7000000001200010000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,9 +1129,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 18774619f9e55027adb811cb522c4ee6, type: 2}
+  lightStyle: {fileID: 11400000, guid: 4a775eed7662546093897fee3fdc1089, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7000000001200050010
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,9 +1231,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 18774619f9e55027adb811cb522c4ee6, type: 2}
+  lightStyle: {fileID: 11400000, guid: 4a775eed7662546093897fee3fdc1089, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7000000001200050100
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,9 +1333,10 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 18774619f9e55027adb811cb522c4ee6, type: 2}
+  lightStyle: {fileID: 11400000, guid: 4a775eed7662546093897fee3fdc1089, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1
 --- !u!1 &7000000001200050110
 GameObject:
   m_ObjectHideFlags: 0
@@ -1425,6 +1435,7 @@ MonoBehaviour:
   borderRevealAngle: 0
   borderRevealFeather: 0
   shadows: []
-  darkStyle: {fileID: 0}
-  lightStyle: {fileID: 0}
+  darkStyle: {fileID: 11400000, guid: 18774619f9e55027adb811cb522c4ee6, type: 2}
+  lightStyle: {fileID: 11400000, guid: 4a775eed7662546093897fee3fdc1089, type: 2}
   linkedTexts: []
+  automaticThemePalette: 1

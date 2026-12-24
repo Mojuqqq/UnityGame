@@ -50,7 +50,7 @@ internal static class SettingsPopupLayout
         value.fontSizeMax = 26f;
         value.fontStyle = FontStyles.Normal;
         value.textWrappingMode = TextWrappingModes.NoWrap;
-        value.color = new Color32(167, 190, 200, 255);
+        value.color = ThemeColors.Secondary;
         value.text = "100%";
         value.gameObject.SetActive(true);
     }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 890130106084385250}
   - component: {fileID: 6173258369463494025}
   - component: {fileID: 5014160936039779567}
+  - component: {fileID: 8500000000000000001}
   m_Layer: 5
   m_Name: HintText
   m_TagString: Untagged
@@ -136,3 +137,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8500000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331890715653547765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29fa15b164e65022aafa1a6eab134041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
+  target: {fileID: 5014160936039779567}
+  darkColor: {r: 1, g: 1, b: 1, a: 1}
+  lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
+  preserveAlpha: 0
+  darkSprite: {fileID: 0}
+  lightSprite: {fileID: 0}

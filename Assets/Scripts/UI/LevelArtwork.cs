@@ -12,6 +12,18 @@ public sealed class LevelArtwork : MaskableGraphic
     private Vector2 origin;
     private float unit;
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (Application.isPlaying) GameSettings.ThemeChanged += SetVerticesDirty;
+    }
+
+    protected override void OnDisable()
+    {
+        GameSettings.ThemeChanged -= SetVerticesDirty;
+        base.OnDisable();
+    }
+
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();
@@ -22,8 +34,8 @@ public sealed class LevelArtwork : MaskableGraphic
         switch (kind)
         {
             case Kind.Back:
-                Box(vh, -4, 12, 12, 44, 6, -44, 0xffffff, 0xd6e7ea);
-                Box(vh, -4, -12, 12, 44, 6, 44, 0xffffff, 0xd6e7ea);
+                Box(vh, -4, 12, 12, 44, 6, -44, GameSettings.LightTheme && Application.isPlaying ? 0x536b7a : 0xffffff, GameSettings.LightTheme && Application.isPlaying ? 0x35404b : 0xd6e7ea);
+                Box(vh, -4, -12, 12, 44, 6, 44, GameSettings.LightTheme && Application.isPlaying ? 0x536b7a : 0xffffff, GameSettings.LightTheme && Application.isPlaying ? 0x35404b : 0xd6e7ea);
                 break;
             case Kind.Bulb:
                 for (int i = -1; i <= 1; ++i)
@@ -87,7 +99,8 @@ public sealed class LevelArtwork : MaskableGraphic
     {
         // Only the background bleeds past the safe area. Pieces stay inside.
         float bleed = r.height;
-        Color shade = Ink(0x030a13);
+        bool light = Application.isPlaying && GameSettings.LightTheme;
+        Color shade = Ink(light ? 0xd6c8ba : 0x030a13);
         for (int i = 0; i <= 17; i++)
         {
             float t = Mathf.Min(1f, i / 16f);
@@ -99,7 +112,7 @@ public sealed class LevelArtwork : MaskableGraphic
         {
             float t = i / 24f;
             float x = Mathf.Lerp(r.xMin, r.xMax, .03f + .94f * t);
-            Color c = divider;
+            Color c = light ? (Color)new Color32(22, 128, 112, 215) : divider;
             c.a *= Mathf.Sin(Mathf.PI * t);
             Pair(vh, new Vector2(x, r.yMax - 3), new Vector2(x, r.yMax + 1), c, i);
         }

@@ -24,6 +24,11 @@ public class TaskItemView : MonoBehaviour
     [SerializeField] private Sprite levelsIcon;
     [SerializeField] private Sprite hintsIcon;
 
+    [SerializeField] private Sprite lightLevelsIcon;
+    [SerializeField] private Sprite lightHintsIcon;
+    [SerializeField] private Sprite lightClaimedIcon;
+    [SerializeField] private Sprite lightLockedIcon;
+
     [Header("Card Backgrounds (Optional)")]
     [SerializeField] private GameObject normalBackground;
     [SerializeField] private GameObject readyBackground;
@@ -46,6 +51,32 @@ public class TaskItemView : MonoBehaviour
     private TaskDefinition taskDefinition;
     private Action<TaskDefinition> claimCallback;
     private bool canClaim;
+    private bool lastRewardClaimed;
+
+    private void OnEnable() { GameSettings.ThemeChanged += RefreshTheme; RefreshTheme(); }
+    private void OnDisable() => GameSettings.ThemeChanged -= RefreshTheme;
+
+    private void RefreshTheme()
+    {
+        if (taskDefinition == null) return;
+        UpdateTaskIcon();
+        ApplyClaimTheme(lastRewardClaimed);
+    }
+
+    private void ApplyClaimTheme(bool rewardClaimed)
+    {
+        if (claimButtonText != null)
+            claimButtonText.color = GameSettings.LightTheme
+                ? (canClaim ? (Color)new Color32(18, 45, 50, 255) : rewardClaimed ? ThemeColors.LightTealInk : ThemeColors.Ink)
+                : rewardClaimed ? claimedTextColor : canClaim ? readyTextColor : lockedTextColor;
+        if (statusIcon == null) return;
+        Sprite claimed = GameSettings.LightTheme && lightClaimedIcon != null ? lightClaimedIcon : claimedIcon;
+        Sprite locked = GameSettings.LightTheme && lightLockedIcon != null ? lightLockedIcon : lockedIcon;
+        Sprite icon = rewardClaimed ? claimed : canClaim ? null : locked;
+        statusIcon.sprite = icon;
+        statusIcon.preserveAspect = true;
+        statusIcon.gameObject.SetActive(icon != null);
+    }
 
     public RectTransform RewardOrigin => rewardText != null
         ? rewardText.rectTransform
@@ -75,6 +106,7 @@ public class TaskItemView : MonoBehaviour
         int visibleProgress = rewardClaimed ? target : Mathf.Clamp(currentProgress, 0, target);
         bool completed = currentProgress >= target;
         canClaim = completed && !rewardClaimed;
+        lastRewardClaimed = rewardClaimed;
 
         if (titleText != null) titleText.text = taskDefinition.Title;
         if (progressText != null) progressText.text = $"{visibleProgress} / {target}";
@@ -97,16 +129,8 @@ public class TaskItemView : MonoBehaviour
         if (claimButtonText != null)
         {
             claimButtonText.text = rewardClaimed ? "ПОЛУЧЕНО" : canClaim ? "ПОЛУЧИТЬ" : "НЕ ГОТОВО";
-            claimButtonText.color = rewardClaimed ? claimedTextColor : canClaim ? readyTextColor : lockedTextColor;
         }
-
-        if (statusIcon != null)
-        {
-            Sprite icon = rewardClaimed ? claimedIcon : canClaim ? null : lockedIcon;
-            statusIcon.sprite = icon;
-            statusIcon.preserveAspect = true;
-            statusIcon.gameObject.SetActive(icon != null);
-        }
+        ApplyClaimTheme(rewardClaimed);
     }
 
     private void UpdateTaskIcon()
@@ -120,14 +144,15 @@ public class TaskItemView : MonoBehaviour
                 break;
             case TaskCondition.LevelsCompleted:
             case TaskCondition.DailyLevelsCompleted:
-                icon = levelsIcon;
+                icon = GameSettings.LightTheme && lightLevelsIcon != null ? lightLevelsIcon : levelsIcon;
                 break;
             case TaskCondition.TotalHintsUsed:
             case TaskCondition.DailyHintsUsed:
-                icon = hintsIcon;
+                icon = GameSettings.LightTheme && lightHintsIcon != null ? lightHintsIcon : hintsIcon;
                 break;
         }
         taskIcon.sprite = icon;
+        taskIcon.color = taskDefinition.Condition == TaskCondition.TotalPiecesPlaced ? ThemeColors.IconTint : Color.white;
         taskIcon.preserveAspect = true;
         taskIcon.enabled = icon != null;
     }
