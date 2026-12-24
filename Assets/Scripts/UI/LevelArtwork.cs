@@ -5,7 +5,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class LevelArtwork : MaskableGraphic
 {
-    public enum Kind { Back, Bulb, Eraser, Tray }
+    public enum Kind { Back, Bulb, Eraser, Tray, Home }
     [SerializeField] private Kind kind;
     [SerializeField, Range(0, 1)] private float bottomOpacity = .68f;
     [SerializeField] private Color divider = new Color32(83, 221, 202, 230);
@@ -36,6 +36,9 @@ public sealed class LevelArtwork : MaskableGraphic
             case Kind.Back:
                 Box(vh, -4, 12, 12, 44, 6, -44, GameSettings.LightTheme && Application.isPlaying ? 0x8d7f73 : 0xffffff, GameSettings.LightTheme && Application.isPlaying ? 0x8d7f73 : 0xd6e7ea);
                 Box(vh, -4, -12, 12, 44, 6, 44, GameSettings.LightTheme && Application.isPlaying ? 0x8d7f73 : 0xffffff, GameSettings.LightTheme && Application.isPlaying ? 0x8d7f73 : 0xd6e7ea);
+                break;
+            case Kind.Home:
+                DrawHome(vh);
                 break;
             case Kind.Bulb:
                 for (int i = -1; i <= 1; ++i)
@@ -93,6 +96,75 @@ public sealed class LevelArtwork : MaskableGraphic
             vh.AddTriangle(i, k, k + 1);
             vh.AddTriangle(i, k + 1, i + 1);
         }
+    }
+
+    // Original home silhouette with a transparent doorway. Same icon geometry
+    // in both themes; light uses the established warm-grey Soft UI ink.
+    private void DrawHome(VertexHelper vh)
+    {
+        bool light = Application.isPlaying && GameSettings.LightTheme;
+        Color top = Ink(light ? 0x8d7f73 : 0xffffff) * color;
+        Color bottom = Ink(light ? 0x8d7f73 : 0xcbdde4) * color;
+
+        // Roof and three non-overlapping wall sections. No background or door fill.
+        HomeTriangle(vh, new Vector2(0, 35), new Vector2(37, 3), new Vector2(-37, 3), top, bottom);
+        HomeQuad(vh, -28, -9, 28, 3, top, bottom);
+        HomeQuad(vh, -28, -31, -10, -9, top, bottom);
+        HomeQuad(vh, 10, -31, 28, -9, top, bottom);
+
+        // A one-unit transparent feather around the outside and the door opening.
+        Vector2[] outline =
+        {
+            new Vector2(0, 35), new Vector2(37, 3), new Vector2(28, 3),
+            new Vector2(28, -31), new Vector2(10, -31), new Vector2(10, -9),
+            new Vector2(-10, -9), new Vector2(-10, -31), new Vector2(-28, -31),
+            new Vector2(-28, 3), new Vector2(-37, 3)
+        };
+        int start = vh.currentVertCount;
+        int n = outline.Length;
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 point = outline[i];
+            Vector2 a = (point - outline[(i + n - 1) % n]).normalized;
+            Vector2 b = (outline[(i + 1) % n] - point).normalized;
+            Vector2 na = new Vector2(-a.y, a.x);
+            Vector2 nb = new Vector2(-b.y, b.x);
+            Vector2 bisector = (na + nb).normalized;
+            float miter = Mathf.Min(2f, 1f / Mathf.Max(.5f, Vector2.Dot(bisector, nb)));
+            Color c = HomeColor(point, top, bottom);
+            vh.AddVert(origin + point * unit, c, Vector2.zero);
+            c.a = 0f;
+            vh.AddVert(origin + (point + bisector * miter) * unit, c, Vector2.zero);
+        }
+        for (int i = 0; i < n; i++)
+        {
+            int a = start + i * 2;
+            int b = start + ((i + 1) % n) * 2;
+            vh.AddTriangle(a, a + 1, b + 1);
+            vh.AddTriangle(a, b + 1, b);
+        }
+    }
+
+    private static Color HomeColor(Vector2 p, Color top, Color bottom) =>
+        Color.Lerp(bottom, top, Mathf.InverseLerp(-31f, 35f, p.y));
+
+    private void HomeTriangle(VertexHelper vh, Vector2 a, Vector2 b, Vector2 c, Color top, Color bottom)
+    {
+        int i = vh.currentVertCount;
+        vh.AddVert(origin + a * unit, HomeColor(a, top, bottom), Vector2.zero);
+        vh.AddVert(origin + b * unit, HomeColor(b, top, bottom), Vector2.zero);
+        vh.AddVert(origin + c * unit, HomeColor(c, top, bottom), Vector2.zero);
+        vh.AddTriangle(i, i + 1, i + 2);
+    }
+
+    private void HomeQuad(VertexHelper vh, float left, float bottomY, float right, float topY, Color top, Color bottom)
+    {
+        Vector2 a = new Vector2(left, topY);
+        Vector2 b = new Vector2(right, topY);
+        Vector2 c = new Vector2(right, bottomY);
+        Vector2 d = new Vector2(left, bottomY);
+        HomeTriangle(vh, a, b, c, top, bottom);
+        HomeTriangle(vh, a, c, d, top, bottom);
     }
 
     private void DrawTray(VertexHelper vh, Rect r)
