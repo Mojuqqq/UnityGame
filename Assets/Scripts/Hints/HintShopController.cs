@@ -17,6 +17,8 @@ public class HintShopController : MonoBehaviour
     [SerializeField] private Image priceCoinIcon;
     [SerializeField] private Button minusButton;
     [SerializeField] private Button plusButton;
+    [SerializeField] private TMP_Text minusSymbol;
+    [SerializeField] private TMP_Text plusSymbol;
     [Header("Buttons")]
     [SerializeField] private Button buyButton;
     [SerializeField] private Button rewardedAdButton;
@@ -30,37 +32,54 @@ public class HintShopController : MonoBehaviour
     [Header("Prices")]
     [SerializeField, Min(1)] private int revealPiecePrice = 50;
     [SerializeField, Min(1)] private int emptyCellsPrice = 30;
-    [Header("Purchase")]
-    [SerializeField, Min(1)] private int maxPurchaseAmount = 10;
     [Header("Rewarded Ad")]
     [SerializeField, Min(1)] private int adRewardAmount = 1;
     [Tooltip("Пока рекламный SDK не подключён, кнопка рекламы сразу выдаёт награду.")]
     [SerializeField] private bool simulateRewardedAd = true;
+
     private HintType selectedType = HintType.RevealPiece;
+    private int selectedQuantity = 1;
     private bool updatingQuantity;
+    private int observedCoins = -1;
+    private int observedRevealCount = -1;
+    private int observedEmptyCount = -1;
 
     private void Start()
     {
-        ConfigureSlider();
+        if (quantitySlider != null)
+        {
+            quantitySlider.wholeNumbers = true;
+            quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+        }
         HideShopImmediate();
         RefreshAllUI();
     }
-    private void ConfigureSlider()
+
+    private void OnDestroy()
     {
-        if (quantitySlider == null) return;
-        quantitySlider.minValue = 1;
-        quantitySlider.maxValue = maxPurchaseAmount;
-        quantitySlider.wholeNumbers = true;
-        quantitySlider.value = 1;
-        quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+        if (quantitySlider != null)
+            quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
     }
+
+    // Other shops, rewards and tasks may change the balance while this popup
+    // is open. Rebuild only when the actual saved resources change.
+    private void LateUpdate()
+    {
+        if (shopPopup == null || !shopPopup.activeInHierarchy) return;
+        if (observedCoins != PlayerResources.GetCoins() ||
+            observedRevealCount != PlayerResources.GetHintCount(HintType.RevealPiece) ||
+            observedEmptyCount != PlayerResources.GetHintCount(HintType.RevealEmptyCells))
+            RefreshAllUI();
+    }
+
     public void OpenRevealPieceShop() => OpenShop(HintType.RevealPiece);
     public void OpenEmptyCellsShop() => OpenShop(HintType.RevealEmptyCells);
+
     private void OpenShop(HintType type)
     {
         selectedType = type;
-        if (quantitySlider != null) quantitySlider.SetValueWithoutNotify(1);
-        RefreshPopup();
+        selectedQuantity = 1;
+        RefreshAllUI();
         if (shopPopup != null)
         {
             PopupAnimator animator = shopPopup.GetComponent<PopupAnimator>();
@@ -68,6 +87,7 @@ public class HintShopController : MonoBehaviour
             else shopPopup.SetActive(true);
         }
     }
+
     public void CloseShop()
     {
         if (shopPopup == null) return;
@@ -75,6 +95,7 @@ public class HintShopController : MonoBehaviour
         if (animator != null) animator.Close();
         else shopPopup.SetActive(false);
     }
+
     private void HideShopImmediate()
     {
         if (shopPopup == null) return;
@@ -82,37 +103,58 @@ public class HintShopController : MonoBehaviour
         if (animator != null) animator.HideImmediate();
         else shopPopup.SetActive(false);
     }
+
+    // The only purchase limit: what the current balance can buy, capped
+    // by the unused inventory capacity for this particular hint type.
+    private int GetMaximumQuantity()
+    {
+        int affordable = Mathf.Max(0, PlayerResources.GetCoins()) / GetUnitPrice(selectedType);
+        int remaining = Mathf.Max(0, PlayerResources.GetRemainingHintCapacity(selectedType));
+        return Mathf.Min(affordable, remaining);
+    }
+
     public void OnQuantityChanged(float value)
     {
-        if (!updatingQuantity) RefreshPopup();
+        if (updatingQuantity) return;
+        selectedQuantity = Mathf.RoundToInt(value);
+        RefreshPopup();
     }
+
     public void IncreaseQuantity()
     {
-        if (quantitySlider == null) return;
-        quantitySlider.value = Mathf.Min(quantitySlider.value + 1f, quantitySlider.maxValue);
+        if (selectedQuantity < GetMaximumQuantity()) selectedQuantity++;
+        RefreshPopup();
     }
+
     public void DecreaseQuantity()
     {
-        if (quantitySlider == null) return;
-        quantitySlider.value = Mathf.Max(quantitySlider.value - 1f, quantitySlider.minValue);
+        if (selectedQuantity > 1) selectedQuantity--;
+        RefreshPopup();
     }
-    private int GetSelectedQuantity()
-    {
-        if (quantitySlider == null) return Mathf.Min(1, PlayerResources.GetRemainingHintCapacity(selectedType));
-        return Mathf.RoundToInt(quantitySlider.value);
-    }
+
     public void BuySelectedHints()
     {
-        int quantity = GetSelectedQuantity();
-        int totalPrice = GetUnitPrice(selectedType) * quantity;
-        bool purchased = PlayerSaveService.TryBuyHints(selectedType, quantity, totalPrice);
-        if (!purchased)
+        int quantity = selectedQuantity;
+        // Re-check on click, before multiplying or modifying the save.
+        // Never silently buy a smaller amount if the balance changed.
+        if (quantity <= 0 || quantity > GetMaximumQuantity())
         {
-            RefreshPopup();
+            RefreshAllUI();
             return;
         }
+
+        // The maximum is already bounded by balance / price, so the
+        // multiplication cannot overflow an int.
+        int totalPrice = GetUnitPrice(selectedType) * quantity;
+        if (!PlayerSaveService.TryBuyHints(selectedType, quantity, totalPrice))
+        {
+            RefreshAllUI();
+            return;
+        }
+
         RefreshAllUI();
     }
+
     public void WatchAdForHint()
     {
         if (PlayerResources.GetRemainingHintCapacity(selectedType) < adRewardAmount)
@@ -127,43 +169,54 @@ public class HintShopController : MonoBehaviour
         }
         GrantAdReward();
     }
+
     public void GrantAdReward()
     {
         PlayerResources.AddHints(selectedType, adRewardAmount);
         RefreshAllUI();
     }
+
     private void RefreshAllUI()
     {
+        observedCoins = PlayerResources.GetCoins();
+        observedRevealCount = PlayerResources.GetHintCount(HintType.RevealPiece);
+        observedEmptyCount = PlayerResources.GetHintCount(HintType.RevealEmptyCells);
         if (revealPieceCountText != null)
-            revealPieceCountText.text = PlayerResources.GetHintCount(HintType.RevealPiece).ToString();
+            revealPieceCountText.text = observedRevealCount.ToString();
         if (emptyCellsCountText != null)
-            emptyCellsCountText.text = PlayerResources.GetHintCount(HintType.RevealEmptyCells).ToString();
-        CoinRewardAnimator.RefreshCounter(coinsText);
+            emptyCellsCountText.text = observedEmptyCount.ToString();
         RefreshPopup();
     }
+
     private void RefreshPopup()
     {
         if (updatingQuantity) return;
-        int capacity = PlayerResources.GetRemainingHintCapacity(selectedType);
-        int maximum = Mathf.Min(Mathf.Max(1, maxPurchaseAmount), capacity);
+        int capacity = Mathf.Max(0, PlayerResources.GetRemainingHintCapacity(selectedType));
+        int maximum = GetMaximumQuantity();
+        int minimum = maximum > 0 ? 1 : 0;
+        selectedQuantity = Mathf.Clamp(selectedQuantity, minimum, maximum);
+
         if (quantitySlider != null)
         {
             updatingQuantity = true;
             try
             {
-                int previous = Mathf.RoundToInt(quantitySlider.value);
-                int minimum = maximum > 0 ? 1 : 0;
-                quantitySlider.minValue = minimum;
+                // When maximum is zero, lower min first. When it becomes
+                // positive again, raise max first so min never exceeds max.
+                if (maximum == 0) quantitySlider.minValue = 0;
                 quantitySlider.maxValue = maximum;
-                quantitySlider.SetValueWithoutNotify(Mathf.Clamp(previous, minimum, maximum));
-                quantitySlider.interactable = maximum > 1;
+                quantitySlider.minValue = minimum;
+                quantitySlider.SetValueWithoutNotify(selectedQuantity);
+                quantitySlider.interactable = maximum > minimum;
             }
             finally { updatingQuantity = false; }
         }
-        if (rewardedAdButton != null) rewardedAdButton.interactable = capacity >= adRewardAmount;
-        int quantity = GetSelectedQuantity();
-        int unitPrice = GetUnitPrice(selectedType);
-        int totalPrice = unitPrice * quantity;
+
+        // A lack of coins does not disable the free rewarded-ad route.
+        if (rewardedAdButton != null)
+            rewardedAdButton.interactable = capacity >= adRewardAmount;
+
+        int totalPrice = GetUnitPrice(selectedType) * selectedQuantity;
         int owned = PlayerResources.GetHintCount(selectedType);
         if (selectedHintIcon != null)
         {
@@ -174,27 +227,37 @@ public class HintShopController : MonoBehaviour
             descriptionText.text = selectedType == HintType.RevealPiece
                 ? "Показывает правильное расположение одной фигуры на игровом поле."
                 : "Отмечает клетки, которые должны остаться пустыми.";
-        if (ownedText != null) ownedText.text = $"В наличии: <b>{owned}</b>/{PlayerResources.MaxHintCount}";
-        if (quantityText != null) quantityText.text = quantity.ToString();
-        if (costText != null) costText.text = quantity > 0 ? totalPrice.ToString() : "ЛИМИТ";
-        if (priceCoinIcon != null) priceCoinIcon.gameObject.SetActive(quantity > 0);
-        if (minusButton != null && quantitySlider != null)
-            minusButton.interactable = quantitySlider.value > quantitySlider.minValue;
-        if (plusButton != null && quantitySlider != null)
-            plusButton.interactable = quantitySlider.value < quantitySlider.maxValue;
-        if (buyButton != null)
-            buyButton.interactable = quantity > 0 && quantity <= capacity && PlayerResources.GetCoins() >= totalPrice;
+
+        // The inventory ceiling is intentionally not shown.
+        if (ownedText != null) ownedText.text = $"В наличии: <b>{owned}</b>";
+        if (quantityText != null) quantityText.text = selectedQuantity.ToString();
+        if (costText != null) costText.text = totalPrice.ToString();
+        if (priceCoinIcon != null) priceCoinIcon.gameObject.SetActive(true);
+
+        SetQuantityButton(minusButton, minusSymbol, selectedQuantity > minimum);
+        SetQuantityButton(plusButton, plusSymbol, selectedQuantity < maximum);
+        if (buyButton != null) buyButton.interactable = selectedQuantity > 0;
+
         CoinRewardAnimator.RefreshCounter(coinsText);
     }
+
+    private static void SetQuantityButton(Button button, TMP_Text symbol, bool available)
+    {
+        if (button != null) button.interactable = available;
+        if (symbol != null)
+        {
+            // ThemeGraphic preserves this alpha when the theme changes.
+            Color color = symbol.color;
+            color.a = available ? 1f : 0.42f;
+            symbol.color = color;
+        }
+    }
+
     private int GetUnitPrice(HintType type)
     {
-        switch (type)
-        {
-            case HintType.RevealPiece: return revealPiecePrice;
-            case HintType.RevealEmptyCells: return emptyCellsPrice;
-        }
-        return 0;
+        return Mathf.Max(1, type == HintType.RevealPiece ? revealPiecePrice : emptyCellsPrice);
     }
+
     private Sprite GetHintIcon(HintType type)
     {
         switch (type)

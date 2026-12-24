@@ -6309,7 +6309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 8500000000000000004}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.1921569, g: 0.3372549, b: 0.3098039, a: 1}
+  lightColor: {r: 0.3215686, g: 0.4941176, b: 0.4705882, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 21300000, guid: 95216c0cd8b0d484faf1504cef9e1595, type: 3}
   lightSprite: {fileID: 21300000, guid: 95216c0cd8b0d484faf1504cef9e1595, type: 3}
@@ -6406,7 +6406,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000007, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000007, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000007, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!114 &8500000000000000011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6493,7 +6493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 441743552}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -6709,7 +6709,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1637534564}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -6745,7 +6745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2001000012}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4862745, g: 0.6627451, b: 0.627451, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -6763,7 +6763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2001000022}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4862745, g: 0.6627451, b: 0.627451, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -6835,7 +6835,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2201200009}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 1
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}

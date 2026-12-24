@@ -1700,10 +1700,6 @@ MonoBehaviour:
   readyTextColor: {r: 0.07058824, g: 0.1764706, b: 0.19607843, a: 1}
   claimedTextColor: {r: 0.88235295, g: 0.9411765, b: 0.9254902, a: 1}
   lockedTextColor: {r: 0.87058824, g: 0.89411765, b: 0.9137255, a: 1}
-  lightLevelsIcon: {fileID: 810000000000000012, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
-  lightHintsIcon: {fileID: 810000000000000009, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
-  lightClaimedIcon: {fileID: 810000000000000010, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
-  lightLockedIcon: {fileID: 810000000000000011, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
 --- !u!114 &1035894705364734361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2611,7 +2607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 8833827844946338316}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}

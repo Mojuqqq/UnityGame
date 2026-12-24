@@ -552,7 +552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4199,11 +4199,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_HighlightedColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_PressedColor: {r: 0.16862746, g: 0.22352941, b: 0.27450982, a: 1}
-    m_SelectedColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_DisabledColor: {r: 0.22352941, g: 0.2627451, b: 0.29803923, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9647059, g: 0.972549, b: 0.9803922, a: 1}
+    m_PressedColor: {r: 0.7254902, g: 0.9058824, b: 0.9254902, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.8941176, g: 0.8784314, b: 0.854902, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
   m_SpriteState:
@@ -4256,7 +4256,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4274,12 +4274,12 @@ MonoBehaviour:
   m_PixelsPerUnitMultiplier: 1
   cornerRadius: 32
   borderWidth: 2
-  borderColor: {r: 1, g: 1, b: 1, a: 1}
+  borderColor: {r: 0.5176471, g: 0.6, b: 0.6666667, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
   fillGradientMode: 0
-  gradientTop: {r: 1, g: 1, b: 1, a: 1}
-  gradientBottom: {r: 0.627451, g: 0.627451, b: 0.627451, a: 1}
+  gradientTop: {r: 0.2509804, g: 0.3215686, b: 0.3882353, a: 1}
+  gradientBottom: {r: 0.1607843, g: 0.2156863, b: 0.2627451, a: 1}
   edgeFeather: 1.5
   cornerSegments: 16
   forceAdvancedRenderer: 0
@@ -4971,7 +4971,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 0}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 10
+  m_MaxValue: 999
   m_WholeNumbers: 1
   m_Value: 1
   m_OnValueChanged:
@@ -7185,7 +7185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7476,7 +7476,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
     m_PressedColor: {r: 0.70980394, g: 0.84705883, b: 0.827451, a: 1}
     m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_DisabledColor: {r: 0.46666667, g: 0.46666667, b: 0.46666667, a: 1}
+    m_DisabledColor: {r: 0.7333333, g: 0.8039216, b: 0.7843137, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -9659,6 +9659,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1150237462}
   - component: {fileID: 1150237463}
+  - component: {fileID: 8500000000000000901}
+  - component: {fileID: 8500000000000000902}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -12219,6 +12221,8 @@ MonoBehaviour:
   priceCoinIcon: {fileID: 1346800564}
   minusButton: {fileID: 550251293}
   plusButton: {fileID: 1444012672}
+  minusSymbol: {fileID: 90363411}
+  plusSymbol: {fileID: 828917271}
   buyButton: {fileID: 872719381}
   rewardedAdButton: {fileID: 459598115}
   revealPieceCountText: {fileID: 464587153}
@@ -12228,7 +12232,6 @@ MonoBehaviour:
   emptyCellsIcon: {fileID: 21300000, guid: 737323d1aa45ae74da207f031c4739e1, type: 3}
   revealPiecePrice: 50
   emptyCellsPrice: 30
-  maxPurchaseAmount: 10
   adRewardAmount: 1
   simulateRewardedAd: 1
 --- !u!4 &1441670917
@@ -12422,11 +12425,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_HighlightedColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_PressedColor: {r: 0.2627451, g: 0.78039217, b: 0.95686275, a: 1}
-    m_SelectedColor: {r: 0.2509804, g: 0.32156864, b: 0.3882353, a: 1}
-    m_DisabledColor: {r: 0.22352941, g: 0.2627451, b: 0.29803923, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9647059, g: 0.972549, b: 0.9803922, a: 1}
+    m_PressedColor: {r: 0.7254902, g: 0.9058824, b: 0.9254902, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.8941176, g: 0.8784314, b: 0.854902, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
   m_SpriteState:
@@ -12479,7 +12482,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -12497,12 +12500,12 @@ MonoBehaviour:
   m_PixelsPerUnitMultiplier: 1
   cornerRadius: 32
   borderWidth: 2
-  borderColor: {r: 1, g: 1, b: 1, a: 1}
+  borderColor: {r: 0.5176471, g: 0.6, b: 0.6666667, a: 1}
   fillColor: {r: 0.13333334, g: 0.16862746, b: 0.21176471, a: 1}
   useGradient: 1
   fillGradientMode: 0
-  gradientTop: {r: 1, g: 1, b: 1, a: 1}
-  gradientBottom: {r: 0.627451, g: 0.627451, b: 0.627451, a: 1}
+  gradientTop: {r: 0.2509804, g: 0.3215686, b: 0.3882353, a: 1}
+  gradientBottom: {r: 0.1607843, g: 0.2156863, b: 0.2627451, a: 1}
   edgeFeather: 1.5
   cornerSegments: 16
   forceAdvancedRenderer: 0
@@ -13956,7 +13959,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "1"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -14346,7 +14349,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "50"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16729,7 +16732,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: "\u0412\u0020\u043D\u0430\u043B\u0438\u0447\u0438\u0438: <b>0</b>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21882,7 +21885,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000001, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000001, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000001, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000004
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21938,7 +21941,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000002, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000002, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000002, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000007
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21994,7 +21997,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000003, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000003, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000003, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000010
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22050,7 +22053,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000004, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000004, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000004, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000013
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22106,7 +22109,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000005, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000005, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000005, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000016
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22162,7 +22165,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000006, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000006, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000006, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000019
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22218,7 +22221,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000008, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000008, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000008, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000022
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22274,7 +22277,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000007, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000007, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000007, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!222 &8500000000000000025
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22327,7 +22330,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 8500000000000000026}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 21300000, guid: dbd2704efd74c6847b9ff903ff52930f, type: 3}
   lightSprite: {fileID: 21300000, guid: dbd2704efd74c6847b9ff903ff52930f, type: 3}
@@ -22345,7 +22348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 227680683}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: -771143121277021446, guid: 440aeae72f7720d47916cb667de04ed0, type: 3}
   lightSprite: {fileID: -771143121277021446, guid: 440aeae72f7720d47916cb667de04ed0, type: 3}
@@ -22363,7 +22366,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1373076817}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: -3823542029171263464, guid: 76d0888826d0572449ababd1e6b2e780, type: 3}
   lightSprite: {fileID: -3823542029171263464, guid: 76d0888826d0572449ababd1e6b2e780, type: 3}
@@ -22384,7 +22387,7 @@ MonoBehaviour:
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 810000000000000009, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
-  lightSprite: {fileID: 810000000000000009, guid: 52b78006344154e4a7016fd77c64d718, type: 3}
+  lightSprite: {fileID: 810000000000000009, guid: df1c73236dc255ae822f01d183e8f0dd, type: 3}
 --- !u!114 &8500000000000000031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22399,7 +22402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 45365159}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -22436,7 +22439,7 @@ MonoBehaviour:
   target: {fileID: 90363411}
   darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
   lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
-  preserveAlpha: 0
+  preserveAlpha: 1
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
 --- !u!114 &8500000000000000034
@@ -22471,7 +22474,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 245251588}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -22489,7 +22492,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 264335094}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -22543,7 +22546,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 532897634}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -22616,7 +22619,7 @@ MonoBehaviour:
   target: {fileID: 828917271}
   darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
   lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
-  preserveAlpha: 0
+  preserveAlpha: 1
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
 --- !u!114 &8500000000000000044
@@ -22921,7 +22924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1721986052}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4862745, g: 0.6627451, b: 0.627451, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -22957,7 +22960,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1852806602}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4862745, g: 0.6627451, b: 0.627451, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -23011,7 +23014,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1903486122}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.1921569, g: 0.3372549, b: 0.3098039, a: 1}
+  lightColor: {r: 0.3215686, g: 0.4941176, b: 0.4705882, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -23029,7 +23032,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1920721870}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -23083,7 +23086,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 1931309209}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.4627451, g: 0.545098, b: 0.5921569, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -23263,7 +23266,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2306010007}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.7647059, g: 0.7882353, b: 0.7960784, a: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -23282,6 +23285,44 @@ MonoBehaviour:
   target: {fileID: 935562497}
   darkColor: {r: 0.08235294, g: 0.1137255, b: 0.1529412, a: 1}
   lightColor: {r: 0.9647059, g: 0.9372549, b: 0.9058824, a: 1}
+--- !u!222 &8500000000000000901
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150237461}
+  m_CullTransparentMesh: 1
+--- !u!114 &8500000000000000902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150237461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 5c665b74509c7f547910088a544a7fb7, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

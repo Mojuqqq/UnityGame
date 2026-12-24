@@ -24,10 +24,6 @@ public class TaskItemView : MonoBehaviour
     [SerializeField] private Sprite levelsIcon;
     [SerializeField] private Sprite hintsIcon;
 
-    [SerializeField] private Sprite lightLevelsIcon;
-    [SerializeField] private Sprite lightHintsIcon;
-    [SerializeField] private Sprite lightClaimedIcon;
-    [SerializeField] private Sprite lightLockedIcon;
 
     [Header("Card Backgrounds (Optional)")]
     [SerializeField] private GameObject normalBackground;
@@ -70,8 +66,8 @@ public class TaskItemView : MonoBehaviour
                 ? (canClaim ? (Color)new Color32(18, 45, 50, 255) : rewardClaimed ? ThemeColors.LightTealInk : ThemeColors.Ink)
                 : rewardClaimed ? claimedTextColor : canClaim ? readyTextColor : lockedTextColor;
         if (statusIcon == null) return;
-        Sprite claimed = GameSettings.LightTheme && lightClaimedIcon != null ? lightClaimedIcon : claimedIcon;
-        Sprite locked = GameSettings.LightTheme && lightLockedIcon != null ? lightLockedIcon : lockedIcon;
+        Sprite claimed = claimedIcon;
+        Sprite locked = lockedIcon;
         Sprite icon = rewardClaimed ? claimed : canClaim ? null : locked;
         statusIcon.sprite = icon;
         statusIcon.preserveAspect = true;
@@ -144,11 +140,11 @@ public class TaskItemView : MonoBehaviour
                 break;
             case TaskCondition.LevelsCompleted:
             case TaskCondition.DailyLevelsCompleted:
-                icon = GameSettings.LightTheme && lightLevelsIcon != null ? lightLevelsIcon : levelsIcon;
+                icon = levelsIcon;
                 break;
             case TaskCondition.TotalHintsUsed:
             case TaskCondition.DailyHintsUsed:
-                icon = GameSettings.LightTheme && lightHintsIcon != null ? lightHintsIcon : hintsIcon;
+                icon = hintsIcon;
                 break;
         }
         taskIcon.sprite = icon;
