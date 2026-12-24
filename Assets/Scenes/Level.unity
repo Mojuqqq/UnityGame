@@ -5216,7 +5216,7 @@ MonoBehaviour:
   boardToTitleGap: 36
   boardToRewardGap: 32
   rewardToButtonGap: 24
-  buttonGap: 16
+  buttonGap: 32
   titleHeight: 86
   rewardHeight: 76
   buttonHeight: 108
