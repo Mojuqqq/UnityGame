@@ -17,18 +17,18 @@ MonoBehaviour:
     cornerRadius: 54
     individualCorners: 0
     cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-    fillColor: {r: 0.3411765, g: 0.8470588, b: 0.7686275, a: 1}
+    fillColor: {r: 0.4862745, g: 0.7764706, b: 0.6588235, a: 1}
     useGradient: 1
-    gradientTop: {r: 0.5215686, g: 0.9098039, b: 0.8431373, a: 1}
-    gradientBottom: {r: 0.2235294, g: 0.7176471, b: 0.6470588, a: 1}
+    gradientTop: {r: 0.5137255, g: 0.8078431, b: 0.6901961, a: 1}
+    gradientBottom: {r: 0.4588235, g: 0.7411765, b: 0.627451, a: 1}
     fillGradientAngle: 90
     borderWidth: 2
-    borderColor: {r: 0.3098039, g: 0.6823529, b: 0.6235294, a: 1}
+    borderColor: {r: 0.4078431, g: 0.6784314, b: 0.5686275, a: 1}
     borderOpacity: 70
     borderSoftness: 0
     borderGradient: 0
-    borderGradientStart: {r: 0.3098039, g: 0.6823529, b: 0.6235294, a: 1}
-    borderGradientEnd: {r: 0.7764706, g: 1, b: 0.9411765, a: 1}
+    borderGradientStart: {r: 0.4078431, g: 0.6784314, b: 0.5686275, a: 1}
+    borderGradientEnd: {r: 1, g: 0.9882353, b: 0.972549, a: 1}
     borderGradientAngle: 90
     borderVisibility: 100
     borderRevealAngle: 0
@@ -37,4 +37,4 @@ MonoBehaviour:
     cornerSegments: 16
     shadows: []
   overrideTextColor: 1
-  textColor: {r: 0.07058824, g: 0.2431373, b: 0.227451, a: 1}
+  textColor: {r: 0.2039216, g: 0.3568627, b: 0.2980392, a: 1}

@@ -1700,6 +1700,12 @@ MonoBehaviour:
   readyTextColor: {r: 0.07058824, g: 0.1764706, b: 0.19607843, a: 1}
   claimedTextColor: {r: 0.88235295, g: 0.9411765, b: 0.9254902, a: 1}
   lockedTextColor: {r: 0.87058824, g: 0.89411765, b: 0.9137255, a: 1}
+  softPiecesIcon: {fileID: 820000000000000018, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softLevelsIcon: {fileID: 820000000000000012, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softHintsIcon: {fileID: 820000000000000009, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softClaimedIcon: {fileID: 820000000000000010, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softLockedIcon: {fileID: 820000000000000011, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+
 --- !u!114 &1035894705364734361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2553,7 +2559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 4685964453065633063}
   darkColor: {r: 0.39215687, g: 0.4745098, b: 0.54901963, a: 0.627451}
-  lightColor: {r: 0.6784314, g: 0.6196078, b: 0.5647059, a: 0.627451}
+  lightColor: {r: 0.8392157, g: 0.772549, b: 0.7294118, a: 0.627451}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -2571,7 +2577,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 5955417293844060063}
   darkColor: {r: 0.39215687, g: 0.4745098, b: 0.54901963, a: 0.627451}
-  lightColor: {r: 0.6784314, g: 0.6196078, b: 0.5647059, a: 0.627451}
+  lightColor: {r: 0.8392157, g: 0.772549, b: 0.7294118, a: 0.627451}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -2589,7 +2595,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2472637234661284116}
   darkColor: {r: 0.68235296, g: 0.74509805, b: 0.79607844, a: 1}
-  lightColor: {r: 0.345098, g: 0.4117647, b: 0.4627451, a: 1}
+  lightColor: {r: 0.4745098, g: 0.4156863, b: 0.3960784, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -2607,7 +2613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 8833827844946338316}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  lightColor: {r: 0.5529412, g: 0.4980392, b: 0.4509804, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -2625,7 +2631,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 2044659097959916180}
   darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
-  lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
+  lightColor: {r: 0.2980392, g: 0.2392157, b: 0.2862745, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -2643,7 +2649,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 5353650465435148428}
   darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
-  lightColor: {r: 0.5019608, g: 0.3490196, b: 0.07843137, a: 1}
+  lightColor: {r: 0.2980392, g: 0.2392157, b: 0.2862745, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}

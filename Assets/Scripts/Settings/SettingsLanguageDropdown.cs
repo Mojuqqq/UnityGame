@@ -151,8 +151,8 @@ public sealed class SettingsLanguageDropdown : MonoBehaviour
         bool light = Application.isPlaying && GameSettings.LightTheme;
         Color normalText = light ? ThemeColors.Ink : textColor;
         Color activeText = light ? ThemeColors.LightTealInk : selectedText;
-        Color normalFill = light ? (Color)new Color32(248, 242, 234, 255) : itemFill;
-        Color activeFill = light ? (Color)new Color32(199, 239, 230, 255) : selectedFill;
+        Color normalFill = light ? (Color)new Color32(252, 244, 237, 255) : itemFill;
+        Color activeFill = light ? (Color)new Color32(221, 238, 225, 255) : selectedFill;
         if (selectedLabel.color != normalText) selectedLabel.color = normalText;
         foreach (LanguageOption option in languages)
         {

@@ -102,9 +102,9 @@ public class HintIndicatorView : MonoBehaviour
         {
             switch (value)
             {
-                case HintIndicatorState.Filled: return new Color32(15, 132, 112, 255);
-                case HintIndicatorState.Overflow: return new Color32(184, 49, 67, 255);
-                default: return new Color32(82, 105, 122, 255);
+                case HintIndicatorState.Filled: return new Color32(84, 138, 113, 255);
+                case HintIndicatorState.Overflow: return new Color32(188, 103, 95, 255);
+                default: return new Color32(116, 101, 116, 255);
             }
         }
         switch (value)

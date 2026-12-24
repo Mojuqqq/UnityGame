@@ -59,8 +59,10 @@ public sealed class SegmentedLoadingBar : Image
     {
         vh.Clear();
         bool light = Application.isPlaying && GameSettings.LightTheme;
-        Color trackTop = light ? (Color)new Color32(214, 200, 187, 255) : emptyTop;
-        Color trackBottom = light ? (Color)new Color32(190, 176, 164, 255) : emptyBottom;
+        Color trackTop = light ? (Color)new Color32(229, 220, 217, 255) : emptyTop;
+        Color trackBottom = light ? (Color)new Color32(213, 201, 198, 255) : emptyBottom;
+        Color accentTop = light ? (Color)new Color32(131, 206, 176, 255) : filledTop;
+        Color accentBottom = light ? (Color)new Color32(117, 189, 160, 255) : filledBottom;
         Rect rect = GetPixelAdjustedRect();
         if (rect.width <= 0.001f || rect.height <= 0.001f) return;
 
@@ -91,7 +93,7 @@ public sealed class SegmentedLoadingBar : Image
 
             if (amount >= 1f)
             {
-                AddPolygon(vh, perimeter, rect, shear, filledBottom, filledTop);
+                AddPolygon(vh, perimeter, rect, shear, accentBottom, accentTop);
             }
             else
             {
@@ -101,7 +103,7 @@ public sealed class SegmentedLoadingBar : Image
                     float cut = reverse ? segment.xMax - segment.width * amount
                                         : segment.xMin + segment.width * amount;
                     ClipAtX(perimeter, clipped, cut, reverse);
-                    AddPolygon(vh, clipped, rect, shear, filledBottom, filledTop);
+                    AddPolygon(vh, clipped, rect, shear, accentBottom, accentTop);
                 }
             }
         }

@@ -6,7 +6,7 @@ public sealed class ThemeCamera : MonoBehaviour
 {
     [SerializeField] private Camera target;
     [SerializeField] private Color darkColor = new Color32(21, 29, 39, 255);
-    [SerializeField] private Color lightColor = new Color32(246, 239, 231, 255);
+    [SerializeField] private Color lightColor = new Color32(252, 238, 231, 255);
 
     private void OnEnable()
     {

@@ -459,6 +459,11 @@ MonoBehaviour:
   descriptionText: {fileID: 3744973744688808224}
   priceText: {fileID: 6255876815319224164}
   buyButton: {fileID: 735644845940798765}
+  softRevealIcon: {fileID: 820000000000000018, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softEmptyIcon: {fileID: 820000000000000019, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softStarterIcon: {fileID: 820000000000000014, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+  softNoAdsIcon: {fileID: 820000000000000008, guid: 8442f2455d1955a5bab361ede838caca, type: 3}
+
 --- !u!114 &8909228776444972250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -878,7 +883,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 373905661921791358}
   darkColor: {r: 0.9607843, g: 0.9490196, b: 0.9137255, a: 1}
-  lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
+  lightColor: {r: 0.2980392, g: 0.2392157, b: 0.2862745, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -896,7 +901,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 3744973744688808224}
   darkColor: {r: 0.8039216, g: 0.84705883, b: 0.88235295, a: 1}
-  lightColor: {r: 0.345098, g: 0.4117647, b: 0.4627451, a: 1}
+  lightColor: {r: 0.4745098, g: 0.4156863, b: 0.3960784, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}
@@ -914,7 +919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 6255876815319224164}
   darkColor: {r: 0.07058824, g: 0.1764706, b: 0.19607843, a: 1}
-  lightColor: {r: 0.07058824, g: 0.2431373, b: 0.227451, a: 1}
+  lightColor: {r: 0.2039216, g: 0.3568627, b: 0.2980392, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}

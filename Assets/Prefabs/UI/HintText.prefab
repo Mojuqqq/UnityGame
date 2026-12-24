@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeGraphic
   target: {fileID: 5014160936039779567}
   darkColor: {r: 1, g: 1, b: 1, a: 1}
-  lightColor: {r: 0.2078431, g: 0.2509804, b: 0.2941176, a: 1}
+  lightColor: {r: 0.2980392, g: 0.2392157, b: 0.2862745, a: 1}
   preserveAlpha: 0
   darkSprite: {fileID: 0}
   lightSprite: {fileID: 0}

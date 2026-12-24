@@ -96,7 +96,7 @@ public sealed class ThemeRadioSlider : Selectable, IDragHandler, IInitializePote
             thumb.anchoredPosition = new Vector2((position - .5f) * travel, 0f);
         }
         Color active = ThemeColors.Pick(activeLabelColor, ThemeColors.LightTealInk);
-        Color inactive = ThemeColors.Pick(inactiveLabelColor, new Color32(88, 105, 118, 255));
+        Color inactive = ThemeColors.Pick(inactiveLabelColor, new Color32(121, 106, 101, 255));
         if (darkLabel != null) darkLabel.color = Color.Lerp(active, inactive, position);
         if (lightLabel != null) lightLabel.color = Color.Lerp(inactive, active, position);
     }

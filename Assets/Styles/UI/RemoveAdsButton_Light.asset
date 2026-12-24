@@ -16,18 +16,18 @@ MonoBehaviour:
     cornerRadius: 24
     individualCorners: 0
     cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-    fillColor: {r: 0.454902, g: 0.8627451, b: 0.8156863, a: 1}
+    fillColor: {r: 0.4862745, g: 0.7764706, b: 0.6588235, a: 1}
     useGradient: 1
-    gradientTop: {r: 0.6470588, g: 0.9294118, b: 0.8823529, a: 1}
-    gradientBottom: {r: 0.3333333, g: 0.7254902, b: 0.6823529, a: 1}
+    gradientTop: {r: 0.5137255, g: 0.8078431, b: 0.6901961, a: 1}
+    gradientBottom: {r: 0.4588235, g: 0.7411765, b: 0.627451, a: 1}
     fillGradientAngle: 90
     borderWidth: 2
-    borderColor: {r: 0.3098039, g: 0.6823529, b: 0.6235294, a: 1}
+    borderColor: {r: 0.4078431, g: 0.6784314, b: 0.5686275, a: 1}
     borderOpacity: 70
     borderSoftness: 1
     borderGradient: 0
-    borderGradientStart: {r: 0.2862745, g: 0.6, b: 0.5607843, a: 1}
-    borderGradientEnd: {r: 0.8392157, g: 1, b: 0.9568627, a: 1}
+    borderGradientStart: {r: 0.4078431, g: 0.6784314, b: 0.5686275, a: 1}
+    borderGradientEnd: {r: 1, g: 0.9882353, b: 0.972549, a: 1}
     borderGradientAngle: 90
     borderVisibility: 100
     borderRevealAngle: 0
@@ -37,8 +37,8 @@ MonoBehaviour:
     shadows:
     - enabled: 1
       kind: 0
-      color: {r: 0.5176471, g: 0.3921569, b: 0.3176471, a: 1}
-      opacity: 25
+      color: {r: 0.7019608, g: 0.6078431, b: 0.5411765, a: 1}
+      opacity: 18
       distance: 7
       angle: 270
       blur: 12
@@ -48,8 +48,8 @@ MonoBehaviour:
       revealFeather: 0
     - enabled: 1
       kind: 1
-      color: {r: 1, g: 1, b: 1, a: 1}
-      opacity: 26
+      color: {r: 1, g: 0.9921569, b: 0.9764706, a: 1}
+      opacity: 36
       distance: 3
       angle: 270
       blur: 4
@@ -58,4 +58,4 @@ MonoBehaviour:
       revealAngle: 0
       revealFeather: 0
   overrideTextColor: 1
-  textColor: {r: 0.07058824, g: 0.2431373, b: 0.227451, a: 1}
+  textColor: {r: 0.2039216, g: 0.3568627, b: 0.2980392, a: 1}

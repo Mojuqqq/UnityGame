@@ -23,6 +23,11 @@ public class TaskItemView : MonoBehaviour
     [SerializeField] private Sprite piecesIcon;
     [SerializeField] private Sprite levelsIcon;
     [SerializeField] private Sprite hintsIcon;
+    [SerializeField] private Sprite softPiecesIcon;
+    [SerializeField] private Sprite softLevelsIcon;
+    [SerializeField] private Sprite softHintsIcon;
+    [SerializeField] private Sprite softClaimedIcon;
+    [SerializeField] private Sprite softLockedIcon;
 
 
     [Header("Card Backgrounds (Optional)")]
@@ -63,13 +68,14 @@ public class TaskItemView : MonoBehaviour
     {
         if (claimButtonText != null)
             claimButtonText.color = GameSettings.LightTheme
-                ? (canClaim ? (Color)new Color32(18, 45, 50, 255) : rewardClaimed ? ThemeColors.LightTealInk : ThemeColors.Ink)
+                ? (canClaim ? ThemeColors.LightTealInk : rewardClaimed ? ThemeColors.LightTealInk : ThemeColors.Ink)
                 : rewardClaimed ? claimedTextColor : canClaim ? readyTextColor : lockedTextColor;
         if (statusIcon == null) return;
-        Sprite claimed = claimedIcon;
-        Sprite locked = lockedIcon;
+        Sprite claimed = GameSettings.LightTheme && softClaimedIcon != null ? softClaimedIcon : claimedIcon;
+        Sprite locked = GameSettings.LightTheme && softLockedIcon != null ? softLockedIcon : lockedIcon;
         Sprite icon = rewardClaimed ? claimed : canClaim ? null : locked;
         statusIcon.sprite = icon;
+        statusIcon.color = GameSettings.LightTheme ? (rewardClaimed ? ThemeColors.LightTealInk : ThemeColors.SoftIcon) : Color.white;
         statusIcon.preserveAspect = true;
         statusIcon.gameObject.SetActive(icon != null);
     }
@@ -136,19 +142,19 @@ public class TaskItemView : MonoBehaviour
         switch (taskDefinition.Condition)
         {
             case TaskCondition.TotalPiecesPlaced:
-                icon = piecesIcon;
+                icon = GameSettings.LightTheme && softPiecesIcon != null ? softPiecesIcon : piecesIcon;
                 break;
             case TaskCondition.LevelsCompleted:
             case TaskCondition.DailyLevelsCompleted:
-                icon = levelsIcon;
+                icon = GameSettings.LightTheme && softLevelsIcon != null ? softLevelsIcon : levelsIcon;
                 break;
             case TaskCondition.TotalHintsUsed:
             case TaskCondition.DailyHintsUsed:
-                icon = hintsIcon;
+                icon = GameSettings.LightTheme && softHintsIcon != null ? softHintsIcon : hintsIcon;
                 break;
         }
         taskIcon.sprite = icon;
-        taskIcon.color = taskDefinition.Condition == TaskCondition.TotalPiecesPlaced ? ThemeColors.IconTint : Color.white;
+        taskIcon.color = GameSettings.LightTheme ? ThemeColors.SoftIcon : Color.white;
         taskIcon.preserveAspect = true;
         taskIcon.enabled = icon != null;
     }

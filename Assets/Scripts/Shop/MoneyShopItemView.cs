@@ -11,6 +11,10 @@ public class MoneyShopItemView : MonoBehaviour
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private TMP_Text priceText;
     [SerializeField] private Button buyButton;
+    [SerializeField] private Sprite softRevealIcon;
+    [SerializeField] private Sprite softEmptyIcon;
+    [SerializeField] private Sprite softStarterIcon;
+    [SerializeField] private Sprite softNoAdsIcon;
     private MoneyShopProductDefinition product;
     private string normalPrice;
     private Action<MoneyShopProductDefinition> buyCallback;
@@ -23,9 +27,20 @@ public class MoneyShopItemView : MonoBehaviour
     private void RefreshIconTheme()
     {
         if (icon == null || product == null) return;
-        // Coins retain their gold colour; hint and starter glyphs are pale blue.
-        bool coin = product.Id == "coins_1000" || product.Id == "coins_3000";
-        icon.color = coin ? Color.white : ThemeColors.IconTint;
+        Sprite soft = null;
+        if (GameSettings.LightTheme)
+        {
+            switch (product.Id)
+            {
+                case "reveal_10": soft = softRevealIcon; break;
+                case "empty_10": soft = softEmptyIcon; break;
+                case "starter_bundle": soft = softStarterIcon; break;
+                case "remove_ads": soft = softNoAdsIcon; break;
+            }
+        }
+        icon.sprite = soft != null ? soft : product.Icon;
+        icon.color = soft != null ? ThemeColors.SoftIcon : Color.white;
+        icon.enabled = icon.sprite != null;
     }
 
     public void SetCatalogFullWidth(bool fullWidth)

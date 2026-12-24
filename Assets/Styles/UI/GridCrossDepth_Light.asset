@@ -16,18 +16,18 @@ MonoBehaviour:
     cornerRadius: 999
     individualCorners: 0
     cornerRadii: {x: 24, y: 24, z: 24, w: 24}
-    fillColor: {r: 0.03921569, g: 0.3176471, b: 0.2823529, a: 1}
+    fillColor: {r: 0.2196078, g: 0.4666667, b: 0.372549, a: 1}
     useGradient: 0
-    gradientTop: {r: 0.06666667, g: 0.4784314, b: 0.4117647, a: 1}
-    gradientBottom: {r: 0.03921569, g: 0.3176471, b: 0.2823529, a: 1}
+    gradientTop: {r: 0.3098039, g: 0.5764706, b: 0.4627451, a: 1}
+    gradientBottom: {r: 0.2196078, g: 0.4666667, b: 0.372549, a: 1}
     fillGradientAngle: 45
     borderWidth: 0
-    borderColor: {r: 0.2588235, g: 0.5568627, b: 0.4862745, a: 1}
+    borderColor: {r: 0.2196078, g: 0.4666667, b: 0.372549, a: 1}
     borderOpacity: 100
     borderSoftness: 0
     borderGradient: 0
-    borderGradientStart: {r: 0.2588235, g: 0.5568627, b: 0.4862745, a: 1}
-    borderGradientEnd: {r: 0.772549, g: 0.9333333, b: 0.8823529, a: 1}
+    borderGradientStart: {r: 0.2196078, g: 0.4666667, b: 0.372549, a: 1}
+    borderGradientEnd: {r: 1, g: 0.9882353, b: 0.972549, a: 1}
     borderGradientAngle: 90
     borderVisibility: 100
     borderRevealAngle: 0
@@ -36,4 +36,4 @@ MonoBehaviour:
     cornerSegments: 8
     shadows: []
   overrideTextColor: 1
-  textColor: {r: 0.05882353, g: 0.4117647, b: 0.372549, a: 1}
+  textColor: {r: 0.2039216, g: 0.3568627, b: 0.2980392, a: 1}

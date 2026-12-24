@@ -29,6 +29,8 @@ public class HintShopController : MonoBehaviour
     [Header("Icons")]
     [SerializeField] private Sprite revealPieceIcon;
     [SerializeField] private Sprite emptyCellsIcon;
+    [SerializeField] private Sprite lightRevealPieceIcon;
+    [SerializeField] private Sprite lightEmptyCellsIcon;
     [Header("Prices")]
     [SerializeField, Min(1)] private int revealPiecePrice = 50;
     [SerializeField, Min(1)] private int emptyCellsPrice = 30;
@@ -43,6 +45,17 @@ public class HintShopController : MonoBehaviour
     private int observedCoins = -1;
     private int observedRevealCount = -1;
     private int observedEmptyCount = -1;
+
+    private void OnEnable() { GameSettings.ThemeChanged += RefreshHintIcon; RefreshHintIcon(); }
+    private void OnDisable() => GameSettings.ThemeChanged -= RefreshHintIcon;
+
+    private void RefreshHintIcon()
+    {
+        if (selectedHintIcon == null) return;
+        selectedHintIcon.sprite = GetHintIcon(selectedType);
+        selectedHintIcon.preserveAspect = true;
+        selectedHintIcon.color = GameSettings.LightTheme ? ThemeColors.SoftIcon : Color.white;
+    }
 
     private void Start()
     {
@@ -218,11 +231,7 @@ public class HintShopController : MonoBehaviour
 
         int totalPrice = GetUnitPrice(selectedType) * selectedQuantity;
         int owned = PlayerResources.GetHintCount(selectedType);
-        if (selectedHintIcon != null)
-        {
-            selectedHintIcon.sprite = GetHintIcon(selectedType);
-            selectedHintIcon.preserveAspect = true;
-        }
+        RefreshHintIcon();
         if (descriptionText != null)
             descriptionText.text = selectedType == HintType.RevealPiece
                 ? "Показывает правильное расположение одной фигуры на игровом поле."
@@ -262,8 +271,8 @@ public class HintShopController : MonoBehaviour
     {
         switch (type)
         {
-            case HintType.RevealPiece: return revealPieceIcon;
-            case HintType.RevealEmptyCells: return emptyCellsIcon;
+            case HintType.RevealPiece: return GameSettings.LightTheme && lightRevealPieceIcon != null ? lightRevealPieceIcon : revealPieceIcon;
+            case HintType.RevealEmptyCells: return GameSettings.LightTheme && lightEmptyCellsIcon != null ? lightEmptyCellsIcon : emptyCellsIcon;
         }
         return null;
     }

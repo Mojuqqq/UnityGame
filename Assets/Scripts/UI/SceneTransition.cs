@@ -83,7 +83,7 @@ public sealed class SceneTransition : MonoBehaviour
 
         var image = imageObject.GetComponent<Image>();
         fadeImage = image;
-        var color = ThemeColors.Pick(fadeColor, new Color32(246, 239, 231, 255));
+        var color = ThemeColors.Pick(fadeColor, new Color32(252, 238, 231, 255));
         color.a = 1f;
         image.color = color;
         image.raycastTarget = true;
@@ -128,7 +128,7 @@ public sealed class SceneTransition : MonoBehaviour
         busy = true;
         if (fadeImage != null)
         {
-            Color color = ThemeColors.Pick(fadeColor, new Color32(246, 239, 231, 255));
+            Color color = ThemeColors.Pick(fadeColor, new Color32(252, 238, 231, 255));
             color.a = 1f;
             fadeImage.color = color;
         }
